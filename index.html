@@ -92,7 +92,7 @@
             border: 3px solid var(--verde-esmeralda);
             color: var(--verde-esmeralda);
         }
-        
+
         #btn-voltar-pagina:hover {
             background-color: var(--verde-esmeralda);
             color: var(--fundo-cards);
@@ -103,7 +103,7 @@
             border: 3px solid var(--vermelho-erro);
             color: var(--vermelho-erro);
         }
-        
+
         #btn-tela-cheia-menu:hover {
             background-color: var(--vermelho-erro);
             color: var(--fundo-cards);
@@ -476,7 +476,7 @@
             color: var(--azul-petroleo);
             outline: none;
         }
-        
+
         #campo-ditado::placeholder { color: #aaa; text-transform: none; }
 
         #tela-fogos, #tela-fim-jogo {
@@ -681,20 +681,13 @@
         </div>
     </div>
 
-    <!-- ÁUDIOS - COM PRÉ-CARREGAMENTO E CONFIGURAÇÕES -->
+    <!-- ÁUDIOS -->
     <audio id="audio-erro" src="erro.mp3" preload="auto"></audio>
-    <!-- TEMPORÁRIO: "parabens.mp3" não está entre seus arquivos ainda.
-         Usando "som_palmas_alegria.mp3" como substituto provisório.
-         Quando você tiver o arquivo definitivo, troque o src abaixo para "audios/parabens.mp3". -->
-    <!-- Não é chamado automaticamente no jogo por enquanto (reservado para uso futuro).
-         Quando você tiver o arquivo "parabens.mp3", basta colocá-lo na raiz do projeto. -->
     <audio id="audio-parabens" src="parabens.mp3" preload="auto"></audio>
     <audio id="audio-entrada" src="som_entrada_letras.mp3" preload="auto"></audio>
     <audio id="audio-palmas-alegria" src="som_palmas_alegria.mp3" preload="auto"></audio>
     <audio id="audio-fundo" src="fundo_montar_silabas.mp3" loop preload="auto"></audio>
     <audio id="audio-acerto-estrelinhas" src="acerto_estrelinhas.mp3" preload="auto"></audio>
-    
-    <!-- ÁUDIO PRINCIPAL COM CONFIGURAÇÕES ESPECIAIS -->
     <audio id="audio-palavra-formada" src="palavra_formada.mp3" preload="auto"></audio>
 
     <script>
@@ -706,16 +699,13 @@
                 return;
             }
 
-            // Para o áudio atual e reinicia
             audio.pause();
             audio.currentTime = 0;
             
-            // Força o carregamento se necessário
             if (audio.readyState < 2) {
                 audio.load();
             }
             
-            // Toca com tratamento de erro
             const promessa = audio.play();
             
             if (promessa !== undefined) {
@@ -725,8 +715,6 @@
                     })
                     .catch(error => {
                         console.log("Erro ao tocar áudio:", idAudio, error);
-                        
-                        // Tenta novamente após um pequeno delay (fallback)
                         setTimeout(() => {
                             audio.play().catch(e => {
                                 console.log("Falha na segunda tentativa:", idAudio, e);
@@ -744,22 +732,16 @@
                 return;
             }
 
-            // Reinicia completamente
             audio.pause();
             audio.currentTime = 0;
-            
-            // Define volume máximo
             audio.volume = 1.0;
             
-            // Só recarrega se ainda não estiver pronto (recarregar sempre pode
-            // cancelar o play() em andamento e o som simplesmente não toca)
             if (audio.readyState < 2) {
                 audio.load();
             }
             
             console.log("Tentando tocar palavra_formada.mp3 (1.30s) - src:", audio.src);
             
-            // Toca com timeout para garantir
             const promessa = audio.play();
             
             if (promessa !== undefined) {
@@ -769,8 +751,6 @@
                     })
                     .catch(error => {
                         console.log("❌ Erro ao tocar palavra_formada.mp3:", error);
-                        
-                        // Fallback: tenta novamente com interação do usuário
                         setTimeout(() => {
                             audio.play().catch(e => {
                                 console.log("Falha no fallback:", e);
@@ -784,14 +764,11 @@
         function preCarregarAudios() {
             const audios = document.querySelectorAll('audio');
             audios.forEach(audio => {
-                // DIAGNÓSTICO: se o arquivo não existir, tiver nome errado (maiúsculas/
-                // minúsculas) ou estiver em outra pasta, isso aparece bem claro no Console.
                 audio.addEventListener('error', () => {
                     const codigo = audio.error ? audio.error.code : 'desconhecido';
                     console.error(
                         `❌ FALHA AO CARREGAR ÁUDIO "${audio.id}" (arquivo: ${audio.currentSrc || audio.src}). ` +
-                        `Código do erro: ${codigo}. Verifique se o arquivo existe exatamente com esse nome ` +
-                        `(maiúsculas/minúsculas importam!) dentro da pasta "audios/".`
+                        `Código do erro: ${codigo}. Verifique se o arquivo existe exatamente com esse nome.`
                     );
                 });
                 audio.load();
@@ -799,7 +776,6 @@
             });
         }
 
-        // ===== PRÉ-CARREGAR ÁUDIOS QUANDO A PÁGINA CARREGAR =====
         window.addEventListener('load', () => {
             setTimeout(preCarregarAudios, 100);
         });
@@ -907,13 +883,9 @@
 
         audioFundo.volume = 0.2;
 
-        // Desbloqueia TODOS os áudios no primeiro toque/clique da criança.
-        // Isso é essencial em tablets/iPad: cada elemento <audio> precisa ser
-        // "liberado" individualmente por uma interação, senão ele fica mudo
-        // mesmo quando chamado depois via setTimeout.
         document.body.addEventListener('click', () => {
             document.querySelectorAll('audio').forEach(audio => {
-                if (audio.id === 'audio-fundo') return; // a música de fundo é tratada abaixo
+                if (audio.id === 'audio-fundo') return;
                 const estadoMudoOriginal = audio.muted;
                 audio.muted = true;
                 audio.play().then(() => {
@@ -1154,11 +1126,26 @@
             espaco.classList.remove('espaco-preenchido');
         }
 
+        // ===== SUPORTE A ACENTUAÇÃO E TECLAS MORTAS NO DITADO =====
+        let estaCompondoAcento = false;
+
+        campoDitado.addEventListener('compositionstart', () => {
+            estaCompondoAcento = true;
+        });
+
+        campoDitado.addEventListener('compositionend', () => {
+            estaCompondoAcento = false;
+        });
+
         campoDitado.addEventListener('input', (e) => {
             if (modoAtual !== 3) return;
 
+            // Se o sistema operacional está montando a acentuação (ex: ´ + a), aguarda concluir
+            if (estaCompondoAcento || e.isComposing) return;
+
             const valor = e.target.value.toUpperCase();
 
+            // Lida com apagamento de caracteres
             if (valor.length < teclasDigitadas.length) {
                 teclasDigitadas = valor;
                 areaPalavra.innerHTML = '';
@@ -1174,9 +1161,15 @@
             }
 
             const letraDigitada = valor[valor.length - 1];
+
+            // Ignora acentos isolados que chegam antes de juntar com a vogal
+            const acentosIsolados = ['´', '`', '~', '^', '¨', 'ˆ', '˜', 'DEAD'];
+            if (acentosIsolados.includes(letraDigitada)) {
+                return;
+            }
+
             if (letraDigitada && valor.length > teclasDigitadas.length) {
                 e.target.value = teclasDigitadas;
-                // No input físico, não temos elemento de tecla — usa o centro do campo
                 const campoRect = campoDitado.getBoundingClientRect();
                 const campoFake = { getBoundingClientRect: () => campoRect };
                 processarTeclaDigitada(letraDigitada, campoFake);
@@ -1336,7 +1329,7 @@
             }, 800);
         }
 
-        // ===== FUNÇÃO PRINCIPAL DE FINALIZAÇÃO COM ÁUDIO CORRIGIDO =====
+        // ===== FUNÇÃO PRINCIPAL DE FINALIZAÇÃO =====
         function finalizarPalavra() {
             if (palavraFinalizada) return;
             palavraFinalizada = true;
@@ -1345,20 +1338,14 @@
 
             console.log("🎉 PALAVRA FORMADA:", palavraAlvo);
 
-            // PASSO 1: ATIVA O EFEITO MÁGICO NAS LETRAS (brilho)
             ativarEfeitoMagico();
-
-            // PASSO 2: TOCA O ÁUDIO "palavra_formada.mp3" JUNTO COM O EFEITO DE BRILHO (1,30s)
             tocarPalavraFormada();
 
-            // PASSO 3: SÓ DEPOIS DO SOM ESPECIAL, PRONUNCIA A PALAVRA
-            // Aguarda 1.5 segundos (tempo do áudio de 1.30s + pequeno delay)
             setTimeout(() => {
                 console.log("🔊 Pronunciando palavra:", palavraAlvo);
                 falarTexto(palavraAlvo);
             }, 1500);
 
-            // PASSO 4: REVELA A IMAGEM NO MODO 2
             if (modoAtual === 2 && !imagemRevelada) {
                 setTimeout(() => {
                     imagemOculta.style.display = 'none';
@@ -1370,7 +1357,6 @@
                 }, 1500);
             }
 
-            // PASSO 5: VERIFICA PROGRESSO
             if (indiceFaseAtual >= fases.length - 1) {
                 setTimeout(() => {
                     tocarAudio('audio-palmas-alegria');
@@ -1391,8 +1377,6 @@
                     avancarFase();
                 }, modoAtual === 2 ? 7500 : 5500);
             } else {
-                // Não toca mais nenhum som extra aqui — som_palmas_alegria.mp3
-                // fica reservado só para a tela de comemoração a cada 10 palavras.
                 setTimeout(() => {
                     avancarFase();
                 }, modoAtual === 2 ? 4500 : 3500);
