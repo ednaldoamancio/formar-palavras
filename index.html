@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>FORMANDO PALAVRAS - Alfabetização</title>
     <style>
-        /* Mantive todos os estilos originais - são os mesmos do código anterior */
+        /* Mantive todos os estilos originais */
         :root {
             --fundo-pagina: #E3F2FD;
             --borda-card: #FFB74D;
@@ -650,7 +650,7 @@
 
             <div class="painel-linha-palavra">
                 <div id="area-palavra"></div>
-                <input type="text" id="campo-ditado" placeholder="Digite a palavra aqui..." maxlength="30">
+                <input type="text" id="campo-ditado" placeholder="Digite a palavra aqui..." maxlength="30" autocomplete="off">
             </div>
 
             <div class="painel-linha-botoes">
@@ -1081,9 +1081,10 @@
             if (interagindo) return;
             if (teclasDigitadas.length >= palavraAlvo.length) return;
 
-            const letraEsperada = palavraAlvo[teclasDigitadas.length];
+            const letraEsperada = palavraAlvo[teclasDigitadas.length].normalize('NFC');
+            const letraRecebida = letra.normalize('NFC');
 
-            if (letra !== letraEsperada) {
+            if (letraRecebida !== letraEsperada) {
                 tocarAudio('audio-erro');
                 campoDitado.style.borderColor = 'var(--vermelho-erro)';
                 setTimeout(() => {
@@ -1093,17 +1094,19 @@
             }
 
             interagindo = true;
-            teclasDigitadas += letra;
+            teclasDigitadas += letraRecebida;
             campoDitado.value = teclasDigitadas;
 
-            criarAnimacaoLetraDescendo(letra, eventoTecla);
+            criarAnimacaoLetraDescendo(letraRecebida, eventoTecla);
 
             const espacoAlvo = document.getElementById(`espaco-${teclasDigitadas.length - 1}`);
-            espacoAlvo.innerText = letra;
-            espacoAlvo.classList.add('espaco-preenchido');
+            if (espacoAlvo) {
+                espacoAlvo.innerText = letraRecebida;
+                espacoAlvo.classList.add('espaco-preenchido');
+            }
 
             tocarAudio('audio-acerto-estrelinhas');
-            falarTexto(letra);
+            falarTexto(letraRecebida);
             criarEstrelasFlutuantes();
 
             setTimeout(() => {
@@ -1111,7 +1114,7 @@
                 if (teclasDigitadas.length === palavraAlvo.length) {
                     finalizarPalavra();
                 }
-            }, 600);
+            }, 200);
         }
 
         function processarTeclaApagar() {
@@ -1122,11 +1125,13 @@
             campoDitado.value = teclasDigitadas;
 
             const espaco = document.getElementById(`espaco-${indexRemover}`);
-            espaco.innerText = '';
-            espaco.classList.remove('espaco-preenchido');
+            if (espaco) {
+                espaco.innerText = '';
+                espaco.classList.remove('espaco-preenchido');
+            }
         }
 
-        // ===== SUPORTE A ACENTUAÇÃO E TECLAS MORTAS NO DITADO =====
+        // ===== CORREÇÃO DE ACENTUAÇÃO E COMPOSIÇÃO =====
         let estaCompondoAcento = false;
 
         campoDitado.addEventListener('compositionstart', () => {
@@ -1135,17 +1140,22 @@
 
         campoDitado.addEventListener('compositionend', () => {
             estaCompondoAcento = false;
+            // Executa após a conclusão da combinação do acento (ex: ´ + A = Á)
+            setTimeout(verificarEntradaTexto, 20);
         });
 
         campoDitado.addEventListener('input', (e) => {
             if (modoAtual !== 3) return;
-
-            // Se o sistema operacional está montando a acentuação (ex: ´ + a), aguarda concluir
             if (estaCompondoAcento || e.isComposing) return;
+            verificarEntradaTexto();
+        });
 
-            const valor = e.target.value.toUpperCase();
+        function verificarEntradaTexto() {
+            if (modoAtual !== 3) return;
 
-            // Lida com apagamento de caracteres
+            const valor = campoDitado.value.toUpperCase().normalize('NFC');
+
+            // Se o usuário apagou letras
             if (valor.length < teclasDigitadas.length) {
                 teclasDigitadas = valor;
                 areaPalavra.innerHTML = '';
@@ -1160,21 +1170,23 @@
                 return;
             }
 
-            const letraDigitada = valor[valor.length - 1];
+            // Se digitou algo novo
+            if (valor.length > teclasDigitadas.length) {
+                const letraDigitada = valor[valor.length - 1];
 
-            // Ignora acentos isolados que chegam antes de juntar com a vogal
-            const acentosIsolados = ['´', '`', '~', '^', '¨', 'ˆ', '˜', 'DEAD'];
-            if (acentosIsolados.includes(letraDigitada)) {
-                return;
-            }
+                // Ignora se for apenas o símbolo do acento ainda não combinado
+                const acentosIsolados = ['´', '`', '~', '^', '¨', 'ˆ', '˜', 'DEAD'];
+                if (acentosIsolados.includes(letraDigitada)) {
+                    return;
+                }
 
-            if (letraDigitada && valor.length > teclasDigitadas.length) {
-                e.target.value = teclasDigitadas;
+                campoDitado.value = teclasDigitadas;
+
                 const campoRect = campoDitado.getBoundingClientRect();
                 const campoFake = { getBoundingClientRect: () => campoRect };
                 processarTeclaDigitada(letraDigitada, campoFake);
             }
-        });
+        }
 
         function criarAnimacaoLetraDescendo(letra, elementoTecla) {
             const el = document.createElement('div');
@@ -1288,9 +1300,10 @@
         function processarCliqueLetra(letra, elementoDOM) {
             if (interagindo) return;
 
-            const letraEsperada = palavraAlvo[letrasFormadas.length];
+            const letraEsperada = palavraAlvo[letrasFormadas.length].normalize('NFC');
+            const letraRecebida = letra.normalize('NFC');
 
-            if (letra !== letraEsperada) {
+            if (letraRecebida !== letraEsperada) {
                 tocarAudio('audio-erro');
                 elementoDOM.classList.add('tremendo');
                 setTimeout(() => elementoDOM.classList.remove('tremendo'), 400);
@@ -1298,7 +1311,7 @@
             }
 
             interagindo = true;
-            falarTexto(letra);
+            falarTexto(letraRecebida);
 
             const indexAtual = letrasFormadas.length;
             const espacoAlvo = document.getElementById(`espaco-${indexAtual}`);
@@ -1314,13 +1327,13 @@
 
             setTimeout(() => {
                 elementoDOM.style.display = 'none';
-                espacoAlvo.innerText = letra;
+                espacoAlvo.innerText = letraRecebida;
                 espacoAlvo.classList.add('espaco-preenchido');
 
                 tocarAudio('audio-acerto-estrelinhas');
                 criarEstrelasFlutuantes();
 
-                letrasFormadas.push(letra);
+                letrasFormadas.push(letraRecebida);
                 interagindo = false;
 
                 if (letrasFormadas.length === palavraAlvo.length) {
