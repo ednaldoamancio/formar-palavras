@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>FORMANDO PALAVRAS - Alfabetização</title>
     <style>
-        /* Mantive todos os estilos originais */
         :root {
             --fundo-pagina: #E3F2FD;
             --borda-card: #FFB74D;
@@ -475,6 +474,7 @@
             font-weight: bold;
             color: var(--azul-petroleo);
             outline: none;
+            background-color: #FFF;
         }
 
         #campo-ditado::placeholder { color: #aaa; text-transform: none; }
@@ -650,7 +650,7 @@
 
             <div class="painel-linha-palavra">
                 <div id="area-palavra"></div>
-                <input type="text" id="campo-ditado" placeholder="Digite a palavra aqui..." maxlength="30" autocomplete="off">
+                <input type="text" id="campo-ditado" placeholder="Digite a palavra aqui..." maxlength="30" readonly inputmode="none" tabindex="-1">
             </div>
 
             <div class="painel-linha-botoes">
@@ -691,13 +691,13 @@
     <audio id="audio-palavra-formada" src="palavra_formada.mp3" preload="auto"></audio>
 
     <script>
+        // DETECÇÃO DE DISPOSITIVOS TOUCHSCREEN / CELULARES E TABLETS
+        const eDispositivoTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
         // ===== FUNÇÃO PARA TOCAR ÁUDIO COM VERIFICAÇÃO =====
         function tocarAudio(idAudio) {
             const audio = document.getElementById(idAudio);
-            if (!audio) {
-                console.log("Áudio não encontrado:", idAudio);
-                return;
-            }
+            if (!audio) return;
 
             audio.pause();
             audio.currentTime = 0;
@@ -707,30 +707,19 @@
             }
             
             const promessa = audio.play();
-            
             if (promessa !== undefined) {
-                promessa
-                    .then(() => {
-                        console.log("Áudio tocando:", idAudio);
-                    })
-                    .catch(error => {
-                        console.log("Erro ao tocar áudio:", idAudio, error);
-                        setTimeout(() => {
-                            audio.play().catch(e => {
-                                console.log("Falha na segunda tentativa:", idAudio, e);
-                            });
-                        }, 100);
-                    });
+                promessa.catch(error => {
+                    setTimeout(() => {
+                        audio.play().catch(e => {});
+                    }, 100);
+                });
             }
         }
 
-        // ===== FUNÇÃO PARA TOCAR O ÁUDIO DE PALAVRA FORMADA (ESPECIAL) =====
+        // ===== FUNÇÃO PARA TOCAR O ÁUDIO DE PALAVRA FORMADA =====
         function tocarPalavraFormada() {
             const audio = document.getElementById('audio-palavra-formada');
-            if (!audio) {
-                console.log("Áudio de palavra formada não encontrado!");
-                return;
-            }
+            if (!audio) return;
 
             audio.pause();
             audio.currentTime = 0;
@@ -740,39 +729,20 @@
                 audio.load();
             }
             
-            console.log("Tentando tocar palavra_formada.mp3 (1.30s) - src:", audio.src);
-            
             const promessa = audio.play();
-            
             if (promessa !== undefined) {
-                promessa
-                    .then(() => {
-                        console.log("✅ palavra_formada.mp3 tocando com sucesso!");
-                    })
-                    .catch(error => {
-                        console.log("❌ Erro ao tocar palavra_formada.mp3:", error);
-                        setTimeout(() => {
-                            audio.play().catch(e => {
-                                console.log("Falha no fallback:", e);
-                            });
-                        }, 200);
-                    });
+                promessa.catch(error => {
+                    setTimeout(() => {
+                        audio.play().catch(e => {});
+                    }, 200);
+                });
             }
         }
 
-        // ===== FUNÇÃO DE PRÉ-CARREGAMENTO DOS ÁUDIOS =====
         function preCarregarAudios() {
             const audios = document.querySelectorAll('audio');
             audios.forEach(audio => {
-                audio.addEventListener('error', () => {
-                    const codigo = audio.error ? audio.error.code : 'desconhecido';
-                    console.error(
-                        `❌ FALHA AO CARREGAR ÁUDIO "${audio.id}" (arquivo: ${audio.currentSrc || audio.src}). ` +
-                        `Código do erro: ${codigo}. Verifique se o arquivo existe exatamente com esse nome.`
-                    );
-                });
                 audio.load();
-                console.log("Áudio pré-carregado:", audio.id, "->", audio.src);
             });
         }
 
@@ -808,12 +778,9 @@
             };
         }
 
-        // ===== DEMAIS FUNÇÕES DO JOGO =====
         function toggleFullscreen() {
             if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(err => {
-                    console.log("Erro ao tentar abrir tela cheia:", err);
-                });
+                document.documentElement.requestFullscreen().catch(err => {});
             } else {
                 if (document.exitFullscreen) {
                     document.exitFullscreen();
@@ -900,7 +867,7 @@
             if (!musicaIniciada) {
                 audioFundo.play().then(() => {
                     musicaIniciada = true;
-                }).catch(e => console.log("Aguardando interação para tocar a música."));
+                }).catch(e => {});
             }
         }, { once: true });
 
@@ -977,7 +944,6 @@
                 areaLetras.style.display = 'flex';
                 campoDitado.style.display = 'block';
                 campoDitado.value = '';
-                campoDitado.focus();
                 tecladoVirtual.style.display = 'flex';
                 criarTecladoVirtual();
                 areaLetras.appendChild(tecladoVirtual);
@@ -1078,7 +1044,7 @@
         }
 
         function processarTeclaDigitada(letra, eventoTecla) {
-            if (interagindo) return;
+            if (interagindo || palavraFinalizada) return;
             if (teclasDigitadas.length >= palavraAlvo.length) return;
 
             const letraEsperada = palavraAlvo[teclasDigitadas.length].normalize('NFC');
@@ -1097,7 +1063,9 @@
             teclasDigitadas += letraRecebida;
             campoDitado.value = teclasDigitadas;
 
-            criarAnimacaoLetraDescendo(letraRecebida, eventoTecla);
+            if (eventoTecla) {
+                criarAnimacaoLetraDescendo(letraRecebida, eventoTecla);
+            }
 
             const espacoAlvo = document.getElementById(`espaco-${teclasDigitadas.length - 1}`);
             if (espacoAlvo) {
@@ -1131,60 +1099,75 @@
             }
         }
 
-        // ===== CORREÇÃO DE ACENTUAÇÃO E COMPOSIÇÃO =====
-        let estaCompondoAcento = false;
+        // ===== SISTEMA GLOBAL DE DIGITAÇÃO PARA TECLADOS FÍSICOS (SOMENTE DESKTOP) =====
+        let estaCompondoAcentoGlobal = false;
 
-        campoDitado.addEventListener('compositionstart', () => {
-            estaCompondoAcento = true;
+        window.addEventListener('compositionstart', () => {
+            if (eDispositivoTouch) return;
+            estaCompondoAcentoGlobal = true;
         });
 
-        campoDitado.addEventListener('compositionend', () => {
-            estaCompondoAcento = false;
-            // Executa após a conclusão da combinação do acento (ex: ´ + A = Á)
-            setTimeout(verificarEntradaTexto, 20);
+        window.addEventListener('compositionend', (e) => {
+            if (eDispositivoTouch) return;
+            estaCompondoAcentoGlobal = false;
+            const char = e.data ? e.data.toUpperCase().normalize('NFC') : '';
+            if (char) {
+                processarEntradaTecladoFisico(char);
+            }
         });
 
-        campoDitado.addEventListener('input', (e) => {
-            if (modoAtual !== 3) return;
-            if (estaCompondoAcento || e.isComposing) return;
-            verificarEntradaTexto();
-        });
+        window.addEventListener('keydown', (e) => {
+            if (eDispositivoTouch) return; // Bloqueia teclados em celulares/tablets
+            if (estaCompondoAcentoGlobal || e.isComposing) return;
 
-        function verificarEntradaTexto() {
-            if (modoAtual !== 3) return;
-
-            const valor = campoDitado.value.toUpperCase().normalize('NFC');
-
-            // Se o usuário apagou letras
-            if (valor.length < teclasDigitadas.length) {
-                teclasDigitadas = valor;
-                areaPalavra.innerHTML = '';
-                criarEspacos();
-                for (let i = 0; i < teclasDigitadas.length; i++) {
-                    const espaco = document.getElementById(`espaco-${i}`);
-                    if (espaco) {
-                        espaco.innerText = teclasDigitadas[i];
-                        espaco.classList.add('espaco-preenchido');
-                    }
+            if (e.key === 'Backspace') {
+                if (modoAtual === 3) {
+                    processarTeclaApagar();
                 }
                 return;
             }
 
-            // Se digitou algo novo
-            if (valor.length > teclasDigitadas.length) {
-                const letraDigitada = valor[valor.length - 1];
+            if (e.key.length !== 1) return;
 
-                // Ignora se for apenas o símbolo do acento ainda não combinado
-                const acentosIsolados = ['´', '`', '~', '^', '¨', 'ˆ', '˜', 'DEAD'];
-                if (acentosIsolados.includes(letraDigitada)) {
-                    return;
+            // Ignora acentos isolados até que a vogal seja combinada
+            const acentosIsolados = ['´', '`', '~', '^', '¨', 'ˆ', '˜', 'Dead'];
+            if (acentosIsolados.includes(e.key)) return;
+
+            const char = e.key.toUpperCase().normalize('NFC');
+            processarEntradaTecladoFisico(char);
+        });
+
+        function processarEntradaTecladoFisico(letra) {
+            if (interagindo || palavraFinalizada) return;
+
+            if (modoAtual === 1 || modoAtual === 2) {
+                const indexEsperado = letrasFormadas.length;
+                if (indexEsperado >= palavraAlvo.length) return;
+
+                const letraEsperada = palavraAlvo[indexEsperado].normalize('NFC');
+
+                // Encontra a primeira letra flutuante na tela que corresponde à letra digitada
+                const elementosLetras = Array.from(document.querySelectorAll('.letra-solta'));
+                const elDisponivel = elementosLetras.find(el => 
+                    el.innerText.normalize('NFC') === letra && el.style.display !== 'none'
+                );
+
+                if (letra === letraEsperada && elDisponivel) {
+                    processarCliqueLetra(letra, elDisponivel);
+                } else {
+                    tocarAudio('audio-erro');
+                    if (elDisponivel) {
+                        elDisponivel.classList.add('tremendo');
+                        setTimeout(() => elDisponivel.classList.remove('tremendo'), 400);
+                    } else {
+                        areaPalavra.classList.add('tremendo');
+                        setTimeout(() => areaPalavra.classList.remove('tremendo'), 400);
+                    }
                 }
-
-                campoDitado.value = teclasDigitadas;
-
+            } else if (modoAtual === 3) {
                 const campoRect = campoDitado.getBoundingClientRect();
                 const campoFake = { getBoundingClientRect: () => campoRect };
-                processarTeclaDigitada(letraDigitada, campoFake);
+                processarTeclaDigitada(letra, campoFake);
             }
         }
 
@@ -1349,13 +1332,10 @@
             interagindo = true;
             palavrasConcluidas++;
 
-            console.log("🎉 PALAVRA FORMADA:", palavraAlvo);
-
             ativarEfeitoMagico();
             tocarPalavraFormada();
 
             setTimeout(() => {
-                console.log("🔊 Pronunciando palavra:", palavraAlvo);
                 falarTexto(palavraAlvo);
             }, 1500);
 
