@@ -694,6 +694,64 @@
         // DETECÇÃO DE DISPOSITIVOS TOUCHSCREEN / CELULARES E TABLETS
         const eDispositivoTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
 
+        // ===== ELEMENTO NATIVO INVISÍVEL PARA CAPTURA DE TECLADO FÍSICO COM ACENTUAÇÃO =====
+        const inputCapturaTeclado = document.createElement('input');
+        inputCapturaTeclado.type = 'text';
+        inputCapturaTeclado.id = 'input-captura-teclado';
+        inputCapturaTeclado.style.position = 'absolute';
+        inputCapturaTeclado.style.opacity = '0';
+        inputCapturaTeclado.style.pointerEvents = 'none';
+        inputCapturaTeclado.style.left = '-9999px';
+        inputCapturaTeclado.style.top = '-9999px';
+        inputCapturaTeclado.autocomplete = 'off';
+        document.body.appendChild(inputCapturaTeclado);
+
+        let estaCompondoAcentoGlobal = false;
+
+        if (!eDispositivoTouch) {
+            // Mantém o foco no input nativo em computadores desktop para capturar composições de acento
+            document.addEventListener('click', () => {
+                if (telaJogo.style.display === 'flex') {
+                    inputCapturaTeclado.focus();
+                }
+            });
+
+            inputCapturaTeclado.addEventListener('compositionstart', () => {
+                estaCompondoAcentoGlobal = true;
+            });
+
+            inputCapturaTeclado.addEventListener('compositionend', () => {
+                estaCompondoAcentoGlobal = false;
+                setTimeout(processarCapturaTexto, 20);
+            });
+
+            inputCapturaTeclado.addEventListener('input', (e) => {
+                if (estaCompondoAcentoGlobal || e.isComposing) return;
+                processarCapturaTexto();
+            });
+
+            inputCapturaTeclado.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace') {
+                    processarTeclaApagar();
+                    inputCapturaTeclado.value = '';
+                }
+            });
+        }
+
+        function processarCapturaTexto() {
+            const valor = inputCapturaTeclado.value.toUpperCase().normalize('NFC');
+            inputCapturaTeclado.value = '';
+
+            if (!valor) return;
+
+            for (let char of valor) {
+                const acentosIsolados = ['´', '`', '~', '^', '¨', 'ˆ', '˜', 'DEAD'];
+                if (acentosIsolados.includes(char)) continue;
+
+                processarEntradaTecladoFisico(char);
+            }
+        }
+
         // ===== FUNÇÃO PARA TOCAR ÁUDIO COM VERIFICAÇÃO =====
         function tocarAudio(idAudio) {
             const audio = document.getElementById(idAudio);
@@ -961,6 +1019,10 @@
                 }
                 espalharLetras();
             }
+
+            if (!eDispositivoTouch) {
+                setTimeout(() => inputCapturaTeclado.focus(), 100);
+            }
         }
 
         function criarEspacos() {
@@ -1086,59 +1148,26 @@
         }
 
         function processarTeclaApagar() {
-            if (interagindo || teclasDigitadas.length === 0) return;
+            if (interagindo || palavraFinalizada) return;
 
-            const indexRemover = teclasDigitadas.length - 1;
-            teclasDigitadas = teclasDigitadas.slice(0, -1);
-            campoDitado.value = teclasDigitadas;
+            if (modoAtual === 3) {
+                if (teclasDigitadas.length === 0) return;
+                const indexRemover = teclasDigitadas.length - 1;
+                teclasDigitadas = teclasDigitadas.slice(0, -1);
+                campoDitado.value = teclasDigitadas;
 
-            const espaco = document.getElementById(`espaco-${indexRemover}`);
-            if (espaco) {
-                espaco.innerText = '';
-                espaco.classList.remove('espaco-preenchido');
+                const espaco = document.getElementById(`espaco-${indexRemover}`);
+                if (espaco) {
+                    espaco.innerText = '';
+                    espaco.classList.remove('espaco-preenchido');
+                }
             }
         }
 
-        // ===== SISTEMA GLOBAL DE DIGITAÇÃO PARA TECLADOS FÍSICOS (SOMENTE DESKTOP) =====
-        let estaCompondoAcentoGlobal = false;
-
-        window.addEventListener('compositionstart', () => {
-            if (eDispositivoTouch) return;
-            estaCompondoAcentoGlobal = true;
-        });
-
-        window.addEventListener('compositionend', (e) => {
-            if (eDispositivoTouch) return;
-            estaCompondoAcentoGlobal = false;
-            const char = e.data ? e.data.toUpperCase().normalize('NFC') : '';
-            if (char) {
-                processarEntradaTecladoFisico(char);
-            }
-        });
-
-        window.addEventListener('keydown', (e) => {
-            if (eDispositivoTouch) return; // Bloqueia teclados em celulares/tablets
-            if (estaCompondoAcentoGlobal || e.isComposing) return;
-
-            if (e.key === 'Backspace') {
-                if (modoAtual === 3) {
-                    processarTeclaApagar();
-                }
-                return;
-            }
-
-            if (e.key.length !== 1) return;
-
-            // Ignora acentos isolados até que a vogal seja combinada
-            const acentosIsolados = ['´', '`', '~', '^', '¨', 'ˆ', '˜', 'Dead'];
-            if (acentosIsolados.includes(e.key)) return;
-
-            const char = e.key.toUpperCase().normalize('NFC');
-            processarEntradaTecladoFisico(char);
-        });
-
         function processarEntradaTecladoFisico(letra) {
             if (interagindo || palavraFinalizada) return;
+
+            const letraRecebida = letra.normalize('NFC');
 
             if (modoAtual === 1 || modoAtual === 2) {
                 const indexEsperado = letrasFormadas.length;
@@ -1146,14 +1175,13 @@
 
                 const letraEsperada = palavraAlvo[indexEsperado].normalize('NFC');
 
-                // Encontra a primeira letra flutuante na tela que corresponde à letra digitada
                 const elementosLetras = Array.from(document.querySelectorAll('.letra-solta'));
                 const elDisponivel = elementosLetras.find(el => 
-                    el.innerText.normalize('NFC') === letra && el.style.display !== 'none'
+                    el.innerText.normalize('NFC') === letraRecebida && el.style.display !== 'none'
                 );
 
-                if (letra === letraEsperada && elDisponivel) {
-                    processarCliqueLetra(letra, elDisponivel);
+                if (letraRecebida === letraEsperada && elDisponivel) {
+                    processarCliqueLetra(letraRecebida, elDisponivel);
                 } else {
                     tocarAudio('audio-erro');
                     if (elDisponivel) {
@@ -1167,7 +1195,7 @@
             } else if (modoAtual === 3) {
                 const campoRect = campoDitado.getBoundingClientRect();
                 const campoFake = { getBoundingClientRect: () => campoRect };
-                processarTeclaDigitada(letra, campoFake);
+                processarTeclaDigitada(letraRecebida, campoFake);
             }
         }
 
