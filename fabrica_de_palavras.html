@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fábrica de Palavras - Método Paulo Freire</title>
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #292F36;
+            --light: #F7FFF7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 0px var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        .game-container {
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 25px;
+            max-width: 800px;
+            width: 100%;
+            border: 4px solid var(--secondary);
+        }
+
+        .generator-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #E8F8F5;
+            padding: 15px 25px;
+            border-radius: 18px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .word-theme {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .emoji-box {
+            font-size: 3.5rem;
+            background: white;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .word-info h2 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            letter-spacing: 3px;
+        }
+
+        .btn-speak {
+            background: var(--accent);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.1s;
+        }
+
+        .btn-speak:active {
+            transform: scale(0.95);
+        }
+
+        .workbench {
+            background: #FFF9DB;
+            border: 3px dashed #FCC419;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .workbench-title {
+            font-size: 1.1rem;
+            color: #866100;
+            margin-bottom: 10px;
+        }
+
+        .slots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            min-height: 70px;
+            margin-bottom: 15px;
+        }
+
+        .slot {
+            width: 90px;
+            height: 70px;
+            background: white;
+            border: 3px solid #FCC419;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-clear {
+            background: #E9ECEF;
+            color: #495057;
+        }
+
+        .btn-check {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 0 #D64545;
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+        }
+
+        .discovery-cards h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .family-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .syllable-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            width: 75px;
+            height: 60px;
+            border-radius: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #36A39B;
+            transition: transform 0.1s;
+        }
+
+        .syllable-btn.family-2 {
+            background: #5C7CFA;
+            box-shadow: 0 4px 0 #3B5BDB;
+        }
+
+        .syllable-btn:active {
+            transform: translateY(3px);
+            box-shadow: none;
+        }
+
+        .discovered-list {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #EEE;
+            text-align: center;
+        }
+
+        .badge-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .word-badge {
+            background: #D3F9D8;
+            color: #2B8A3E;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px solid #8CE99A;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            max-width: 500px;
+            text-align: center;
+            border: 5px solid var(--accent);
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-emoji {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .modal h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .modal p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .btn-next {
+            background: var(--secondary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .feedback-msg {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            min-height: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✨ Fábrica de Palavras ✨</h1>
+        <p class="subtitle">Descobrindo sílabas e lendo o nosso mundo (5 a 7 anos)</p>
+    </header>
+
+    <main class="game-container">
+        <section class="generator-section">
+            <div class="word-theme">
+                <div class="emoji-box" id="gen-emoji">⚽</div>
+                <div class="word-info">
+                    <small>Palavra Geradora:</small>
+                    <h2 id="gen-word">BO - LA</h2>
+                </div>
+            </div>
+            <div>
+                <button class="btn-speak" onclick="speakWord(currentLevel.word)">🔊 Ouvir</button>
+                <button class="btn-speak" style="background: #E5DBFF;" onclick="nextLevel()">Trocar Palavra ➡️</button>
+            </div>
+        </section>
+
+        <section class="workbench">
+            <div class="workbench-title">Clique nas sílabas abaixo para formar uma palavra nova!</div>
+            <div class="slots">
+                <div class="slot" id="slot-0"></div>
+                <div class="slot" id="slot-1"></div>
+            </div>
+            <div class="controls">
+                <button class="btn btn-clear" onclick="clearSlots()">🗑️ Limpar</button>
+                <button class="btn btn-check" onclick="checkWord()">🌟 Descobrir Palavra!</button>
+            </div>
+            <div class="feedback-msg" id="feedback"></div>
+        </section>
+
+        <section class="discovery-cards">
+            <h3>Fichas de Descoberta</h3>
+            <div class="family-row" id="family-1"></div>
+            <div class="family-row" id="family-2"></div>
+        </section>
+
+        <section class="discovered-list">
+            <strong>Palavras que você já descobriu nesta fase:</strong>
+            <div class="badge-container" id="discovered-badges"></div>
+        </section>
+    </main>
+
+    <div class="modal" id="world-modal">
+        <div class="modal-content">
+            <div class="modal-emoji" id="modal-emoji">🎉</div>
+            <h2 id="modal-title">Você formou BOLO!</h2>
+            <p id="modal-question">Roda de Conversa: Quem faz o bolo mais gostoso da sua família? O que precisamos para fazer um bolo?</p>
+            <button class="btn-next" onclick="closeModal()">Continuar Descobrindo!</button>
+        </div>
+    </div>
+
+    <script>
+        const levels = [
+            {
+                word: "BOLA",
+                syllablesDisplay: "BO - LA",
+                emoji: "⚽",
+                family1: ["BA", "BE", "BI", "BO", "BU"],
+                family2: ["LA", "LE", "LI", "LO", "LU"],
+                validWords: {
+                    "BOLA": { emoji: "⚽", question: "Onde você mais gosta de brincar de bola? Todos na sua rua têm um lugar seguro para brincar?" },
+                    "BOLO": { emoji: "🎂", question: "Quem faz bolo na sua casa? Quando comemos bolo juntos?" },
+                    "BALA": { emoji: "🍬", question: "De que sabor de bala você gosta? Por que devemos escovar os dentes depois?" },
+                    "LOBO": { emoji: "🐺", question: "Em quais histórias aparece um lobo? Onde os lobos vivem na natureza?" },
+                    "BULE": { emoji: "🫖", question: "Para que serve um bule? Quem toma café ou chá na sua casa?" }
+                }
+            },
+            {
+                word: "CASA",
+                syllablesDisplay: "CA - SA",
+                emoji: "🏠",
+                family1: ["CA", "CO", "CU", "MA", "ME"],
+                family2: ["SA", "SE", "SI", "SO", "SU"],
+                validWords: {
+                    "CASA": { emoji: "🏠", question: "Como é a sua casa? Toda pessoa tem o direito de ter uma casa para morar?" },
+                    "SACO": { emoji: "🛍️", question: "O que guardamos dentro de um saco? Como cuidamos do lixo da nossa casa?" },
+                    "SUCO": { emoji: "🧃", question: "Qual é a sua fruta favorita para fazer suco? De onde vêm as frutas?" },
+                    "MESA": { emoji: "🪑", question: "O que a sua família faz em volta da mesa?" },
+                    "CAMA": { emoji: "🛏️", question: "Por que dormir bem é importante para aprender e brincar?" },
+                    "MACA": { emoji: "🏥", question: "Onde encontramos uma maca? Quem trabalha nos hospitais cuidando das pessoas?" }
+                }
+            },
+            {
+                word: "GATO",
+                syllablesDisplay: "GA - TO",
+                emoji: "🐱",
+                family1: ["GA", "GO", "GU", "PA", "PE"],
+                family2: ["TA", "TE", "TI", "TO", "TU"],
+                validWords: {
+                    "GATO": { emoji: "🐱", question: "Você conhece algum gato? Como devemos cuidar dos animais do nosso bairro?" },
+                    "PATO": { emoji: "🦆", question: "Onde o pato gosta de nadar? Como é o som que ele faz?" },
+                    "GOTA": { emoji: "💧", question: "De onde vem a gota de chuva? Por que não podemos desperdiçar água?" },
+                    "POTE": { emoji: "🫙", question: "O que podemos guardar dentro de um pote na cozinha?" },
+                    "TAPA": { emoji: "✋", question: "Nossas mãos servem para abraçar e criar! Como resolvemos brigas sem bater?" }
+                }
+            },
+            {
+                word: "PIPA",
+                syllablesDisplay: "PI - PA",
+                emoji: "🪁",
+                family1: ["PA", "PE", "PI", "PO", "PU"],
+                family2: ["PA", "PE", "PI", "PO", "PU"],
+                validWords: {
+                    "PIPA": { emoji: "🪁", question: "O que faz a pipa voar no céu? Por que é perigoso soltar pipa perto de fios de luz?" },
+                    "PAPO": { emoji: "🗣️", question: "Bater um bom papo é conversar! Sobre o que você mais gosta de conversar?" },
+                    "PIPO": { emoji: "🍿", question: "Você gosta de pipoca? De qual planta vem o milho da pipoca?" },
+                    "PAPA": { emoji: "🥣", question: "Quem come papinha? O que você comia quando era bebê?" }
+                }
+            }
+        ];
+
+        let currentLevelIndex = 0;
+        let currentLevel = levels[0];
+        let selectedSyllables = [];
+        let discoveredInLevel = [];
+
+        function loadLevel(index) {
+            currentLevel = levels[index];
+            selectedSyllables = [];
+            discoveredInLevel = [];
+
+            document.getElementById("gen-emoji").textContent = currentLevel.emoji;
+            document.getElementById("gen-word").textContent = currentLevel.syllablesDisplay;
+            document.getElementById("discovered-badges").innerHTML = "";
+            document.getElementById("feedback").textContent = "";
+
+            renderSlots();
+            renderFamilies();
+            speakWord(currentLevel.word);
+        }
+
+        function renderFamilies() {
+            const f1Container = document.getElementById("family-1");
+            const f2Container = document.getElementById("family-2");
+            f1Container.innerHTML = "";
+            f2Container.innerHTML = "";
+
+            currentLevel.family1.forEach(syl => {
+                const btn = document.createElement("button");
+                btn.className = "syllable-btn";
+                btn.textContent = syl;
+                btn.onclick = () => selectSyllable(syl);
+                f1Container.appendChild(btn);
+            });
+
+            currentLevel.family2.forEach(syl => {
+                const btn = document.createElement("button");
+                btn.className = "syllable-btn family-2";
+                btn.textContent = syl;
+                btn.onclick = () => selectSyllable(syl);
+                f2Container.appendChild(btn);
+            });
+        }
+
+        function selectSyllable(syl) {
+            speakWord(syl.toLowerCase());
+            if (selectedSyllables.length < 2) {
+                selectedSyllables.push(syl);
+                renderSlots();
+                document.getElementById("feedback").textContent = "";
+            }
+        }
+
+        function renderSlots() {
+            document.getElementById("slot-0").textContent = selectedSyllables[0] || "";
+            document.getElementById("slot-1").textContent = selectedSyllables[1] || "";
+        }
+
+        function clearSlots() {
+            selectedSyllables = [];
+            renderSlots();
+            document.getElementById("feedback").textContent = "";
+        }
+
+        function checkWord() {
+            const feedback = document.getElementById("feedback");
+
+            if (selectedSyllables.length < 2) {
+                feedback.style.color = "#E67700";
+                feedback.textContent = "Escolha 2 pedacinhos (sílabas) primeiro!";
+                return;
+            }
+
+            const formedWord = selectedSyllables.join("");
+            speakWord(formedWord);
+
+            if (currentLevel.validWords[formedWord]) {
+                const wordData = currentLevel.validWords[formedWord];
+                
+                if (!discoveredInLevel.includes(formedWord)) {
+                    discoveredInLevel.push(formedWord);
+                    addBadge(formedWord, wordData.emoji);
+                }
+
+                document.getElementById("modal-emoji").textContent = wordData.emoji;
+                document.getElementById("modal-title").textContent = `Você formou ${formedWord}!`;
+                document.getElementById("modal-question").textContent = `Roda de Conversa: ${wordData.question}`;
+                document.getElementById("world-modal").style.display = "flex";
+                
+                clearSlots();
+            } else {
+                feedback.style.color = "#D64545";
+                feedback.textContent = `Hmm, "${formedWord}" não está na nossa lista. Tente juntar outras sílabas!`;
+            }
+        }
+
+        function addBadge(word, emoji) {
+            const container = document.getElementById("discovered-badges");
+            const badge = document.createElement("span");
+            badge.className = "word-badge";
+            badge.textContent = `${emoji} ${word}`;
+            container.appendChild(badge);
+        }
+
+        function closeModal() {
+            document.getElementById("world-modal").style.display = "none";
+        }
+
+        function nextLevel() {
+            currentLevelIndex = (currentLevelIndex + 1) % levels.length;
+            loadLevel(currentLevelIndex);
+        }
+
+        function speakWord(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text.toLowerCase());
+                utterance.lang = 'pt-BR';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        window.onload = () => loadLevel(0);
+    </script>
+</body>
+</html>
