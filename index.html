@@ -57,7 +57,7 @@
             border: 6px solid var(--borda-card);
             border-radius: 25px;
             width: 100%;
-            max-width: 950px;
+            max-width: 1180px;
             margin: 20px auto;
             padding: 30px 20px;
             display: flex;
@@ -147,6 +147,7 @@
             transition: transform 0.2s, box-shadow 0.2s;
             cursor: pointer;
             text-align: center;
+            text-decoration: none;
         }
 
         .btn-modo:hover {
@@ -161,6 +162,7 @@
         #btn-modo1 { border: 4px solid var(--vermelho-erro); background-color: #FFF0F2; color: var(--vermelho-erro); }
         #btn-modo2 { border: 4px solid #2196F3; background-color: #E3F2FD; color: #1976D2; }
         #btn-modo3 { border: 4px solid var(--verde-esmeralda); background-color: #E8F5E9; color: var(--verde-esmeralda); }
+        #btn-modo4 { border: 4px solid var(--roxo-magico); background-color: #F3E5F5; color: var(--roxo-magico); }
 
         #tela-jogo {
             display: none;
@@ -634,6 +636,11 @@
                     <span class="modo-nome">Ouvindo e Escrevendo</span>
                     <span class="modo-desc">Ouça a palavra e digite as letras corretas.</span>
                 </div>
+                <a class="btn-modo" id="btn-modo4" href="fabrica_de_pavras.html">
+                    <span class="modo-emoji">🏭</span>
+                    <span class="modo-nome">Fábrica de Palavras</span>
+                    <span class="modo-desc">Crie suas próprias palavras e ouça sua sonoridade!</span>
+                </a>
             </div>
         </div>
     </div>
