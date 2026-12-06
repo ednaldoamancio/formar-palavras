@@ -3,21 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fábrica de Palavras - Método Paulo Freire</title>
+    <title>Fábrica de Palavras – Método Paulo Freire</title>
     <style>
         :root {
-            --primary: #FF6B6B;
-            --secondary: #4ECDC4;
-            --accent: #FFE66D;
-            --dark: #292F36;
-            --light: #F7FFF7;
+            --primary: #D6336C;
+            --primary-dark: #A61E4D;
+            --secondary: #0CA678;
+            --secondary-dark: #087F5B;
+            --tertiary: #3B5BDB;
+            --tertiary-dark: #2B44A8;
+            --accent: #FCC419;
+            --dark: #212529;
+            --muted: #495057;
+            --light: #F8F9FA;
+            --surface: #FFFFFF;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
         }
 
         body {
@@ -27,159 +33,238 @@
             flex-direction: column;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 24px 16px;
+            line-height: 1.5;
         }
 
         header {
             text-align: center;
             margin-bottom: 20px;
+            max-width: 860px;
         }
 
         h1 {
             color: var(--primary);
-            font-size: 2.2rem;
-            text-shadow: 2px 2px 0px var(--accent);
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
         }
 
         .subtitle {
             font-size: 1rem;
-            color: #555;
-            margin-top: 5px;
+            color: var(--muted);
+            margin-top: 4px;
         }
 
         .game-container {
-            background: white;
-            border-radius: 25px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            padding: 25px;
-            max-width: 800px;
+            background: var(--surface);
+            border-radius: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            padding: 24px;
+            max-width: 860px;
             width: 100%;
-            border: 4px solid var(--secondary);
+            border: 3px solid var(--secondary);
         }
 
         .generator-section {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #E8F8F5;
-            padding: 15px 25px;
-            border-radius: 18px;
+            background: #E6FCF5;
+            padding: 16px 22px;
+            border-radius: 16px;
             margin-bottom: 20px;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 16px;
+            border: 1px solid #96F2D7;
         }
 
         .word-theme {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 16px;
         }
 
         .emoji-box {
-            font-size: 3.5rem;
-            background: white;
-            width: 80px;
-            height: 80px;
+            font-size: 3rem;
+            background: var(--surface);
+            width: 76px;
+            height: 76px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .word-info small {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--secondary-dark);
+            letter-spacing: 0.5px;
         }
 
         .word-info h2 {
             font-size: 1.8rem;
             color: var(--dark);
-            letter-spacing: 3px;
+            letter-spacing: 2px;
+        }
+
+        .level-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .btn-speak {
             background: var(--accent);
+            color: var(--dark);
             border: none;
-            padding: 10px 15px;
+            padding: 10px 16px;
             border-radius: 12px;
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
-            font-size: 1rem;
-            transition: transform 0.1s;
+            font-size: 0.95rem;
+            transition: transform 0.1s, filter 0.15s;
+        }
+
+        .btn-speak:hover {
+            filter: brightness(0.96);
         }
 
         .btn-speak:active {
-            transform: scale(0.95);
+            transform: scale(0.96);
+        }
+
+        .btn-next-level {
+            background: #EDF2FF;
+            color: var(--tertiary-dark);
+            border: 1px solid #BAC8FF;
         }
 
         .workbench {
             background: #FFF9DB;
-            border: 3px dashed #FCC419;
-            border-radius: 18px;
+            border: 2px dashed #F59F00;
+            border-radius: 16px;
             padding: 20px;
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 22px;
         }
 
         .workbench-title {
-            font-size: 1.1rem;
-            color: #866100;
-            margin-bottom: 10px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #7C5800;
+            margin-bottom: 4px;
+        }
+
+        .live-analysis {
+            font-size: 0.9rem;
+            color: #5C4200;
+            min-height: 22px;
+            margin-bottom: 12px;
+            font-weight: 600;
         }
 
         .slots {
             display: flex;
             justify-content: center;
+            align-items: center;
             gap: 10px;
-            min-height: 70px;
-            margin-bottom: 15px;
+            min-height: 68px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
         }
 
         .slot {
-            width: 90px;
-            height: 70px;
-            background: white;
+            min-width: 82px;
+            height: 64px;
+            padding: 0 12px;
+            background: var(--surface);
             border: 3px solid #FCC419;
-            border-radius: 15px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
-            font-weight: bold;
+            font-size: 1.75rem;
+            font-weight: 800;
             color: var(--primary);
+            cursor: pointer;
+            transition: transform 0.12s, border-color 0.15s;
+        }
+
+        .slot.filled:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .slot.empty {
+            border-style: dashed;
+            border-color: #FFD43B;
+            background: rgba(255, 255, 255, 0.65);
         }
 
         .controls {
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .btn {
-            padding: 12px 24px;
+            padding: 11px 18px;
             border: none;
-            border-radius: 15px;
-            font-size: 1.1rem;
-            font-weight: bold;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: transform 0.15s, background-color 0.15s;
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+        }
+
+        .btn-backspace {
+            background: #FFF3BF;
+            color: #7C5800;
+            border: 1px solid #FFE066;
         }
 
         .btn-clear {
             background: #E9ECEF;
-            color: #495057;
+            color: var(--dark);
+        }
+
+        .btn-preview {
+            background: #D0EBFF;
+            color: #1864AB;
         }
 
         .btn-check {
             background: var(--primary);
-            color: white;
-            box-shadow: 0 4px 0 #D64545;
+            color: #FFFFFF;
+            box-shadow: 0 4px 0 var(--primary-dark);
         }
 
         .btn-check:hover {
-            transform: translateY(-2px);
+            background: #C2255C;
+        }
+
+        .feedback-msg {
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            min-height: 24px;
         }
 
         .discovery-cards h3 {
             text-align: center;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             color: var(--dark);
+            font-size: 1.15rem;
         }
 
         .family-row {
@@ -192,21 +277,26 @@
 
         .syllable-btn {
             background: var(--secondary);
-            color: white;
+            color: #FFFFFF;
             border: none;
-            width: 75px;
-            height: 60px;
-            border-radius: 15px;
-            font-size: 1.5rem;
-            font-weight: bold;
+            width: 74px;
+            height: 56px;
+            border-radius: 14px;
+            font-size: 1.4rem;
+            font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 4px 0 #36A39B;
+            box-shadow: 0 4px 0 var(--secondary-dark);
             transition: transform 0.1s;
         }
 
         .syllable-btn.family-2 {
-            background: #5C7CFA;
-            box-shadow: 0 4px 0 #3B5BDB;
+            background: var(--tertiary);
+            box-shadow: 0 4px 0 var(--tertiary-dark);
+        }
+
+        .syllable-btn.family-3 {
+            background: #E8590C;
+            box-shadow: 0 4px 0 #B84206;
         }
 
         .syllable-btn:active {
@@ -215,35 +305,73 @@
         }
 
         .discovered-list {
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 2px solid #EEE;
-            text-align: center;
+            margin-top: 22px;
+            padding-top: 16px;
+            border-top: 2px solid #DEE2E6;
+        }
+
+        .discovered-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .progress-pill {
+            background: #E6FCF5;
+            color: var(--secondary-dark);
+            border: 1px solid #96F2D7;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .category-group {
+            margin-top: 10px;
+        }
+
+        .category-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 6px;
         }
 
         .badge-container {
             display: flex;
-            justify-content: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
-            margin-top: 10px;
+            min-height: 36px;
         }
 
         .word-badge {
-            background: #D3F9D8;
+            background: #EBFBEE;
             color: #2B8A3E;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            border: 2px solid #8CE99A;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid #8CE99A;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .word-badge:hover {
+            transform: scale(1.04);
         }
 
         .modal {
             display: none;
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.6);
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(33, 37, 41, 0.65);
             align-items: center;
             justify-content: center;
             padding: 20px;
@@ -251,176 +379,405 @@
         }
 
         .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 25px;
-            max-width: 500px;
+            background: var(--surface);
+            padding: 28px;
+            border-radius: 22px;
+            max-width: 540px;
+            width: 100%;
             text-align: center;
-            border: 5px solid var(--accent);
-            animation: popIn 0.3s ease;
+            border: 4px solid var(--accent);
+            animation: popIn 0.25s ease;
         }
 
         @keyframes popIn {
-            from { transform: scale(0.8); opacity: 0; }
+            from { transform: scale(0.88); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
 
         .modal-emoji {
-            font-size: 4rem;
-            margin-bottom: 10px;
+            font-size: 3.5rem;
+            margin-bottom: 8px;
         }
 
         .modal h2 {
             color: var(--primary);
-            margin-bottom: 10px;
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+        }
+
+        .grammar-box {
+            background: #F1F3F5;
+            border-left: 4px solid var(--tertiary);
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            text-align: left;
+            font-size: 0.92rem;
+            color: var(--dark);
+        }
+
+        .grammar-box strong {
+            color: var(--tertiary-dark);
         }
 
         .modal p {
-            font-size: 1.2rem;
-            line-height: 1.5;
+            font-size: 1.08rem;
+            line-height: 1.55;
             margin-bottom: 20px;
-            color: #333;
+            color: var(--dark);
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
 
         .btn-next {
             background: var(--secondary);
-            color: white;
-            padding: 12px 30px;
+            color: #FFFFFF;
+            padding: 12px 24px;
             border: none;
-            border-radius: 15px;
-            font-size: 1.2rem;
-            font-weight: bold;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
             cursor: pointer;
-        }
-
-        .feedback-msg {
-            margin-top: 10px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            min-height: 25px;
         }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>✨ Fábrica de Palavras ✨</h1>
-        <p class="subtitle">Descobrindo sílabas e lendo o nosso mundo (5 a 7 anos)</p>
+        <h1>Fábrica de Palavras</h1>
+        <p class="subtitle">Alfabetização pelo Método Paulo Freire: dissílabas, trissílabas e polissílabas (5–7 anos)</p>
     </header>
 
     <main class="game-container">
-        <section class="generator-section">
+        <section class="generator-section" aria-label="Palavra Geradora">
             <div class="word-theme">
-                <div class="emoji-box" id="gen-emoji">⚽</div>
+                <div class="emoji-box" id="gen-emoji" aria-hidden="true">⚽</div>
                 <div class="word-info">
-                    <small>Palavra Geradora:</small>
-                    <h2 id="gen-word">BO - LA</h2>
+                    <small>Palavra Geradora</small>
+                    <h2 id="gen-word">BO-LA</h2>
                 </div>
             </div>
-            <div>
-                <button class="btn-speak" onclick="speakWord(currentLevel.word)">🔊 Ouvir</button>
-                <button class="btn-speak" style="background: #E5DBFF;" onclick="nextLevel()">Trocar Palavra ➡️</button>
+            <div class="level-actions">
+                <button class="btn-speak" type="button" onclick="speakWord(currentLevel.word)">🔊 Ouvir Palavra</button>
+                <button class="btn-speak btn-next-level" type="button" onclick="nextLevel()">Trocar Fase ➡️</button>
             </div>
         </section>
 
-        <section class="workbench">
-            <div class="workbench-title">Clique nas sílabas abaixo para formar uma palavra nova!</div>
-            <div class="slots">
-                <div class="slot" id="slot-0"></div>
-                <div class="slot" id="slot-1"></div>
-            </div>
+        <section class="workbench" aria-label="Bancada de Montagem de Sílabas">
+            <div class="workbench-title">Clique nas fichas abaixo para formar dissílabas, trissílabas ou polissílabas:</div>
+            <div class="live-analysis" id="live-analysis" aria-live="polite">Selecione de 2 a 6 sílabas para construir uma palavra.</div>
+            <div class="slots" id="slots-container"></div>
             <div class="controls">
-                <button class="btn btn-clear" onclick="clearSlots()">🗑️ Limpar</button>
-                <button class="btn btn-check" onclick="checkWord()">🌟 Descobrir Palavra!</button>
+                <button class="btn btn-backspace" type="button" onclick="removeLastSyllable()">⬅️ Apagar Última</button>
+                <button class="btn btn-clear" type="button" onclick="clearSlots()">🗑️ Limpar</button>
+                <button class="btn btn-preview" type="button" onclick="previewFormation()">🔉 Ouvir Montagem</button>
+                <button class="btn btn-check" type="button" onclick="checkWord()">🌟 Descobrir Palavra</button>
             </div>
-            <div class="feedback-msg" id="feedback"></div>
+            <div class="feedback-msg" id="feedback" aria-live="polite"></div>
         </section>
 
-        <section class="discovery-cards">
-            <h3>Fichas de Descoberta</h3>
+        <section class="discovery-cards" aria-label="Fichas de Descoberta">
+            <h3>Fichas de Descoberta (Famílias Silábicas)</h3>
             <div class="family-row" id="family-1"></div>
             <div class="family-row" id="family-2"></div>
+            <div class="family-row" id="family-3"></div>
         </section>
 
-        <section class="discovered-list">
-            <strong>Palavras que você já descobriu nesta fase:</strong>
-            <div class="badge-container" id="discovered-badges"></div>
+        <section class="discovered-list" aria-label="Palavras Descobertas">
+            <div class="discovered-header">
+                <strong>Palavras descobertas nesta fase (clique para ouvir):</strong>
+                <span class="progress-pill" id="progress-counter">0 de 0 descobertas</span>
+            </div>
+
+            <div class="category-group">
+                <div class="category-label">Dissílabas (2 sílabas)</div>
+                <div class="badge-container" id="badges-dissilabas"></div>
+            </div>
+
+            <div class="category-group">
+                <div class="category-label">Trissílabas (3 sílabas)</div>
+                <div class="badge-container" id="badges-trissilabas"></div>
+            </div>
+
+            <div class="category-group" id="group-polissilabas">
+                <div class="category-label">Polissílabas (4 ou mais sílabas)</div>
+                <div class="badge-container" id="badges-polissilabas"></div>
+            </div>
         </section>
     </main>
 
-    <div class="modal" id="world-modal">
+    <div class="modal" id="world-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-content">
-            <div class="modal-emoji" id="modal-emoji">🎉</div>
+            <div class="modal-emoji" id="modal-emoji" aria-hidden="true">🎉</div>
             <h2 id="modal-title">Você formou BOLO!</h2>
-            <p id="modal-question">Roda de Conversa: Quem faz o bolo mais gostoso da sua família? O que precisamos para fazer um bolo?</p>
-            <button class="btn-next" onclick="closeModal()">Continuar Descobrindo!</button>
+            <div class="grammar-box" id="modal-grammar"></div>
+            <p id="modal-question"></p>
+            <div class="modal-buttons">
+                <button class="btn-speak" type="button" id="modal-replay-btn">🔊 Ouvir Novamente</button>
+                <button class="btn-next" type="button" onclick="closeModal()">Continuar Descobrindo</button>
+            </div>
         </div>
     </div>
 
     <script>
+        /**
+         * Mapa fonético para pronúncia exata das sílabas isoladas em Português do Brasil (pt-BR).
+         * Evita que o sintetizador reduza vogais finais átonas ("be" -> "bi", "bo" -> "bu")
+         * ou recorra à fonética da língua inglesa.
+         */
+        const SYLLABLE_PHONETICS = {
+            "BA": "bá", "BE": "bê", "BI": "bi", "BO": "bô", "BU": "bu",
+            "LA": "lá", "LE": "lê", "LI": "li", "LO": "lô", "LU": "lu",
+            "CA": "cá",             "CO": "cô", "CU": "cu",
+            "MA": "má", "ME": "mê", "MI": "mi", "MO": "mô", "MU": "mu",
+            "SA": "sá", "SE": "sê", "SI": "si", "SO": "sô", "SU": "su",
+            "GA": "gá",             "GO": "gô", "GU": "gu",
+            "PA": "pá", "PE": "pê", "PI": "pi", "PO": "pô", "PU": "pu",
+            "TA": "tá", "TE": "tê", "TI": "ti", "TO": "tô", "TU": "tu",
+            "NA": "ná", "NE": "nê", "NI": "ni", "NO": "nô", "NU": "nu"
+        };
+
+        /**
+         * Banco lexical estruturado conforme o Vocabulário Ortográfico da Língua Portuguesa (VOLP)
+         * e padrões formais da ABNT (separação silábica com hífen sem espaços e acentuação vigente).
+         */
         const levels = [
             {
                 word: "BOLA",
-                syllablesDisplay: "BO - LA",
+                syllablesDisplay: "BO-LA",
                 emoji: "⚽",
-                family1: ["BA", "BE", "BI", "BO", "BU"],
-                family2: ["LA", "LE", "LI", "LO", "LU"],
+                families: [
+                    ["BA", "BE", "BI", "BO", "BU"],
+                    ["LA", "LE", "LI", "LO", "LU"]
+                ],
                 validWords: {
-                    "BOLA": { emoji: "⚽", question: "Onde você mais gosta de brincar de bola? Todos na sua rua têm um lugar seguro para brincar?" },
-                    "BOLO": { emoji: "🎂", question: "Quem faz bolo na sua casa? Quando comemos bolo juntos?" },
-                    "BALA": { emoji: "🍬", question: "De que sabor de bala você gosta? Por que devemos escovar os dentes depois?" },
-                    "LOBO": { emoji: "🐺", question: "Em quais histórias aparece um lobo? Onde os lobos vivem na natureza?" },
-                    "BULE": { emoji: "🫖", question: "Para que serve um bule? Quem toma café ou chá na sua casa?" }
+                    // Dissílabas (2 sílabas)
+                    "BOLA": { display: "BOLA", syllables: "BO-LA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "⚽", question: "Onde você mais gosta de brincar de bola? Todas as crianças da sua rua têm um lugar seguro para brincar?" },
+                    "BOLO": { display: "BOLO", syllables: "BO-LO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🎂", question: "Quem faz bolo na sua família? Quais ingredientes usamos para preparar um bolo?" },
+                    "BALA": { display: "BALA", syllables: "BA-LA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🍬", question: "De qual sabor de fruta você mais gosta? Por que devemos escovar os dentes depois de comer doces?" },
+                    "LOBO": { display: "LOBO", syllables: "LO-BO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🐺", question: "Você conhece o lobo-guará do cerrado brasileiro? Por que precisamos proteger os animais silvestres?" },
+                    "LOBA": { display: "LOBA", syllables: "LO-BA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🐺", question: "Como as mamães lobas cuidam de seus filhotes na natureza?" },
+                    "BULA": { display: "BULA", syllables: "BU-LA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "📄", question: "Você já viu a bula que vem dentro da caixa de remédio? Por que só adultos podem dar remédios às crianças?" },
+                    "BULE": { display: "BULE", syllables: "BU-LE", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'e': não recebe acento gráfico.", emoji: "🫖", question: "Para que serve um bule? Quem toma café ou chá na sua casa?" },
+                    "BELA": { display: "BELA", syllables: "BE-LA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🌻", question: "O que você acha mais belo na natureza do lugar onde você vive?" },
+                    "BELO": { display: "BELO", syllables: "BE-LO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🌅", question: "Qual é o lugar mais belo que você já visitou com a sua família?" },
+                    "BOBO": { display: "BOBO", syllables: "BO-BO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🤡", question: "Fazer graça e rir juntos é muito bom! Qual brincadeira faz você dar muitas risadas?" },
+                    "BOBA": { display: "BOBA", syllables: "BO-BA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "😄", question: "Você gosta de contar piadas ou histórias engraçadas para os amigos?" },
+                    "BABA": { display: "BABÁ", syllables: "BA-BÁ", count: 2, tonicity: "Oxítona", rule: "Oxítona terminada em 'a': recebe acento agudo obrigatório.", emoji: "👩‍🍼", question: "Quem cuida de você quando os adultos precisam trabalhar? Como agradecemos a quem cuida da gente?" },
+                    "BEBE": { display: "BEBÊ", syllables: "BE-BÊ", count: 2, tonicity: "Oxítona", rule: "Oxítona terminada em 'e' fechado: recebe acento circunflexo obrigatório.", emoji: "👶", question: "Há algum bebê na sua família ou vizinhança? De quais cuidados um bebê precisa para crescer saudável?" },
+                    "BEBA": { display: "BEBA", syllables: "BE-BA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a' (forma verbal de beber): sem acento gráfico.", emoji: "🥤", question: "Beba bastante água todos os dias! De onde vem a água limpa que bebemos em casa?" },
+                    "BEBO": { display: "BEBO", syllables: "BE-BO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o' (forma verbal de beber): sem acento gráfico.", emoji: "💧", question: "O que você mais gosta de beber no café da manhã?" },
+                    "LELE": { display: "LELÉ", syllables: "LE-LÉ", count: 2, tonicity: "Oxítona", rule: "Oxítona terminada em 'e' aberto: recebe acento agudo obrigatório.", emoji: "🤪", question: "Quando brincamos de inventar histórias malucas, usamos a imaginação! Qual história maluca você inventaria?" },
+                    "LULA": { display: "LULA", syllables: "LU-LA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🦑", question: "A lula vive no fundo do mar! Quais outros animais marinhos você conhece?" },
+                    "LALA": { display: "LALÁ", syllables: "LA-LÁ", count: 2, tonicity: "Oxítona", rule: "Oxítona terminada em 'a': recebe acento agudo obrigatório.", emoji: "🎶", question: "Quando cantamos 'lá, lá, lá', fazemos música com a voz! Qual é a sua cantiga preferida?" },
+                    "BIBI": { display: "BIBI", syllables: "BI-BI", count: 2, tonicity: "Oxítona", rule: "Oxítona terminada em 'i': não recebe acento gráfico.", emoji: "🚗", question: "Bibi faz a buzina! Como atravessamos a rua com segurança na faixa de pedestres?" },
+                    "LULU": { display: "LULU", syllables: "LU-LU", count: 2, tonicity: "Oxítona", rule: "Oxítona terminada em 'u': não recebe acento gráfico.", emoji: "🐕", question: "Você conhece algum cachorrinho chamado Lulu? Como cuidamos dos animais de estimação?" },
+                    "BALE": { display: "BALE", syllables: "BA-LE", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'e' (verbo balir, voz da ovelha): sem acento gráfico.", emoji: "🐑", question: "A ovelha bale quando chama seu filhote! Que outros sons de animais você sabe imitar?" },
+
+                    // Trissílabas (3 sílabas)
+                    "BALELA": { display: "BALELA", syllables: "BA-LE-LA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "💬", question: "Balela significa história inventada ou boato. Por que é importante sempre falar a verdade?" },
+                    "BIBELO": { display: "BIBELÔ", syllables: "BI-BE-LÔ", count: 3, tonicity: "Oxítona", rule: "Oxítona terminada em 'o' fechado: recebe acento circunflexo obrigatório.", emoji: "🏺", question: "Bibelô é um pequeno enfeite guardado com carinho. Qual objeto especial existe na estante da sua casa?" },
+                    "BUBALO": { display: "BÚBALO", syllables: "BÚ-BA-LO", count: 3, tonicity: "Proparoxítona", rule: "Proparoxítona: todas as palavras proparoxítonas recebem acento gráfico.", emoji: "🦌", question: "O búbalo é um antílope que vive nas savanas africanas. Como os animais se protegem em grupo?" },
+                    "LOBULO": { display: "LÓBULO", syllables: "LÓ-BU-LO", count: 3, tonicity: "Proparoxítona", rule: "Proparoxítona: todas as palavras proparoxítonas recebem acento gráfico.", emoji: "👂", question: "O lóbulo é a parte macia de baixo da nossa orelha! Como cuidamos da limpeza e saúde dos nossos ouvidos?" },
+                    "LABULO": { display: "LÁBULO", syllables: "LÁ-BU-LO", count: 3, tonicity: "Proparoxítona", rule: "Proparoxítona: todas as palavras proparoxítonas recebem acento gráfico.", emoji: "🌿", question: "Na natureza, muitas folhas têm pequenos recortes chamados lábulos. Você já observou o formato das folhas das árvores?" },
+                    "LABELO": { display: "LABELO", syllables: "LA-BE-LO", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🌺", question: "O labelo é a pétala mais colorida das orquídeas que atrai as abelhas! Por que as abelhas são importantes para as flores?" }
                 }
             },
             {
                 word: "CASA",
-                syllablesDisplay: "CA - SA",
+                syllablesDisplay: "CA-SA",
                 emoji: "🏠",
-                family1: ["CA", "CO", "CU", "MA", "ME"],
-                family2: ["SA", "SE", "SI", "SO", "SU"],
+                families: [
+                    ["CA", "CO", "CU"],
+                    ["SA", "SE", "SI", "SO", "SU"],
+                    ["MA", "ME", "MI", "MO", "MU"]
+                ],
                 validWords: {
-                    "CASA": { emoji: "🏠", question: "Como é a sua casa? Toda pessoa tem o direito de ter uma casa para morar?" },
-                    "SACO": { emoji: "🛍️", question: "O que guardamos dentro de um saco? Como cuidamos do lixo da nossa casa?" },
-                    "SUCO": { emoji: "🧃", question: "Qual é a sua fruta favorita para fazer suco? De onde vêm as frutas?" },
-                    "MESA": { emoji: "🪑", question: "O que a sua família faz em volta da mesa?" },
-                    "CAMA": { emoji: "🛏️", question: "Por que dormir bem é importante para aprender e brincar?" },
-                    "MACA": { emoji: "🏥", question: "Onde encontramos uma maca? Quem trabalha nos hospitais cuidando das pessoas?" }
+                    // Dissílabas
+                    "CASA": { display: "CASA", syllables: "CA-SA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🏠", question: "Como é a sua casa? Toda pessoa tem o direito de ter uma moradia digna e segura?" },
+                    "SACO": { display: "SACO", syllables: "SA-CO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🛍️", question: "Como separamos o lixo reciclável do lixo orgânico na nossa casa?" },
+                    "SUCO": { display: "SUCO", syllables: "SU-CO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🧃", question: "Qual é a sua fruta preferida para fazer suco natural? Quem cultiva as frutas que comemos?" },
+                    "MESA": { display: "MESA", syllables: "ME-SA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🪑", question: "O que a sua família costuma conversar e fazer reunida em volta da mesa?" },
+                    "CAMA": { display: "CAMA", syllables: "CA-MA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🛏️", question: "Por que dormir bem à noite ajuda nosso corpo e nossa mente a aprenderem melhor?" },
+                    "MACA": { display: "MACA", syllables: "MA-CA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🏥", question: "Onde encontramos uma maca? Quem são os profissionais de saúde que cuidam das pessoas nos hospitais?" },
+                    "SOMA": { display: "SOMA", syllables: "SO-MA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "➕", question: "Somar é juntar quantidades e também somar esforços! Como podemos ajudar uns aos outros na escola?" },
+                    "MUSA": { display: "MUSA", syllables: "MU-SA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🎨", question: "Musa é quem inspira os artistas! O que inspira você a desenhar, cantar ou criar?" },
+                    "COCO": { display: "COCO", syllables: "CO-CO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🥥", question: "Você já bebeu água de coco bem gelada? Onde crescem os coqueiros?" },
+                    "MIMO": { display: "MIMO", syllables: "MI-MO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🎁", question: "Um mimo é um gesto de carinho! Qual carinho você gosta de fazer para quem você ama?" },
+
+                    // Trissílabas
+                    "MACACO": { display: "MACACO", syllables: "MA-CA-CO", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🐒", question: "Os macacos vivem nas florestas e ajudam a espalhar sementes! Por que devemos preservar as matas?" },
+                    "CAMISA": { display: "CAMISA", syllables: "CA-MI-SA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "👕", question: "De que material é feita uma camisa de algodão? Quem trabalha na costura das nossas roupas?" },
+                    "CASACO": { display: "CASACO", syllables: "CA-SA-CO", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🧥", question: "Quando sentimos frio, vestimos um casaco. Como podemos ajudar quem precisa de agasalhos no inverno?" },
+                    "MUSICA": { display: "MÚSICA", syllables: "MÚ-SI-CA", count: 3, tonicity: "Proparoxítona", rule: "Proparoxítona: todas as palavras proparoxítonas recebem acento gráfico.", emoji: "🎵", question: "Qual estilo de música faz você querer dançar? Quais instrumentos musicais você conhece?" },
+                    "COMICO": { display: "CÔMICO", syllables: "CÔ-MI-CO", count: 3, tonicity: "Proparoxítona", rule: "Proparoxítona: recebe acento circunflexo na vogal tônica fechada.", emoji: "🎭", question: "Cômico é tudo aquilo que é engraçado! Você já assistiu a uma peça de teatro ou circo?" },
+                    "MIMICA": { display: "MÍMICA", syllables: "MÍ-MI-CA", count: 3, tonicity: "Proparoxítona", rule: "Proparoxítona: todas as palavras proparoxítonas recebem acento gráfico.", emoji: "🤫", question: "Na mímica comunicamos ideias usando apenas gestos do corpo! Você consegue imitar um animal sem falar?" },
+
+                    // Polissílabas (4 sílabas)
+                    "CASAMECO": { display: "CASAMECO", syllables: "CA-SA-ME-CO", count: 4, tonicity: "Paroxítona", rule: "Polissílaba paroxítona terminada em 'o': sem acento gráfico.", emoji: "🏚️", question: "Casameco significa uma casinha bem simples e pequena. O que torna qualquer casa um lar feliz?" },
+                    "MACACUCO": { display: "MACACUCO", syllables: "MA-CA-CU-CO", count: 4, tonicity: "Paroxítona", rule: "Polissílaba paroxítona terminada em 'o': sem acento gráfico.", emoji: "🐦", question: "O macacuco é uma ave brasileira da Mata Atlântica que vive no chão da floresta. Que aves existem no seu bairro?" }
                 }
             },
             {
                 word: "GATO",
-                syllablesDisplay: "GA - TO",
+                syllablesDisplay: "GA-TO",
                 emoji: "🐱",
-                family1: ["GA", "GO", "GU", "PA", "PE"],
-                family2: ["TA", "TE", "TI", "TO", "TU"],
+                families: [
+                    ["GA", "GO", "GU"],
+                    ["TA", "TE", "TI", "TO", "TU"],
+                    ["PA", "PE", "PI", "PO", "PU"]
+                ],
                 validWords: {
-                    "GATO": { emoji: "🐱", question: "Você conhece algum gato? Como devemos cuidar dos animais do nosso bairro?" },
-                    "PATO": { emoji: "🦆", question: "Onde o pato gosta de nadar? Como é o som que ele faz?" },
-                    "GOTA": { emoji: "💧", question: "De onde vem a gota de chuva? Por que não podemos desperdiçar água?" },
-                    "POTE": { emoji: "🫙", question: "O que podemos guardar dentro de um pote na cozinha?" },
-                    "TAPA": { emoji: "✋", question: "Nossas mãos servem para abraçar e criar! Como resolvemos brigas sem bater?" }
+                    // Dissílabas
+                    "GATO": { display: "GATO", syllables: "GA-TO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🐱", question: "Você conhece algum gato? Como devemos cuidar com respeito dos animais do nosso bairro?" },
+                    "PATO": { display: "PATO", syllables: "PA-TO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🦆", question: "Onde o pato gosta de nadar? Como é o formato dos pés do pato para nadar na água?" },
+                    "GOTA": { display: "GOTA", syllables: "GO-TA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "💧", question: "De onde vêm as gotas de chuva? Por que economizar água é cuidar da vida de todos?" },
+                    "POTE": { display: "POTE", syllables: "PO-TE", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'e': não recebe acento gráfico.", emoji: "🫙", question: "O que podemos guardar e reaproveitar dentro de um pote limpo na cozinha?" },
+                    "TAPA": { display: "TAPA", syllables: "TA-PA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "✋", question: "Nossas mãos servem para abraçar, desenhar e ajudar! Como resolvemos desentendimentos conversando?" },
+                    "TATU": { display: "TATU", syllables: "TA-TU", count: 2, tonicity: "Oxítona", rule: "Oxítona terminada em 'u': não recebe acento gráfico.", emoji: "🦔", question: "O tatu tem uma carapaça protetora e cava tocas na terra! Você já ouviu a cantiga 'Tatu-bola'?" },
+                    "TETO": { display: "TETO", syllables: "TE-TO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🏡", question: "O teto protege nossa casa do sol e da chuva. Do que é feito o telhado da sua escola?" },
+                    "TOPO": { display: "TOPO", syllables: "TO-PO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "⛰️", question: "O que conseguimos enxergar lá do topo de um morro ou montanha?" },
+
+                    // Trissílabas
+                    "PATETA": { display: "PATETA", syllables: "PA-TE-TA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🐶", question: "Pateta é um personagem famoso dos desenhos! Qual é o seu personagem de desenho animado favorito?" },
+                    "TAPETE": { display: "TAPETE", syllables: "TA-PE-TE", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'e': não recebe acento gráfico.", emoji: "🧶", question: "Muitos tapetes são tecidos à mão por artesãos! Você já viu alguém tecendo fios?" },
+                    "PEPITA": { display: "PEPITA", syllables: "PE-PI-TA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "✨", question: "Pepita é uma pequena pedra preciosa encontrada na natureza. Por que devemos cuidar dos rios e solos?" },
+                    "TAPITI": { display: "TAPITI", syllables: "TA-PI-TI", count: 3, tonicity: "Oxítona", rule: "Oxítona terminada em 'i': não recebe acento gráfico.", emoji: "🐇", question: "O tapiti é o coelho silvestre brasileiro de orelhas curtas! Como ele se esconde nas matas?" },
+                    "PATATI": { display: "PATATI", syllables: "PA-TA-TI", count: 3, tonicity: "Oxítona", rule: "Oxítona terminada em 'i': não recebe acento gráfico.", emoji: "🎪", question: "Patati lembra o circo e os palhaços! O que você mais gosta de ver em um espetáculo de circo?" },
+                    "PATATA": { display: "PATATÁ", syllables: "PA-TA-TÁ", count: 3, tonicity: "Oxítona", rule: "Oxítona terminada em 'a': recebe acento agudo obrigatório.", emoji: "🤹", question: "Como os artistas de circo treinam malabarismo e equilíbrio para alegrar o público?" },
+
+                    // Polissílabas (4 a 6 sílabas)
+                    "PAPAGATO": { display: "PAPAGATO", syllables: "PA-PA-GA-TO", count: 4, tonicity: "Paroxítona", rule: "Polissílaba paroxítona terminada em 'o': sem acento gráfico.", emoji: "🐈", question: "Brincar de juntar sílabas cria palavras novas e divertidas! Quantas sílabas tem a palavra PA-PA-GA-TO?" },
+                    "PATATIPATATA": { display: "PATATIPATATÁ", syllables: "PA-TA-TI-PA-TA-TÁ", count: 6, tonicity: "Oxítona", rule: "Polissílaba oxítona terminada em 'a': recebe acento agudo na última sílaba.", emoji: "🎉", question: "Você conseguiu montar uma palavra polissílaba de 6 sílabas! Vamos bater palmas para cada sílaba: PA-TA-TI-PA-TA-TÁ!" }
+                }
+            },
+            {
+                word: "BONECA",
+                syllablesDisplay: "BO-NE-CA",
+                emoji: "🪆",
+                families: [
+                    ["BA", "BE", "BI", "BO", "BU"],
+                    ["NA", "NE", "NI", "NO", "NU"],
+                    ["CA", "CO", "CU"]
+                ],
+                validWords: {
+                    // Dissílabas
+                    "BOCA": { display: "BOCA", syllables: "BO-CA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "👄", question: "Com a boca falamos, sorrimos e saboreamos alimentos! Como cuidamos dos nossos dentes e da boca?" },
+                    "BONE": { display: "BONÉ", syllables: "BO-NÉ", count: 2, tonicity: "Oxítona", rule: "Oxítona terminada em 'e' aberto: recebe acento agudo obrigatório.", emoji: "🧢", question: "Quando saímos ao sol forte, o boné protege nossa cabeça e nossos olhos!" },
+                    "NENE": { display: "NENÊ", syllables: "NE-NÊ", count: 2, tonicity: "Oxítona", rule: "Oxítona terminada em 'e' fechado: recebe acento circunflexo obrigatório.", emoji: "🍼", question: "Qual cantiga de ninar você conhece para ajudar um nenê a dormir tranquilo?" },
+                    "BICO": { display: "BICO", syllables: "BI-CO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🐤", question: "Cada ave tem um formato de bico diferente para comer sementes, frutas ou néctar!" },
+                    "CABO": { display: "CABO", syllables: "CA-BO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🧹", question: "O cabo da vassoura ajuda a varrer sem machucar as costas! Como ajudamos a manter a casa limpa?" },
+                    "CUBO": { display: "CUBO", syllables: "CU-BO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🧊", question: "O dado de brincar e o cubo de gelo têm o formato de cubo! Quantos lados tem um dado?" },
+                    "CANA": { display: "CANA", syllables: "CA-NA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🎋", question: "Da cana-de-açúcar fazemos caldo de cana e rapadura! Você já provou caldo de cana?" },
+                    "CONE": { display: "CONE", syllables: "CO-NE", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'e': não recebe acento gráfico.", emoji: "🍦", question: "A casquinha do sorvete e os sinais laranja de trânsito têm forma de cone!" },
+
+                    // Trissílabas
+                    "BONECA": { display: "BONECA", syllables: "BO-NE-CA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🪆", question: "Você conhece as bonecas Abayomi, feitas com nós de tecido sem costura? Todo brinquedo pode ser compartilhado!" },
+                    "BONECO": { display: "BONECO", syllables: "BO-NE-CO", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🧸", question: "Em Pernambuco existem os bonecos gigantes de Olinda e os mamulengos! Você já viu teatro de bonecos?" },
+                    "BANANA": { display: "BANANA", syllables: "BA-NA-NA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🍌", question: "A banana nasce em cachos na bananeira! De que jeito você mais gosta de comer banana?" },
+                    "CANECA": { display: "CANECA", syllables: "CA-NE-CA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "☕", question: "Usar uma caneca reutilizável evita o desperdício de copos descartáveis no planeta!" },
+                    "CABANA": { display: "CABANA", syllables: "CA-BA-NA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "⛺", question: "Você já montou uma cabana com lençóis e cadeiras dentro de casa para ler histórias?" },
+                    "BACANA": { display: "BACANA", syllables: "BA-CA-NA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "👍", question: "Que atitude bacana você teve hoje para ajudar um colega ou familiar?" },
+                    "CONICO": { display: "CÔNICO", syllables: "CÔ-NI-CO", count: 3, tonicity: "Proparoxítona", rule: "Proparoxítona: recebe acento circunflexo obrigatório.", emoji: "📐", question: "Cônico é tudo o que tem formato de cone, como um chapéu de aniversário!" },
+                    "CUBICO": { display: "CÚBICO", syllables: "CÚ-BI-CO", count: 3, tonicity: "Proparoxítona", rule: "Proparoxítona: todas as palavras proparoxítonas recebem acento gráfico.", emoji: "📦", question: "Cúbico é aquilo que tem formato de cubo, como uma caixa quadrada de blocos de montar!" },
+
+                    // Polissílabas (4 sílabas)
+                    "BICONICO": { display: "BICÔNICO", syllables: "BI-CÔ-NI-CO", count: 4, tonicity: "Proparoxítona", rule: "Polissílaba proparoxítona: recebe acento circunflexo obrigatório.", emoji: "⏳", question: "Bicônico é o formato de dois cones unidos, parecido com uma ampulheta ou um pião!" },
+                    "BANANICO": { display: "BANÂNICO", syllables: "BA-NÂ-NI-CO", count: 4, tonicity: "Proparoxítona", rule: "Polissílaba proparoxítona: recebe acento circunflexo obrigatório.", emoji: "🍌", question: "Banânico significa relativo à banana! Que vitaminas deliciosas podemos fazer com banana?" }
                 }
             },
             {
                 word: "PIPA",
-                syllablesDisplay: "PI - PA",
+                syllablesDisplay: "PI-PA",
                 emoji: "🪁",
-                family1: ["PA", "PE", "PI", "PO", "PU"],
-                family2: ["PA", "PE", "PI", "PO", "PU"],
+                families: [
+                    ["PA", "PE", "PI", "PO", "PU"],
+                    ["LA", "LE", "LI", "LO", "LU"],
+                    ["CA", "CO", "CU"]
+                ],
                 validWords: {
-                    "PIPA": { emoji: "🪁", question: "O que faz a pipa voar no céu? Por que é perigoso soltar pipa perto de fios de luz?" },
-                    "PAPO": { emoji: "🗣️", question: "Bater um bom papo é conversar! Sobre o que você mais gosta de conversar?" },
-                    "PIPO": { emoji: "🍿", question: "Você gosta de pipoca? De qual planta vem o milho da pipoca?" },
-                    "PAPA": { emoji: "🥣", question: "Quem come papinha? O que você comia quando era bebê?" }
+                    // Dissílabas
+                    "PIPA": { display: "PIPA", syllables: "PI-PA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🪁", question: "O vento faz a pipa voar alto! Por que devemos soltar pipa apenas em campos abertos, longe dos fios elétricos?" },
+                    "PAPO": { display: "PAPO", syllables: "PA-PO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🗣️", question: "Bater um bom papo é conversar e ouvir o outro! Sobre o que você mais gosta de conversar?" },
+                    "PULO": { display: "PULO", syllables: "PU-LO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🦘", question: "Você gosta de pular corda ou amarelinha? Quais animais dão grandes pulos?" },
+                    "PELO": { display: "PELO", syllables: "PE-LO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o' (sem acento diferencial pelo Acordo Ortográfico vigente).", emoji: "🐕‍🦺", question: "Os pelos protegem o corpo dos cães, gatos e outros mamíferos contra o frio e o sol!" },
+                    "POLO": { display: "POLO", syllables: "PO-LO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o' (sem acento diferencial pelo Acordo Ortográfico vigente).", emoji: "🧊", question: "Nos polos Norte e Sul da Terra faz muito frio e existem grandes geleiras!" },
+                    "LUPA": { display: "LUPA", syllables: "LU-PA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🔍", question: "A lupa aumenta o tamanho das coisas pequenas! O que você gostaria de observar com uma lupa no jardim?" },
+                    "COPO": { display: "COPO", syllables: "CO-PO", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'o': não recebe acento gráfico.", emoji: "🥛", question: "Por que devemos ter cuidado ao segurar copos de vidro?" },
+                    "COLA": { display: "COLA", syllables: "CO-LA", count: 2, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "✂️", question: "O que você mais gosta de criar usando papel, tesoura sem ponta e cola na escola?" },
+
+                    // Trissílabas
+                    "PIPOCA": { display: "PIPOCA", syllables: "PI-PO-CA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "🍿", question: "De qual planta vem o milho da pipoca? Por que o grão estoura quando esquenta na panela?" },
+                    "CAPELA": { display: "CAPELA", syllables: "CA-PE-LA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "⛪", question: "Em muitas comunidades, as pessoas se reúnem em praças e capelas para celebrar festas populares!" },
+                    "PELUCA": { display: "PELUCA", syllables: "PE-LU-CA", count: 3, tonicity: "Paroxítona", rule: "Paroxítona terminada em 'a': não recebe acento gráfico.", emoji: "💇", question: "Peluca significa cabeleira longa! Cada pessoa tem um tipo de cabelo lindo do seu próprio jeito." },
+                    "PILULA": { display: "PÍLULA", syllables: "PÍ-LU-LA", count: 3, tonicity: "Proparoxítona", rule: "Proparoxítona: todas as palavras proparoxítonas recebem acento gráfico.", emoji: "💊", question: "Pílula é um pequeno comprimido medicinal. Quem receita medicamentos quando ficamos doentes?" },
+                    "CUPULA": { display: "CÚPULA", syllables: "CÚ-PU-LA", count: 3, tonicity: "Proparoxítona", rule: "Proparoxítona: todas as palavras proparoxítonas recebem acento gráfico.", emoji: "🏛️", question: "Cúpula é o teto arredondado de grandes construções ou o topo das árvores na floresta!" },
+
+                    // Polissílabas (4 sílabas)
+                    "PELICULA": { display: "PELÍCULA", syllables: "PE-LÍ-CU-LA", count: 4, tonicity: "Proparoxítona", rule: "Polissílaba proparoxítona: todas as proparoxítonas recebem acento gráfico.", emoji: "🎞️", question: "Película é uma camada bem fininha de proteção ou o filme do cinema! Qual filme você mais gostou de assistir?" },
+                    "CAPELUCO": { display: "CAPELUCO", syllables: "CA-PE-LU-CO", count: 4, tonicity: "Paroxítona", rule: "Polissílaba paroxítona terminada em 'o': sem acento gráfico.", emoji: "🧙", question: "Capeluco é um chapéu pontudo usado em histórias de magos e contos de fadas!" }
                 }
             }
         ];
 
+        const MAX_SYLLABLES = 6;
         let currentLevelIndex = 0;
         let currentLevel = levels[0];
         let selectedSyllables = [];
         let discoveredInLevel = [];
+        let ptBrVoice = null;
+
+        function initVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (voices.length > 0) {
+                ptBrVoice =
+                    voices.find(v => v.lang === 'pt-BR' && v.name.includes('Google')) ||
+                    voices.find(v => v.lang === 'pt-BR') ||
+                    voices.find(v => v.lang.toLowerCase().startsWith('pt'));
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            initVoices();
+            window.speechSynthesis.onvoiceschanged = initVoices;
+        }
+
+        function speakText(text, rate = 0.88) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            initVoices();
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'pt-BR';
+            if (ptBrVoice) {
+                utterance.voice = ptBrVoice;
+            }
+            utterance.rate = rate;
+            utterance.pitch = 1.02;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakSyllable(syl) {
+            const phoneticText = SYLLABLE_PHONETICS[syl] || syl.toLowerCase();
+            speakText(phoneticText, 0.82);
+        }
+
+        function speakWord(word) {
+            speakText(word.toLowerCase(), 0.88);
+        }
+
+        function getSyllableCategoryName(count) {
+            if (count === 1) return "Monossílaba";
+            if (count === 2) return "Dissílaba";
+            if (count === 3) return "Trissílaba";
+            return "Polissílaba";
+        }
 
         function loadLevel(index) {
             currentLevel = levels[index];
@@ -429,49 +786,101 @@
 
             document.getElementById("gen-emoji").textContent = currentLevel.emoji;
             document.getElementById("gen-word").textContent = currentLevel.syllablesDisplay;
-            document.getElementById("discovered-badges").innerHTML = "";
             document.getElementById("feedback").textContent = "";
+
+            const hasPolissilabas = Object.values(currentLevel.validWords).some(w => w.count >= 4);
+            document.getElementById("group-polissilabas").style.display = hasPolissilabas ? "block" : "none";
 
             renderSlots();
             renderFamilies();
+            renderDiscoveredBadges();
             speakWord(currentLevel.word);
         }
 
         function renderFamilies() {
-            const f1Container = document.getElementById("family-1");
-            const f2Container = document.getElementById("family-2");
-            f1Container.innerHTML = "";
-            f2Container.innerHTML = "";
+            const containers = [
+                document.getElementById("family-1"),
+                document.getElementById("family-2"),
+                document.getElementById("family-3")
+            ];
 
-            currentLevel.family1.forEach(syl => {
-                const btn = document.createElement("button");
-                btn.className = "syllable-btn";
-                btn.textContent = syl;
-                btn.onclick = () => selectSyllable(syl);
-                f1Container.appendChild(btn);
-            });
+            containers.forEach((container, idx) => {
+                container.innerHTML = "";
+                const family = currentLevel.families[idx];
+                if (!family) return;
 
-            currentLevel.family2.forEach(syl => {
-                const btn = document.createElement("button");
-                btn.className = "syllable-btn family-2";
-                btn.textContent = syl;
-                btn.onclick = () => selectSyllable(syl);
-                f2Container.appendChild(btn);
+                family.forEach(syl => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "syllable-btn" + (idx === 1 ? " family-2" : idx === 2 ? " family-3" : "");
+                    btn.textContent = syl;
+                    btn.setAttribute("aria-label", `Sílaba ${syl}`);
+                    btn.onclick = () => selectSyllable(syl);
+                    container.appendChild(btn);
+                });
             });
         }
 
         function selectSyllable(syl) {
-            speakWord(syl.toLowerCase());
-            if (selectedSyllables.length < 2) {
+            speakSyllable(syl);
+            if (selectedSyllables.length < MAX_SYLLABLES) {
                 selectedSyllables.push(syl);
+                renderSlots();
+                document.getElementById("feedback").textContent = "";
+            } else {
+                const feedback = document.getElementById("feedback");
+                feedback.style.color = "#E67700";
+                feedback.textContent = `Limite de ${MAX_SYLLABLES} sílabas atingido. Clique em "Descobrir Palavra" ou apague uma sílaba.`;
+            }
+        }
+
+        function removeSyllableAt(index) {
+            if (index >= 0 && index < selectedSyllables.length) {
+                selectedSyllables.splice(index, 1);
+                renderSlots();
+                document.getElementById("feedback").textContent = "";
+            }
+        }
+
+        function removeLastSyllable() {
+            if (selectedSyllables.length > 0) {
+                selectedSyllables.pop();
                 renderSlots();
                 document.getElementById("feedback").textContent = "";
             }
         }
 
         function renderSlots() {
-            document.getElementById("slot-0").textContent = selectedSyllables[0] || "";
-            document.getElementById("slot-1").textContent = selectedSyllables[1] || "";
+            const container = document.getElementById("slots-container");
+            const liveAnalysis = document.getElementById("live-analysis");
+            container.innerHTML = "";
+
+            const totalVisualSlots = Math.min(MAX_SYLLABLES, Math.max(2, selectedSyllables.length + 1));
+
+            for (let i = 0; i < totalVisualSlots; i++) {
+                const slot = document.createElement("div");
+                const syl = selectedSyllables[i];
+
+                if (syl) {
+                    slot.className = "slot filled";
+                    slot.textContent = syl;
+                    slot.title = "Clique para remover esta sílaba";
+                    slot.onclick = () => removeSyllableAt(i);
+                } else {
+                    slot.className = "slot empty";
+                    slot.textContent = "";
+                }
+                container.appendChild(slot);
+            }
+
+            if (selectedSyllables.length === 0) {
+                liveAnalysis.textContent = "Selecione de 2 a 6 sílabas para construir uma palavra.";
+            } else if (selectedSyllables.length === 1) {
+                liveAnalysis.textContent = `1 sílaba selecionada (${selectedSyllables[0]}) – adicione pelo menos mais 1 sílaba.`;
+            } else {
+                const cat = getSyllableCategoryName(selectedSyllables.length);
+                liveAnalysis.textContent = `${selectedSyllables.length} sílabas (${cat}) • Separação silábica: ${selectedSyllables.join("-")}`;
+            }
         }
 
         function clearSlots() {
@@ -480,44 +889,91 @@
             document.getElementById("feedback").textContent = "";
         }
 
+        function previewFormation() {
+            const feedback = document.getElementById("feedback");
+            if (selectedSyllables.length === 0) {
+                feedback.style.color = "#E67700";
+                feedback.textContent = "Selecione pelo menos uma sílaba para ouvir.";
+                return;
+            }
+            const rawJoined = selectedSyllables.join("");
+            const wordData = currentLevel.validWords[rawJoined];
+            speakWord(wordData ? wordData.display : rawJoined);
+        }
+
         function checkWord() {
             const feedback = document.getElementById("feedback");
 
             if (selectedSyllables.length < 2) {
-                feedback.style.color = "#E67700";
-                feedback.textContent = "Escolha 2 pedacinhos (sílabas) primeiro!";
+                feedback.style.color = "#D9480F";
+                feedback.textContent = "Escolha pelo menos 2 sílabas para formar uma palavra.";
                 return;
             }
 
-            const formedWord = selectedSyllables.join("");
-            speakWord(formedWord);
+            const rawFormed = selectedSyllables.join("");
+            const wordData = currentLevel.validWords[rawFormed];
 
-            if (currentLevel.validWords[formedWord]) {
-                const wordData = currentLevel.validWords[formedWord];
-                
-                if (!discoveredInLevel.includes(formedWord)) {
-                    discoveredInLevel.push(formedWord);
-                    addBadge(formedWord, wordData.emoji);
+            if (wordData) {
+                speakWord(wordData.display);
+
+                if (!discoveredInLevel.includes(rawFormed)) {
+                    discoveredInLevel.push(rawFormed);
+                    renderDiscoveredBadges();
                 }
 
-                document.getElementById("modal-emoji").textContent = wordData.emoji;
-                document.getElementById("modal-title").textContent = `Você formou ${formedWord}!`;
-                document.getElementById("modal-question").textContent = `Roda de Conversa: ${wordData.question}`;
-                document.getElementById("world-modal").style.display = "flex";
-                
+                openWordModal(wordData);
                 clearSlots();
             } else {
-                feedback.style.color = "#D64545";
-                feedback.textContent = `Hmm, "${formedWord}" não está na nossa lista. Tente juntar outras sílabas!`;
+                speakWord(rawFormed);
+                feedback.style.color = "#C92A2A";
+                feedback.textContent = `A combinação "${selectedSyllables.join("-")}" (${rawFormed}) não consta no vocabulário desta fase. Tente outra combinação.`;
             }
         }
 
-        function addBadge(word, emoji) {
-            const container = document.getElementById("discovered-badges");
-            const badge = document.createElement("span");
-            badge.className = "word-badge";
-            badge.textContent = `${emoji} ${word}`;
-            container.appendChild(badge);
+        function renderDiscoveredBadges() {
+            const disContainer = document.getElementById("badges-dissilabas");
+            const triContainer = document.getElementById("badges-trissilabas");
+            const poliContainer = document.getElementById("badges-polissilabas");
+
+            disContainer.innerHTML = "";
+            triContainer.innerHTML = "";
+            poliContainer.innerHTML = "";
+
+            const totalWords = Object.keys(currentLevel.validWords).length;
+            document.getElementById("progress-counter").textContent = `${discoveredInLevel.length} de ${totalWords} descobertas`;
+
+            discoveredInLevel.forEach(rawKey => {
+                const data = currentLevel.validWords[rawKey];
+                const badge = document.createElement("button");
+                badge.type = "button";
+                badge.className = "word-badge";
+                badge.textContent = `${data.emoji} ${data.display} (${data.syllables})`;
+                badge.title = "Clique para ouvir a pronúncia e rever a explicação";
+                badge.onclick = () => {
+                    speakWord(data.display);
+                    openWordModal(data);
+                };
+
+                if (data.count === 2) {
+                    disContainer.appendChild(badge);
+                } else if (data.count === 3) {
+                    triContainer.appendChild(badge);
+                } else {
+                    poliContainer.appendChild(badge);
+                }
+            });
+        }
+
+        function openWordModal(wordData) {
+            const category = getSyllableCategoryName(wordData.count);
+            document.getElementById("modal-emoji").textContent = wordData.emoji;
+            document.getElementById("modal-title").textContent = `Você formou ${wordData.display}!`;
+            document.getElementById("modal-grammar").innerHTML =
+                `<strong>Separação silábica (ABNT):</strong> ${wordData.syllables} (${category} • ${wordData.tonicity})<br>` +
+                `<strong>Norma ortográfica:</strong> ${wordData.rule}`;
+            document.getElementById("modal-question").textContent = `Roda de Conversa: ${wordData.question}`;
+            document.getElementById("modal-replay-btn").onclick = () => speakWord(wordData.display);
+            document.getElementById("world-modal").style.display = "flex";
         }
 
         function closeModal() {
@@ -527,16 +983,6 @@
         function nextLevel() {
             currentLevelIndex = (currentLevelIndex + 1) % levels.length;
             loadLevel(currentLevelIndex);
-        }
-
-        function speakWord(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text.toLowerCase());
-                utterance.lang = 'pt-BR';
-                utterance.rate = 0.85;
-                window.speechSynthesis.speak(utterance);
-            }
         }
 
         window.onload = () => loadLevel(0);
