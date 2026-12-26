@@ -18,6 +18,7 @@
             --roxo-magico: #9B5DE5;
             --azul-titulo: #00A8E8;
             --rosa-subtitulo: #FF4081;
+            --ouro-brilho: #FFD700;
         }
 
         * {
@@ -40,6 +41,7 @@
             user-select: none;
         }
 
+        /* ===== MENU INICIAL ===== */
         #tela-menu {
             position: absolute;
             top: 0; left: 0;
@@ -75,7 +77,7 @@
             flex-wrap: wrap;
         }
 
-        #btn-voltar-pagina, #btn-tela-cheia-menu {
+        #btn-voltar-pagina, #btn-tela-cheia-menu, #btn-abrir-album-menu {
             background-color: var(--fundo-cards);
             font-size: 1.1rem;
             font-weight: bold;
@@ -91,9 +93,18 @@
             border: 3px solid var(--verde-esmeralda);
             color: var(--verde-esmeralda);
         }
-
         #btn-voltar-pagina:hover {
             background-color: var(--verde-esmeralda);
+            color: var(--fundo-cards);
+            transform: translateY(-2px);
+        }
+
+        #btn-abrir-album-menu {
+            border: 3px solid var(--rosa-subtitulo);
+            color: var(--rosa-subtitulo);
+        }
+        #btn-abrir-album-menu:hover {
+            background-color: var(--rosa-subtitulo);
             color: var(--fundo-cards);
             transform: translateY(-2px);
         }
@@ -102,7 +113,6 @@
             border: 3px solid var(--vermelho-erro);
             color: var(--vermelho-erro);
         }
-
         #btn-tela-cheia-menu:hover {
             background-color: var(--vermelho-erro);
             color: var(--fundo-cards);
@@ -121,7 +131,7 @@
         .subtitulo-menu {
             font-size: 1.3rem;
             color: var(--rosa-subtitulo);
-            margin-bottom: 40px;
+            margin-bottom: 30px;
             text-align: center;
             font-weight: bold;
         }
@@ -143,7 +153,7 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 15px;
+            gap: 12px;
             transition: transform 0.2s, box-shadow 0.2s;
             cursor: pointer;
             text-align: center;
@@ -155,15 +165,17 @@
             box-shadow: 0 10px 20px rgba(0,0,0,0.15);
         }
 
-        .btn-modo .modo-emoji { font-size: 4.5rem; }
-        .btn-modo .modo-nome { font-size: 1.5rem; font-weight: bold; }
-        .btn-modo .modo-desc { font-size: 1rem; font-weight: 600; opacity: 0.9; }
+        .btn-modo .modo-emoji { font-size: 4.2rem; }
+        .btn-modo .modo-nome { font-size: 1.4rem; font-weight: bold; }
+        .btn-modo .modo-desc { font-size: 0.95rem; font-weight: 600; opacity: 0.9; }
+        .btn-modo .modo-qtd { font-size: 0.85rem; font-weight: 800; padding: 3px 10px; border-radius: 12px; background: rgba(0,0,0,0.07); }
 
         #btn-modo1 { border: 4px solid var(--vermelho-erro); background-color: #FFF0F2; color: var(--vermelho-erro); }
         #btn-modo2 { border: 4px solid #2196F3; background-color: #E3F2FD; color: #1976D2; }
         #btn-modo3 { border: 4px solid var(--verde-esmeralda); background-color: #E8F5E9; color: var(--verde-esmeralda); }
         #btn-modo4 { border: 4px solid var(--roxo-magico); background-color: #F3E5F5; color: var(--roxo-magico); }
 
+        /* ===== TELA DE JOGO ===== */
         #tela-jogo {
             display: none;
             flex-direction: column;
@@ -184,7 +196,8 @@
             flex-shrink: 0;
             z-index: 100;
             box-shadow: 0 2px 6px rgba(0,0,0,0.25);
-            height: 48px;
+            height: 50px;
+            gap: 8px;
         }
 
         .topo-botoes-direita {
@@ -193,20 +206,26 @@
             align-items: center;
         }
 
-        #btn-voltar-menu, #btn-musica, #btn-tela-cheia-topo {
+        #btn-voltar-menu, #btn-musica, #btn-tela-cheia-topo, #btn-album-topo {
             background-color: var(--azul-petroleo);
             color: var(--fundo-cards);
             border: 2px solid var(--verde-esmeralda);
             border-radius: 8px;
-            padding: 6px 12px;
+            padding: 6px 10px;
             font-size: 0.85rem;
             font-weight: bold;
             box-shadow: 0 2px 4px rgba(0,0,0,0.3);
             display: flex;
             align-items: center;
             justify-content: center;
+            white-space: nowrap;
         }
 
+        #btn-album-topo {
+            border-color: var(--rosa-subtitulo);
+            background-color: #880E4F;
+        }
+        #btn-album-topo:hover { background-color: var(--rosa-subtitulo); }
         #btn-voltar-menu:hover, #btn-tela-cheia-topo:hover { background-color: var(--vermelho-erro); }
 
         #btn-musica {
@@ -226,12 +245,13 @@
             font-weight: bold;
             border: 1px solid var(--verde-esmeralda);
             text-align: center;
+            white-space: nowrap;
         }
 
-        /* ÁREA DE LETRAS COMPACTA (REDUZIDA) */
+        /* ÁREA DE LETRAS */
         #area-letras {
             flex: 0 0 auto;
-            max-height: 26vh;
+            max-height: 28vh;
             min-height: 90px;
             width: 100%;
             display: flex;
@@ -241,7 +261,7 @@
             padding: 6px;
             box-sizing: border-box;
             gap: 6px;
-            overflow: hidden;
+            overflow-y: auto;
             background-color: var(--azul-piscina);
         }
 
@@ -264,39 +284,18 @@
             transform: rotate(var(--rotacao, 0deg));
         }
 
-        .letra-solta:hover {
-            transform: scale(1.12) rotate(var(--rotacao, 0deg));
-        }
+        .letra-solta:hover { transform: scale(1.12) rotate(var(--rotacao, 0deg)); }
+        .letra-solta.letra-pequena { font-size: 1.6rem; padding: 4px 8px; min-width: 32px; min-height: 40px; }
+        .letra-solta.letra-muito-pequena { font-size: 1.1rem; padding: 3px 5px; min-width: 24px; min-height: 32px; }
+        .letra-solta.usada { opacity: 0.35 !important; pointer-events: none; transform: scale(0.9); }
 
-        .letra-solta.letra-pequena {
-            font-size: 1.6rem;
-            padding: 4px 8px;
-            min-width: 32px;
-            min-height: 40px;
-        }
-
-        .letra-solta.letra-muito-pequena {
-            font-size: 1.1rem;
-            padding: 3px 5px;
-            min-width: 24px;
-            min-height: 32px;
-        }
-
-        .movendo-para-caixa {
-            transition: all 0.8s ease-in-out;
-            z-index: 1000;
-        }
-
-        .tremendo {
-            animation: tremer 0.4s;
-            color: var(--vermelho-erro);
-        }
+        .movendo-para-caixa { transition: all 0.8s ease-in-out; z-index: 1000; }
+        .tremendo { animation: tremer 0.4s; color: var(--vermelho-erro); }
 
         @keyframes cair {
             from { opacity: 0; transform: translateY(-30vh) rotate(var(--rotacao, 0deg)); }
             to { opacity: 1; transform: translateY(0) rotate(var(--rotacao, 0deg)); }
         }
-
         @keyframes tremer {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-6px); }
@@ -304,7 +303,7 @@
             75% { transform: translateX(-6px); }
         }
 
-        /* PAINEL INFERIOR AMPLIADO COM CONTAINER DE IMAGEM 4X MAIOR */
+        /* PAINEL INFERIOR */
         #painel-inferior {
             background-color: var(--azul-petroleo);
             display: flex;
@@ -317,7 +316,7 @@
             z-index: 10;
             flex: 1;
             width: 100%;
-            overflow: hidden;
+            overflow-y: auto;
         }
 
         .painel-linha-imagem, .painel-linha-palavra {
@@ -325,6 +324,8 @@
             justify-content: center;
             align-items: center;
             width: 100%;
+            flex-direction: column;
+            gap: 8px;
         }
 
         .painel-linha-botoes {
@@ -332,7 +333,8 @@
             justify-content: space-between;
             align-items: center;
             width: 100%;
-            max-width: 420px;
+            max-width: 520px;
+            gap: 8px;
         }
 
         .btn-controle {
@@ -346,16 +348,14 @@
             box-shadow: 0 2px 4px rgba(0,0,0,0.3);
             transition: transform 0.2s, background-color 0.2s;
         }
-
         .btn-controle:hover { background-color: #21867a; }
         .btn-controle:active { transform: scale(0.95); }
 
-        /* IMAGEM 4X MAIOR QUE O ORIGINAL (ÁREA 4X) */
         #container-imagem {
             width: 220px;
             height: 220px;
             max-width: 48vw;
-            max-height: 38vh;
+            max-height: 36vh;
             background-color: var(--fundo-cards);
             border-radius: 16px;
             display: flex;
@@ -367,16 +367,117 @@
             box-shadow: 0 6px 16px rgba(0,0,0,0.3);
         }
 
-        #container-imagem img {
-            max-width: 98%;
-            max-height: 98%;
-            border-radius: 8px;
-            object-fit: contain;
+        #container-imagem img { max-width: 98%; max-height: 98%; border-radius: 8px; object-fit: contain; }
+        .imagem-oculta { font-size: 6rem; color: var(--azul-petroleo); }
+
+        /* ===== PAINEL MODO 4 (FÁBRICA DE PALAVRAS) ===== */
+        #painel-fabrica {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 780px;
+            gap: 10px;
+            color: #FFF;
+            text-align: center;
         }
 
-        .imagem-oculta {
-            font-size: 6rem;
+        .fabrica-geradora-box {
+            background: rgba(255,255,255,0.12);
+            border: 3px solid var(--amarelo-dourado);
+            border-radius: 16px;
+            padding: 10px 20px;
+            width: 100%;
+        }
+
+        .fabrica-label {
+            font-size: 0.9rem;
+            color: #FFE082;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fabrica-palavra-geradora {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #FFF;
+            letter-spacing: 4px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        }
+
+        .fabrica-montagem-linha {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        #fabrica-input-display {
+            min-width: 200px;
+            min-height: 50px;
+            background: #FFF;
+            border: 3px solid var(--roxo-magico);
+            border-radius: 12px;
             color: var(--azul-petroleo);
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 16px;
+        }
+
+        .btn-fabrica {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #FFF;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.25);
+        }
+        .btn-fabrica-verificar { background-color: var(--verde-esmeralda); }
+        .btn-fabrica-limpar { background-color: var(--vermelho-erro); }
+        .btn-fabrica-dica { background-color: var(--amarelo-dourado); color: var(--azul-petroleo); }
+
+        #fabrica-encontradas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            min-height: 36px;
+        }
+
+        .chip-encontrada {
+            background-color: var(--verde-esmeralda);
+            color: #FFF;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            border: 2px solid #FFF;
+        }
+
+        .chip-slot-vazio {
+            background-color: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.6);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            border: 2px dashed rgba(255,255,255,0.4);
+        }
+
+        #fabrica-feedback {
+            font-size: 1rem;
+            font-weight: bold;
+            min-height: 22px;
+            color: #FFE082;
         }
 
         #area-palavra {
@@ -419,19 +520,16 @@
 
         @keyframes magiaLetra {
             0% { transform: scale(1) rotate(0deg); background-color: #FFD700; }
-            25% { transform: scale(1.4) rotate(15deg); background-color: #FF6B6B; box-shadow: 0 0 50px rgba(255, 107, 107, 0.9); }
-            50% { transform: scale(0.9) rotate(-10deg); background-color: #4ECDC4; box-shadow: 0 0 50px rgba(78, 205, 196, 0.9); }
-            75% { transform: scale(1.3) rotate(8deg); background-color: #FFE66D; box-shadow: 0 0 50px rgba(255, 230, 109, 0.9); }
-            100% { transform: scale(1) rotate(0deg); background-color: #FFD700; box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); }
+            25% { transform: scale(1.4) rotate(15deg); background-color: #FF6B6B; }
+            50% { transform: scale(0.9) rotate(-10deg); background-color: #4ECDC4; }
+            75% { transform: scale(1.3) rotate(8deg); background-color: #FFE66D; }
+            100% { transform: scale(1) rotate(0deg); background-color: #FFD700; }
         }
 
-        .espaco-letra.estourando {
-            animation: estourar 0.6s ease-out forwards;
-        }
-
+        .espaco-letra.estourando { animation: estourar 0.6s ease-out forwards; }
         @keyframes estourar {
             0% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.8); opacity: 0.8; background-color: #FFD700; box-shadow: 0 0 80px rgba(255, 215, 0, 0.9); }
+            50% { transform: scale(1.8); opacity: 0.8; background-color: #FFD700; }
             100% { transform: scale(1); opacity: 1; }
         }
 
@@ -444,7 +542,6 @@
             z-index: 999;
             animation: particulaVoa 1.5s ease-out forwards;
         }
-
         @keyframes particulaVoa {
             0% { transform: translate(0, 0) scale(1); opacity: 1; }
             100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
@@ -457,20 +554,15 @@
             z-index: 998;
             animation: estrelaExplode 1.2s ease-out forwards;
         }
-
         @keyframes estrelaExplode {
             0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
             100% { transform: translate(var(--dx), var(--dy)) scale(1.5) rotate(360deg); opacity: 0; }
         }
 
-        .espaco-letra.brilhando {
-            animation: brilhar 0.5s ease-in-out 3;
-            box-shadow: 0 0 40px rgba(255, 215, 0, 0.9);
-        }
-
+        .espaco-letra.brilhando { animation: brilhar 0.5s ease-in-out 3; box-shadow: 0 0 40px rgba(255, 215, 0, 0.9); }
         @keyframes brilhar {
             0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
-            50% { box-shadow: 0 0 60px rgba(255, 215, 0, 1), 0 0 100px rgba(255, 107, 107, 0.6); }
+            50% { box-shadow: 0 0 60px rgba(255, 215, 0, 1); }
         }
 
         #campo-ditado {
@@ -489,13 +581,12 @@
             background-color: #FFF;
         }
 
-        #campo-ditado::placeholder { color: #aaa; text-transform: none; }
-
+        /* ===== TELAS FINAIS E FOGOS ===== */
         #tela-fogos, #tela-fim-jogo {
             display: none;
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            z-index: 9999;
+            z-index: 10000;
             flex-direction: column;
             justify-content: center;
             align-items: center;
@@ -503,19 +594,10 @@
             padding: 20px;
         }
 
-        #tela-fogos {
-            background-color: rgba(29, 53, 87, 0.95);
-            opacity: 0;
-            transition: opacity 0.5s;
-        }
-
+        #tela-fogos { background-color: rgba(29, 53, 87, 0.95); opacity: 0; transition: opacity 0.5s; }
         #tela-fogos.ativo, #tela-fim-jogo.ativo { display: flex; }
         #tela-fogos.ativo { opacity: 1; }
-
-        #tela-fim-jogo {
-            background-color: rgba(29, 53, 87, 0.97);
-            gap: 20px;
-        }
+        #tela-fim-jogo { background-color: rgba(29, 53, 87, 0.97); gap: 20px; }
 
         .fogos-emojis { font-size: 4rem; animation: pular 0.8s infinite alternate; }
         .texto-parabens { font-size: 2rem; color: var(--fundo-cards); font-weight: bold; margin-top: 15px; text-shadow: 0 0 15px var(--verde-esmeralda); }
@@ -527,11 +609,246 @@
         .btn-recomecar { background-color: var(--verde-esmeralda); }
         .btn-sair { background-color: var(--vermelho-erro); }
 
-        @keyframes pular {
-            from { transform: scale(1) translateY(0); }
-            to { transform: scale(1.15) translateY(-10px); }
+        @keyframes pular { from { transform: scale(1) translateY(0); } to { transform: scale(1.15) translateY(-10px); } }
+
+        /* ===== MODAL DE NOVA FIGURINHA ===== */
+        #modal-nova-figurinha {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 12000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            text-align: center;
+        }
+        #modal-nova-figurinha.ativo { display: flex; }
+
+        .nova-fig-titulo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #FFD700;
+            margin-bottom: 12px;
+            text-shadow: 0 0 15px rgba(255,215,0,0.8);
+            animation: pular 0.9s infinite alternate;
         }
 
+        .nova-fig-card {
+            background: #FFF;
+            padding: 12px;
+            border-radius: 18px;
+            border: 6px solid #FF4081;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+            max-width: 90vw;
+            max-height: 60vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nova-fig-card.especial-wide {
+            border: 6px solid #FFD700;
+            background: linear-gradient(135deg, #FFF8E1, #FFE082, #FFF3E0);
+            box-shadow: 0 0 35px rgba(255, 215, 0, 0.9), inset 0 0 15px rgba(255, 255, 255, 0.9);
+        }
+
+        .nova-fig-card img {
+            max-width: 100%;
+            max-height: 48vh;
+            border-radius: 10px;
+            object-fit: contain;
+        }
+
+        .nova-fig-info {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--azul-petroleo);
+        }
+
+        .btn-fechar-nova-fig {
+            margin-top: 16px;
+            padding: 12px 28px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            background: var(--rosa-subtitulo);
+            color: #FFF;
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 0 #AD1457;
+        }
+
+        /* ===== ÁLBUM DE FIGURINHAS DA MORANGUINHO ===== */
+        #modal-album {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(29, 53, 87, 0.95);
+            z-index: 11000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+        #modal-album.ativo { display: flex; }
+
+        .album-container {
+            background: #FFF0F5;
+            border: 6px solid var(--rosa-subtitulo);
+            border-radius: 22px;
+            width: 100%;
+            max-width: 980px;
+            max-height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .album-header {
+            background: var(--rosa-subtitulo);
+            color: #FFF;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .btn-fechar-album {
+            background: #FFF;
+            color: var(--rosa-subtitulo);
+            border: none;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .album-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .album-capa-img {
+            max-width: 100%;
+            max-height: 62vh;
+            border-radius: 14px;
+            border: 5px solid #FFD700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .album-pagina-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            width: 100%;
+            max-width: 780px;
+        }
+
+        .figurinha-slot {
+            background: #FFE4EC;
+            border: 3px dashed #F48FB1;
+            border-radius: 14px;
+            min-height: 200px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.2s;
+        }
+
+        .figurinha-slot.wide-slot {
+            grid-column: span 2;
+            min-height: 170px;
+            border: 3px dashed #FFC107;
+            background: #FFF8E1;
+        }
+
+        .figurinha-slot.desbloqueada {
+            border-style: solid;
+            border-color: var(--rosa-subtitulo);
+            background: #FFF;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+        }
+
+        .figurinha-slot.desbloqueada.especial-dourada {
+            border: 4px solid #FFD700;
+            background: linear-gradient(135deg, #FFFDF0 0%, #FFE082 50%, #FFF3C4 100%);
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.55), inset 0 2px 6px rgba(255,255,255,0.95), inset 0 -2px 6px rgba(184,134,11,0.35);
+            transform: translateY(-2px);
+        }
+
+        .figurinha-slot img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 8px;
+            object-fit: contain;
+        }
+
+        .figurinha-slot.wide-slot img {
+            max-height: 190px;
+            width: auto;
+        }
+
+        .selo-especial {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: linear-gradient(45deg, #B8860B, #FFD700, #B8860B);
+            color: #1D3557;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 3px 8px;
+            border-radius: 10px;
+            border: 1px solid #FFF;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .numero-figurinha {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--rosa-subtitulo);
+            margin-top: 6px;
+        }
+        .figurinha-slot.wide-slot .numero-figurinha { color: #B8860B; }
+
+        .cadeado-fig {
+            font-size: 2.5rem;
+            opacity: 0.45;
+        }
+
+        .album-footer {
+            background: #FCE4EC;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid #F8BBD0;
+        }
+
+        .btn-nav-album {
+            background: var(--rosa-subtitulo);
+            color: #FFF;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 18px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .btn-nav-album:disabled { opacity: 0.4; }
+
+        /* ===== TECLADO VIRTUAL ===== */
         #teclado-virtual {
             display: none;
             width: 100%;
@@ -565,44 +882,32 @@
         .tecla-virtual:active { transform: scale(0.92); background-color: var(--verde-esmeralda); color: var(--fundo-cards); }
         .tecla-virtual.tecla-especial { width: auto; min-width: 80px; padding: 0 12px; background-color: var(--vermelho-erro); color: var(--fundo-cards); border-color: var(--vermelho-erro); font-size: 1rem; }
 
-        .letra-descendo { position: fixed; font-size: 4rem; font-weight: bold; color: var(--verde-esmeralda); animation: descerLetra 1s ease-out forwards; z-index: 1000; pointer-events: none; text-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+        .letra-descendo { position: fixed; font-size: 4rem; font-weight: bold; color: var(--verde-esmeralda); animation: descerLetra 1s ease-out forwards; z-index: 1000; pointer-events: none; }
         @keyframes descerLetra { from { opacity: 1; transform: translateY(0) scale(1.5); } to { opacity: 0; transform: translateY(120px) scale(0.8); } }
 
         .estrela-flutuante { position: absolute; font-size: 1.5rem; animation: flutuar 2s ease-out forwards; pointer-events: none; z-index: 2000; }
         @keyframes flutuar { 0% { opacity: 1; transform: translateY(0) scale(0.5) rotate(0deg); } 100% { opacity: 0; transform: translateY(-150px) scale(1.3) rotate(360deg); } }
 
-        /* REGRAS PARA TELAS GRANDES (DESKTOP E TABLETS) */
         @media (min-width: 768px) {
             .titulo-menu { font-size: 3.5rem; margin-top: 10px; }
-            .subtitulo-menu { font-size: 1.5rem; margin-bottom: 50px; }
+            .subtitulo-menu { font-size: 1.5rem; margin-bottom: 40px; }
             .menu-container { padding: 40px; margin: 40px auto; }
-            
-            #container-imagem { 
-                width: 360px; 
-                height: 360px; 
-                max-width: 40vw;
-                max-height: 38vh;
-            }
+            #container-imagem { width: 320px; height: 320px; }
             .imagem-oculta { font-size: 9rem; }
-            
             #painel-inferior { padding: 12px 25px; gap: 10px; }
             .btn-controle { padding: 12px 22px; font-size: 1.1rem; }
             .painel-linha-botoes { max-width: 700px; }
-            
             .espaco-letra { width: 52px; height: 70px; font-size: 2.6rem; }
             .espaco-letra.espaco-pequeno { width: 40px; height: 56px; font-size: 2rem; }
             .espaco-letra.espaco-muito-pequeno { width: 30px; height: 44px; font-size: 1.4rem; }
-            
             .letra-solta { font-size: 3rem; min-width: 50px; min-height: 65px; padding: 6px 14px; }
             .letra-solta.letra-pequena { font-size: 2.1rem; min-width: 38px; min-height: 50px; }
             .letra-solta.letra-muito-pequena { font-size: 1.5rem; min-width: 28px; min-height: 40px; }
-            
-            #topo-jogo { padding: 10px 20px; height: 54px; }
+            #topo-jogo { padding: 10px 20px; height: 56px; }
             #btn-musica { width: 42px; height: 42px; font-size: 1.2rem; }
-            #btn-voltar-menu, #btn-tela-cheia-topo { padding: 8px 16px; font-size: 1rem; }
+            #btn-voltar-menu, #btn-tela-cheia-topo, #btn-album-topo { padding: 8px 14px; font-size: 0.95rem; }
             #indicador-progresso { font-size: 1rem; padding: 6px 18px; }
-            
-            .tecla-virtual { width: 52px; height: 60px; font-size: 1.5rem; border-radius: 10px; }
+            .tecla-virtual { width: 52px; height: 60px; font-size: 1.5rem; }
             .tecla-virtual.tecla-especial { min-width: 120px; padding: 0 18px; font-size: 1.2rem; }
             #teclado-virtual { gap: 8px; padding: 10px; }
         }
@@ -614,33 +919,38 @@
         <div class="menu-container">
             <div id="topo-menu">
                 <a id="btn-voltar-pagina" href="https://letramento-vogais.vercel.app/consoantes.html">⬅ Voltar para Consoantes</a>
+                <button id="btn-abrir-album-menu" onclick="abrirAlbum()">🍓 Meu Álbum (<span id="cont-fig-menu">0</span>/52)</button>
                 <button id="btn-tela-cheia-menu" onclick="toggleFullscreen()">⛶ Tela Cheia</button>
             </div>
 
             <div class="titulo-menu">🌟 FORMANDO PALAVRAS 🌟</div>
-            <div class="subtitulo-menu">Escolha sua diversão ortográfica!</div>
+            <div class="subtitulo-menu">A cada 10 acertos você ganha uma figurinha da Moranguinho!</div>
 
             <div class="modos-grid">
                 <div class="btn-modo" id="btn-modo1" onclick="iniciarModo(1)">
                     <span class="modo-emoji">🎨</span>
                     <span class="modo-nome">Montando Palavras</span>
                     <span class="modo-desc">Veja a imagem e clique nas letras para formar.</span>
+                    <span class="modo-qtd">130 exercícios</span>
                 </div>
                 <div class="btn-modo" id="btn-modo2" onclick="iniciarModo(2)">
                     <span class="modo-emoji">🎁</span>
                     <span class="modo-nome">Adivinhe a Surpresa</span>
                     <span class="modo-desc">Forme a palavra e descubra o que está escondido!</span>
+                    <span class="modo-qtd">130 exercícios</span>
                 </div>
                 <div class="btn-modo" id="btn-modo3" onclick="iniciarModo(3)">
                     <span class="modo-emoji">🎤</span>
                     <span class="modo-nome">Ouvindo e Escrevendo</span>
                     <span class="modo-desc">Ouça a palavra e digite as letras corretas.</span>
+                    <span class="modo-qtd">130 exercícios</span>
                 </div>
-                <a class="btn-modo" id="btn-modo4" href="fabrica_de_palavras.html">
+                <div class="btn-modo" id="btn-modo4" onclick="iniciarModo(4)">
                     <span class="modo-emoji">🏭</span>
                     <span class="modo-nome">Fábrica de Palavras</span>
-                    <span class="modo-desc">Crie suas próprias palavras e ouça sua sonoridade!</span>
-                </a>
+                    <span class="modo-desc">Monte 5 palavras livremente a partir da palavra geradora!</span>
+                    <span class="modo-qtd">130 palavras (26×5)</span>
+                </div>
             </div>
         </div>
     </div>
@@ -649,8 +959,9 @@
     <div id="tela-jogo">
         <div id="topo-jogo">
             <button id="btn-voltar-menu" onclick="voltarAoMenu()">🏠 Voltar</button>
-            <div id="indicador-progresso">Palavra 1 de 108</div>
+            <div id="indicador-progresso">Palavra 1 de 130</div>
             <div class="topo-botoes-direita">
+                <button id="btn-album-topo" onclick="abrirAlbum()">🍓 <span id="cont-fig-topo">0</span>/52</button>
                 <button id="btn-musica" onclick="alternarMusica()">🎵</button>
                 <button id="btn-tela-cheia-topo" onclick="toggleFullscreen()">⛶</button>
             </div>
@@ -659,16 +970,35 @@
         <div id="area-letras"></div>
 
         <div id="painel-inferior">
-            <div class="painel-linha-imagem">
+            <!-- MODOS 1, 2, 3 -->
+            <div class="painel-linha-imagem" id="bloco-imagem-padrao">
                 <div id="container-imagem">
                     <img src="" alt="Imagem do desafio" id="imagem-desafio">
                     <div class="imagem-oculta" id="imagem-oculta" style="display:none">❓</div>
                 </div>
             </div>
 
-            <div class="painel-linha-palavra">
+            <div class="painel-linha-palavra" id="bloco-palavra-padrao">
                 <div id="area-palavra"></div>
                 <input type="text" id="campo-ditado" placeholder="Digite a palavra aqui..." maxlength="30" readonly inputmode="none" tabindex="-1">
+            </div>
+
+            <!-- MODO 4: FÁBRICA DE PALAVRAS -->
+            <div id="painel-fabrica">
+                <div class="fabrica-geradora-box">
+                    <div class="fabrica-label">Palavra Geradora (<span id="fabrica-num-geradora">1</span> de 26)</div>
+                    <div class="fabrica-palavra-geradora" id="fabrica-geradora-texto">BORBOLETA</div>
+                </div>
+
+                <div class="fabrica-montagem-linha">
+                    <div id="fabrica-input-display">&nbsp;</div>
+                    <button class="btn-fabrica btn-fabrica-verificar" onclick="verificarPalavraFabrica()">✔ Conferir</button>
+                    <button class="btn-fabrica btn-fabrica-limpar" onclick="limparPalavraFabrica()">⌫ Limpar</button>
+                    <button class="btn-fabrica btn-fabrica-dica" onclick="darDicaFabrica()">💡 Dica</button>
+                </div>
+
+                <div id="fabrica-feedback">Monte 5 palavras usando as letras acima!</div>
+                <div id="fabrica-encontradas"></div>
             </div>
 
             <div class="painel-linha-botoes">
@@ -680,18 +1010,44 @@
         <div id="teclado-virtual"></div>
     </div>
 
+    <!-- MODAL: NOVA FIGURINHA CONQUISTADA -->
+    <div id="modal-nova-figurinha">
+        <div class="nova-fig-titulo" id="nova-fig-titulo">🎉 NOVA FIGURINHA! 🎉</div>
+        <div class="nova-fig-card" id="nova-fig-card">
+            <img id="nova-fig-img" src="" alt="Figurinha conquistada">
+            <div class="nova-fig-info" id="nova-fig-info">Figurinha #1</div>
+        </div>
+        <button class="btn-fechar-nova-fig" onclick="fecharModalNovaFigurinha()">Guardar no Álbum! 🍓</button>
+    </div>
+
+    <!-- MODAL: ÁLBUM DE FIGURINHAS -->
+    <div id="modal-album">
+        <div class="album-container">
+            <div class="album-header">
+                <span>🍓 Álbum da Moranguinho (<span id="album-qtd-header">0</span>/52)</span>
+                <button class="btn-fechar-album" onclick="fecharAlbum()">✖ Fechar</button>
+            </div>
+            <div class="album-body" id="album-body"></div>
+            <div class="album-footer">
+                <button class="btn-nav-album" id="btn-album-ant" onclick="mudarPaginaAlbum(-1)">◀ Anterior</button>
+                <span id="album-indicador-pagina" style="font-weight:bold; color:#880E4F;">Capa</span>
+                <button class="btn-nav-album" id="btn-album-prox" onclick="mudarPaginaAlbum(1)">Próxima ▶</button>
+            </div>
+        </div>
+    </div>
+
     <!-- TELAS FINAIS -->
     <div id="tela-fogos">
         <div class="fogos-emojis">🎆 🎉 ✨ 🎇 👏</div>
-        <div class="texto-parabens">SENSACIONAL!<br>Você completou 10 palavras!</div>
+        <div class="texto-parabens">SENSACIONAL!<br>Você completou mais 10 palavras!</div>
     </div>
 
     <div id="tela-fim-jogo">
         <div class="fogos-emojis">🏆 🎉 🌟 🎊 👑</div>
         <div class="texto-fim">PARABÉNS, CAMPEÃO!</div>
         <div class="texto-fim-sub">
-            Você completou todas as palavras! Que trabalho incrível!<br>
-            Você está se tornando um grande leitor! 📚
+            Você completou todas as 130 palavras desta modalidade!<br>
+            Continue brincando para completar todo o Álbum da Moranguinho! 🍓📚
         </div>
         <div class="botoes-fim">
             <button class="btn-fim btn-recomecar" onclick="recomecarJogo()">🔄 Jogar de Novo</button>
@@ -709,160 +1065,149 @@
     <audio id="audio-palavra-formada" src="palavra_formada.mp3" preload="auto"></audio>
 
     <script>
-        // DETECÇÃO DE DISPOSITIVOS TOUCHSCREEN / CELULARES E TABLETS
-        const eDispositivoTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
-
-        // ===== ELEMENTO NATIVO INVISÍVEL PARA CAPTURA DE TECLADO FÍSICO COM ACENTUAÇÃO =====
-        const inputCapturaTeclado = document.createElement('input');
-        inputCapturaTeclado.type = 'text';
-        inputCapturaTeclado.id = 'input-captura-teclado';
-        inputCapturaTeclado.style.position = 'absolute';
-        inputCapturaTeclado.style.opacity = '0';
-        inputCapturaTeclado.style.pointerEvents = 'none';
-        inputCapturaTeclado.style.left = '-9999px';
-        inputCapturaTeclado.style.top = '-9999px';
-        inputCapturaTeclado.autocomplete = 'off';
-        document.body.appendChild(inputCapturaTeclado);
-
-        let estaCompondoAcentoGlobal = false;
-
-        if (!eDispositivoTouch) {
-            document.addEventListener('click', () => {
-                if (telaJogo.style.display === 'flex') {
-                    inputCapturaTeclado.focus();
-                }
-            });
-
-            inputCapturaTeclado.addEventListener('compositionstart', () => {
-                estaCompondoAcentoGlobal = true;
-            });
-
-            inputCapturaTeclado.addEventListener('compositionend', () => {
-                estaCompondoAcentoGlobal = false;
-                setTimeout(processarCapturaTexto, 20);
-            });
-
-            inputCapturaTeclado.addEventListener('input', (e) => {
-                if (estaCompondoAcentoGlobal || e.isComposing) return;
-                processarCapturaTexto();
-            });
-
-            inputCapturaTeclado.addEventListener('keydown', (e) => {
-                if (e.key === 'Backspace') {
-                    processarTeclaApagar();
-                    inputCapturaTeclado.value = '';
-                }
-            });
+        // ===== UTILITÁRIO: REMOVER ACENTOS PARA COMPARAÇÃO FLEXÍVEL =====
+        function normalizarTexto(str) {
+            return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
         }
 
-        function processarCapturaTexto() {
-            const valor = inputCapturaTeclado.value.toUpperCase().normalize('NFC');
-            inputCapturaTeclado.value = '';
-
-            if (!valor) return;
-
-            for (let char of valor) {
-                const acentosIsolados = ['´', '`', '~', '^', '¨', 'ˆ', '˜', 'DEAD'];
-                if (acentosIsolados.includes(char)) continue;
-
-                processarEntradaTecladoFisico(char);
-            }
-        }
-
-        // ===== FUNÇÃO PARA TOCAR ÁUDIO COM VERIFICAÇÃO =====
-        function tocarAudio(idAudio) {
-            const audio = document.getElementById(idAudio);
-            if (!audio) return;
-
-            audio.pause();
-            audio.currentTime = 0;
-            
-            if (audio.readyState < 2) {
-                audio.load();
-            }
-            
-            const promessa = audio.play();
-            if (promessa !== undefined) {
-                promessa.catch(error => {
-                    setTimeout(() => {
-                        audio.play().catch(e => {});
-                    }, 100);
-                });
-            }
-        }
-
-        // ===== FUNÇÃO PARA TOCAR O ÁUDIO DE PALAVRA FORMADA =====
-        function tocarPalavraFormada() {
-            const audio = document.getElementById('audio-palavra-formada');
-            if (!audio) return;
-
-            audio.pause();
-            audio.currentTime = 0;
-            audio.volume = 1.0;
-            
-            if (audio.readyState < 2) {
-                audio.load();
-            }
-            
-            const promessa = audio.play();
-            if (promessa !== undefined) {
-                promessa.catch(error => {
-                    setTimeout(() => {
-                        audio.play().catch(e => {});
-                    }, 200);
-                });
-            }
-        }
-
-        function preCarregarAudios() {
-            const audios = document.querySelectorAll('audio');
-            audios.forEach(audio => {
-                audio.load();
-            });
-        }
-
-        window.addEventListener('load', () => {
-            setTimeout(preCarregarAudios, 100);
+        // ===== CONFIGURAÇÃO DO ÁLBUM DE FIGURINHAS (CAPA + 13 PÁGINAS x 4 = 52) =====
+        const CAPA_ALBUM = 'album_moranguinho_capa.png';
+        const WIDELIST = [7, 14, 21, 28, 35, 41, 47, 52];
+        const figurinhasCatalogo = Array.from({ length: 52 }, (_, i) => {
+            const num = i + 1;
+            const isWide = WIDELIST.includes(num);
+            return {
+                num,
+                isWide,
+                arquivo: isWide
+                    ? `figurinha_moranguinho_${num}_wide.png`
+                    : `figurinha_moranguinho_${num}.png`
+            };
         });
 
-        // ===== FUNÇÕES DE SONORIZAÇÃO =====
-        function falarTexto(texto) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                
-                const utterance = new SpeechSynthesisUtterance(texto);
-                utterance.lang = 'pt-BR';
-                utterance.rate = 0.9;
-                utterance.pitch = 1.0;
-                utterance.volume = 1.0;
-                
-                const vozes = window.speechSynthesis.getVoices();
-                const vozBR = vozes.find(v => v.lang.includes('pt-BR'));
-                if (vozBR) {
-                    utterance.voice = vozBR;
+        // Progresso salvo no localStorage
+        let totalAcertosGlobal = parseInt(localStorage.getItem('fp_total_acertos') || '0', 10);
+        let figurinhasDesbloqueadas = JSON.parse(localStorage.getItem('fp_figurinhas') || '[]');
+        let paginaAlbumAtual = 0; // 0 = Capa, 1..13 = Páginas
+
+        function salvarProgressoAlbum() {
+            localStorage.setItem('fp_total_acertos', String(totalAcertosGlobal));
+            localStorage.setItem('fp_figurinhas', JSON.stringify(figurinhasDesbloqueadas));
+            atualizarContadoresAlbum();
+        }
+
+        function atualizarContadoresAlbum() {
+            const qtd = figurinhasDesbloqueadas.length;
+            document.getElementById('cont-fig-menu').innerText = qtd;
+            document.getElementById('cont-fig-topo').innerText = qtd;
+            document.getElementById('album-qtd-header').innerText = qtd;
+        }
+
+        function registrarAcertoParaAlbum() {
+            totalAcertosGlobal++;
+            let novaFig = null;
+            if (totalAcertosGlobal % 10 === 0) {
+                // Desbloqueia a próxima figurinha ainda não conquistada
+                const proxima = figurinhasCatalogo.find(f => !figurinhasDesbloqueadas.includes(f.num));
+                if (proxima) {
+                    figurinhasDesbloqueadas.push(proxima.num);
+                    novaFig = proxima;
                 }
-                
-                window.speechSynthesis.speak(utterance);
             }
+            salvarProgressoAlbum();
+            return novaFig;
         }
 
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.getVoices();
-            window.speechSynthesis.onvoiceschanged = () => {
-                window.speechSynthesis.getVoices();
-            };
-        }
+        function mostrarModalNovaFigurinha(fig) {
+            const modal = document.getElementById('modal-nova-figurinha');
+            const card = document.getElementById('nova-fig-card');
+            const img = document.getElementById('nova-fig-img');
+            const info = document.getElementById('nova-fig-info');
+            const titulo = document.getElementById('nova-fig-titulo');
 
-        function toggleFullscreen() {
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(err => {});
+            img.src = fig.arquivo;
+            if (fig.isWide) {
+                card.classList.add('especial-wide');
+                titulo.innerText = '✨ FIGURINHA ESPECIAL DOURADA! ✨';
+                info.innerText = `Figurinha #${fig.num} (Especial em Relevo!)`;
             } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen();
-                }
+                card.classList.remove('especial-wide');
+                titulo.innerText = '🎉 NOVA FIGURINHA! 🎉';
+                info.innerText = `Figurinha #${fig.num}`;
             }
+            modal.classList.add('ativo');
+            tocarAudio('audio-palmas-alegria');
         }
 
+        function fecharModalNovaFigurinha() {
+            document.getElementById('modal-nova-figurinha').classList.remove('ativo');
+        }
+
+        function abrirAlbum() {
+            document.getElementById('modal-album').classList.add('ativo');
+            renderizarPaginaAlbum();
+        }
+
+        function fecharAlbum() {
+            document.getElementById('modal-album').classList.remove('ativo');
+        }
+
+        function mudarPaginaAlbum(delta) {
+            paginaAlbumAtual += delta;
+            if (paginaAlbumAtual < 0) paginaAlbumAtual = 0;
+            if (paginaAlbumAtual > 13) paginaAlbumAtual = 13;
+            renderizarPaginaAlbum();
+        }
+
+        function renderizarPaginaAlbum() {
+            const body = document.getElementById('album-body');
+            const indicador = document.getElementById('album-indicador-pagina');
+            const btnAnt = document.getElementById('btn-album-ant');
+            const btnProx = document.getElementById('btn-album-prox');
+
+            btnAnt.disabled = paginaAlbumAtual === 0;
+            btnProx.disabled = paginaAlbumAtual === 13;
+
+            if (paginaAlbumAtual === 0) {
+                indicador.innerText = 'Capa';
+                body.innerHTML = `<img class="album-capa-img" src="${CAPA_ALBUM}" alt="Capa do Álbum da Moranguinho">`;
+                return;
+            }
+
+            indicador.innerText = `Página ${paginaAlbumAtual} de 13`;
+            const inicio = (paginaAlbumAtual - 1) * 4;
+            const fatia = figurinhasCatalogo.slice(inicio, inicio + 4);
+
+            const grid = document.createElement('div');
+            grid.className = 'album-pagina-grid';
+
+            fatia.forEach(fig => {
+                const desbloqueada = figurinhasDesbloqueadas.includes(fig.num);
+                const slot = document.createElement('div');
+                slot.className = 'figurinha-slot';
+                if (fig.isWide) slot.classList.add('wide-slot');
+                if (desbloqueada) {
+                    slot.classList.add('desbloqueada');
+                    if (fig.isWide) slot.classList.add('especial-dourada');
+                    slot.innerHTML = `
+                        ${fig.isWide ? '<div class="selo-especial">⭐ DOURADA</div>' : ''}
+                        <img src="${fig.arquivo}" alt="Figurinha ${fig.num}">
+                        <div class="numero-figurinha">#${fig.num}${fig.isWide ? ' • Especial' : ''}</div>
+                    `;
+                } else {
+                    slot.innerHTML = `
+                        <div class="cadeado-fig">🔒</div>
+                        <div class="numero-figurinha">#${fig.num}${fig.isWide ? ' • ⭐ Especial' : ''}</div>
+                    `;
+                }
+                grid.appendChild(slot);
+            });
+
+            body.innerHTML = '';
+            body.appendChild(grid);
+        }
+
+        // ===== 130 FASES (MODOS 1, 2 e 3) =====
         const fases = [
             { palavra: "PÁ", imagem: "pa.png" }, { palavra: "PÉ", imagem: "pe.png" }, { palavra: "PÓ", imagem: "po.png" }, { palavra: "DÓ", imagem: "do.png" },
             { palavra: "CÁ", imagem: "ca.png" }, { palavra: "FÉ", imagem: "fe.png" }, { palavra: "LÁ", imagem: "la.png" }, { palavra: "MIM", imagem: "mim.png" },
@@ -899,6 +1244,38 @@
             { palavra: "LARANJEIRA", imagem: "laranjeira.png" }, { palavra: "ABÓBORA", imagem: "abobora.png" }
         ];
 
+        // ===== 26 PALAVRAS GERADORAS x 5 = 130 PALAVRAS (MODO 4: FÁBRICA DE PALAVRAS) =====
+        const fabricaFases = [
+            { geradora: "BORBOLETA", possiveis: ["BOLA", "BOTA", "BOLE", "BOLO", "BORA", "LATE", "LATA", "LOBO", "LOTE", "ROLA", "ROTA", "TELA", "TORA", "TOBA", "ALTO", "ARTE", "ABRE", "OBRA", "REAL", "BATE"] },
+            { geradora: "CAMINHÃO", possiveis: ["CAMA", "CÃO", "MÃO", "MÃE", "MINA", "CHÃO", "ACHO", "ANÃO", "MANO", "NACO", "ONÇA", "MACA", "MAÇA", "CIMA", "NOMA", "MOÇA", "COÇA", "ANO", "COM", "MIA"] },
+            { geradora: "ELEFANTE", possiveis: ["ELE", "FALA", "FATA", "FENA", "FESTA", "LATA", "LENTE", "LETA", "NATA", "NETA", "TELA", "TENA", "TENTE", "ALTE", "ANTE", "ENTE", "TALA", "LATE", "FATE", "ELAS"] },
+            { geradora: "CHOCOLATE", possiveis: ["CHATO", "COLA", "COLE", "COTA", "LATE", "LOTA", "LOTE", "OCHO", "TACO", "TALA", "TELA", "TOCA", "TOCO", "ALTO", "CALE", "CALO", "CELA", "CELO", "OLHA", "HOLA"] },
+            { geradora: "ABACATE", possiveis: ["ABA", "ATA", "ATE", "BABA", "BATA", "BATE", "CABA", "CATA", "CATE", "TABA", "TACA", "ABATE", "ACABA", "BECA", "CABE", "TECA", "TABA", "CETA", "BECA", "BACA"] },
+            { geradora: "GELADEIRA", possiveis: ["GELA", "GERA", "GIRO", "LAGE", "LEIA", "LERA", "LIDA", "LIGA", "RAGE", "RAIA", "REAL", "REDE", "REGA", "REIA", "AGIR", "AREA", "DARA", "DEIA", "DELA", "DIRA"] },
+            { geradora: "BICICLETA", possiveis: ["BELA", "BICA", "BICO", "CELA", "CITA", "CITE", "LATE", "LICE", "LITA", "TELA", "TICA", "TICO", "ALCE", "BATE", "BECA", "CABE", "CALE", "CLIC", "ITAL", "TALA"] },
+            { geradora: "MORANGUINHO", possiveis: ["AMOR", "ANHO", "ARCO", "GOMA", "GORA", "GRÃO", "GUIA", "HORA", "MANO", "MARA", "MORA", "MURO", "NORA", "ONDA", "ORMA", "RAMA", "RIMA", "ROMA", "RUA", "UMOR"] },
+            { geradora: "PASSARINHO", possiveis: ["ARPA", "ASSA", "HINO", "HORA", "ISSO", "NORA", "OSSO", "PANO", "PAPA", "PARI", "PARO", "PISA", "PISO", "PORA", "POSSA", "RASA", "RASO", "RINO", "RISO", "ROSA"] },
+            { geradora: "TARTARUGA", possiveis: ["AGUA", "ARAR", "ATRA", "GATA", "GATO", "GRUTA", "GUAR", "RAGA", "RARA", "RATA", "RUA", "RUGA", "TATA", "TRAG", "TRAR", "TUGA", "URTA", "ARGA", "ARTU", "GARA"] },
+            { geradora: "CADEIRA", possiveis: ["AREA", "CADA", "CADE", "CAIA", "CAIR", "CARA", "CEDA", "CERA", "CRIA", "DARA", "DICA", "DIRA", "ERCA", "IDEA", "IRCA", "RAIA", "RARA", "REDE", "REIA", "RICA"] },
+            { geradora: "CARACOL", possiveis: ["ARCA", "ARCO", "CALA", "CALO", "CARA", "CARO", "CLARA", "CLARO", "COLA", "CORA", "CORO", "LACA", "LACO", "LORA", "ORCA", "ORLA", "RALA", "RALO", "ROCA", "ROLA"] },
+            { geradora: "ESTRELAS", possiveis: ["ARES", "ARTE", "ASAS", "ATES", "ELAS", "ERES", "ESTA", "ESTE", "LATA", "LATE", "LERA", "LEST", "RASA", "REAL", "RETA", "SELA", "SERA", "SETA", "TELA", "TRES"] },
+            { geradora: "FANTASMA", possiveis: ["AMAS", "ANTA", "ASAS", "FAMA", "FANA", "FATA", "MANA", "MANTA", "MASA", "MATA", "NADA", "NATA", "SANA", "SANTA", "SASA", "SATA", "TAMA", "TANA", "TASA", "TATA"] },
+            { geradora: "GIRASSOL", possiveis: ["AGIR", "ALOS", "AROS", "ASAS", "GIRA", "GIRO", "GOLA", "GOLS", "ISSO", "LISO", "LOGO", "LORA", "OGRA", "ORLA", "OSSO", "RISO", "ROLA", "ROSA", "SOLA", "SOLO"] },
+            { geradora: "HIPOPOTAMO", possiveis: ["AMOR", "APTO", "ATOM", "HINO", "HORA", "MATA", "MATO", "MITO", "MOPA", "MOTA", "MOTO", "OPTA", "PATO", "PITA", "PITO", "POMA", "POTA", "POTO", "TIMO", "TOPO"] },
+            { geradora: "JACARÉ", possiveis: ["ACRE", "ARCA", "AREA", "CACA", "CAJA", "CARA", "CERA", "CRIA", "JACA", "JARA", "JECA", "RACA", "RAIA", "RAJA", "RARA", "RECA", "REIA", "REJA", "RICA", "ERCA"] },
+            { geradora: "LAGARTIXA", possiveis: ["AGIR", "ALTA", "ARGA", "ARIA", "GATA", "GIRA", "GRAL", "LATA", "LIGA", "LIRA", "LIXA", "RAIA", "RALA", "RATA", "RIXA", "TALA", "TAXA", "TIRA", "XARA", "ZAGA"] },
+            { geradora: "MELANCIA", possiveis: ["ALCA", "ALCE", "ALMA", "AMEN", "ANEL", "ANIS", "CAMA", "CANA", "CELA", "CIMA", "CLAN", "LAMA", "LANA", "LEIA", "LIMA", "MALA", "MANA", "MEIA", "MINA", "NEMA"] },
+            { geradora: "NATUREZA", possiveis: ["ANTA", "ARAR", "AREA", "ARTE", "ATUA", "AZUL", "ERA", "NETA", "NURA", "RARA", "RATA", "RAZA", "RETA", "REZA", "RUA", "TANA", "TENA", "TURA", "URNA", "ZERA"] },
+            { geradora: "OVELHA", possiveis: ["ALHO", "ALVE", "AVEL", "ELAS", "HALO", "HELA", "HOLA", "LAVA", "LAVE", "LEVA", "LOJA", "OLHA", "OLHE", "OVAL", "VELA", "VELO", "VALE", "VOGA", "VOLE", "ALVA"] },
+            { geradora: "PALHAÇO", possiveis: ["ACHO", "ALCA", "ALCO", "ALHO", "AULA", "CALA", "CALO", "CAPA", "CHAO", "COLA", "COPA", "LACO", "LAPA", "LOPA", "OLHA", "PALA", "PALO", "POCO", "POLA", "POÇO"] },
+            { geradora: "QUEIJO", possiveis: ["EIXO", "EQUS", "FOJE", "HOJE", "IJO", "JEIO", "JOIA", "JOGO", "JUIZ", "OIE", "OIJO", "OURO", "QUEI", "QUEM", "QUIE", "SEIO", "SOJO", "TEJO", "VEIO", "XOJO"] },
+            { geradora: "RELÓGIO", possiveis: ["ERGO", "GELO", "GIRO", "GOLO", "GRIO", "LEGO", "LEIA", "LERO", "LIGO", "LIRE", "LIRO", "LOGO", "LORE", "OGRO", "OLEO", "OREO", "ORLA", "REGO", "RIGO", "RIJO"] },
+            { geradora: "SAPATINHO", possiveis: ["ANIS", "ANTA", "APTO", "ASNO", "HINO", "ISTO", "NATA", "NATO", "NOTA", "PANO", "PATA", "PATO", "PINO", "PISA", "PISO", "PITA", "SAPA", "SAPO", "SINO", "TINO"] },
+            { geradora: "TELEVISÃO", possiveis: ["ALTO", "ALVO", "AVES", "ELAS", "ESTO", "ISSO", "LATE", "LAVA", "LAVE", "LEIA", "LEVA", "LISO", "LOTE", "SELA", "SELO", "SETA", "SOLA", "SOLO", "TELA", "VELA"] }
+        ];
+
+        // ===== VARIÁVEIS DE ESTADO =====
+        const eDispositivoTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
         let indiceFaseAtual = 0;
         let palavrasConcluidas = 0;
         let palavraAlvo = "";
@@ -909,6 +1286,12 @@
         let imagemRevelada = false;
         let teclasDigitadas = "";
         let palavraFinalizada = false;
+
+        // Estado do Modo 4
+        let fabricaIndiceGeradora = 0;
+        let fabricaPalavrasEncontradas = [];
+        let fabricaPalavraAtual = "";
+        let fabricaTotalAcertos = 0;
 
         const areaLetras = document.getElementById('area-letras');
         const areaPalavra = document.getElementById('area-palavra');
@@ -922,27 +1305,98 @@
         const tecladoVirtual = document.getElementById('teclado-virtual');
         const indicadorProgresso = document.getElementById('indicador-progresso');
         const audioFundo = document.getElementById('audio-fundo');
+        const painelFabrica = document.getElementById('painel-fabrica');
+        const blocoImagemPadrao = document.getElementById('bloco-imagem-padrao');
+        const blocoPalavraPadrao = document.getElementById('bloco-palavra-padrao');
 
         audioFundo.volume = 0.2;
+        atualizarContadoresAlbum();
+
+        // ===== CAPTURA DE TECLADO FÍSICO =====
+        const inputCapturaTeclado = document.createElement('input');
+        inputCapturaTeclado.type = 'text';
+        inputCapturaTeclado.style.cssText = 'position:absolute;opacity:0;pointer-events:none;left:-9999px;top:-9999px;';
+        inputCapturaTeclado.autocomplete = 'off';
+        document.body.appendChild(inputCapturaTeclado);
+
+        let estaCompondoAcentoGlobal = false;
+        if (!eDispositivoTouch) {
+            document.addEventListener('click', (e) => {
+                if (telaJogo.style.display === 'flex' && !e.target.closest('#modal-album') && !e.target.closest('#modal-nova-figurinha')) {
+                    inputCapturaTeclado.focus();
+                }
+            });
+            inputCapturaTeclado.addEventListener('compositionstart', () => estaCompondoAcentoGlobal = true);
+            inputCapturaTeclado.addEventListener('compositionend', () => {
+                estaCompondoAcentoGlobal = false;
+                setTimeout(processarCapturaTexto, 20);
+            });
+            inputCapturaTeclado.addEventListener('input', (e) => {
+                if (estaCompondoAcentoGlobal || e.isComposing) return;
+                processarCapturaTexto();
+            });
+            inputCapturaTeclado.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace') {
+                    processarTeclaApagar();
+                    inputCapturaTeclado.value = '';
+                } else if (e.key === 'Enter' && modoAtual === 4) {
+                    verificarPalavraFabrica();
+                }
+            });
+        }
+
+        function processarCapturaTexto() {
+            const valor = inputCapturaTeclado.value.toUpperCase().normalize('NFC');
+            inputCapturaTeclado.value = '';
+            if (!valor) return;
+            for (let char of valor) {
+                if (['´', '`', '~', '^', '¨', 'ˆ', '˜', 'DEAD'].includes(char)) continue;
+                processarEntradaTecladoFisico(char);
+            }
+        }
+
+        // ===== ÁUDIO & VOZ =====
+        function tocarAudio(idAudio) {
+            const audio = document.getElementById(idAudio);
+            if (!audio) return;
+            audio.pause();
+            audio.currentTime = 0;
+            if (audio.readyState < 2) audio.load();
+            audio.play().catch(() => {});
+        }
+
+        function tocarPalavraFormada() {
+            const audio = document.getElementById('audio-palavra-formada');
+            if (!audio) return;
+            audio.pause();
+            audio.currentTime = 0;
+            audio.volume = 1.0;
+            audio.play().catch(() => {});
+        }
+
+        function falarTexto(texto) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(texto);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 0.9;
+                const vozBR = window.speechSynthesis.getVoices().find(v => v.lang.includes('pt-BR'));
+                if (vozBR) utterance.voice = vozBR;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
 
         document.body.addEventListener('click', () => {
-            document.querySelectorAll('audio').forEach(audio => {
-                if (audio.id === 'audio-fundo') return;
-                const estadoMudoOriginal = audio.muted;
-                audio.muted = true;
-                audio.play().then(() => {
-                    audio.pause();
-                    audio.currentTime = 0;
-                    audio.muted = estadoMudoOriginal;
-                }).catch(() => {
-                    audio.muted = estadoMudoOriginal;
-                });
-            });
-
             if (!musicaIniciada) {
-                audioFundo.play().then(() => {
-                    musicaIniciada = true;
-                }).catch(e => {});
+                audioFundo.play().then(() => { musicaIniciada = true; }).catch(() => {});
             }
         }, { once: true });
 
@@ -958,12 +1412,15 @@
             }
         }
 
+        // ===== NAVEGAÇÃO ENTRE TELAS =====
         function iniciarModo(modo) {
             modoAtual = modo;
             telaMenu.style.display = 'none';
             telaJogo.style.display = 'flex';
             indiceFaseAtual = 0;
             palavrasConcluidas = 0;
+            fabricaIndiceGeradora = 0;
+            fabricaTotalAcertos = 0;
             iniciarFase();
         }
 
@@ -974,6 +1431,7 @@
             telaFogos.classList.remove('ativo');
             campoDitado.style.display = 'none';
             tecladoVirtual.style.display = 'none';
+            painelFabrica.style.display = 'none';
             areaLetras.style.display = 'flex';
             audioFundo.pause();
             musicaIniciada = false;
@@ -984,9 +1442,12 @@
             telaFimJogo.classList.remove('ativo');
             indiceFaseAtual = 0;
             palavrasConcluidas = 0;
+            fabricaIndiceGeradora = 0;
+            fabricaTotalAcertos = 0;
             iniciarFase();
         }
 
+        // ===== INÍCIO DE FASE (TODOS OS 4 MODOS) =====
         function iniciarFase() {
             areaLetras.innerHTML = '';
             areaPalavra.innerHTML = '';
@@ -995,11 +1456,27 @@
             imagemRevelada = false;
             teclasDigitadas = "";
             palavraFinalizada = false;
-
             window.speechSynthesis.cancel();
 
-            indicadorProgresso.innerText = `Palavra ${indiceFaseAtual + 1} de ${fases.length}`;
+            if (tecladoVirtual.parentElement === areaLetras) {
+                document.body.appendChild(tecladoVirtual);
+            }
 
+            if (modoAtual === 4) {
+                blocoImagemPadrao.style.display = 'none';
+                blocoPalavraPadrao.style.display = 'none';
+                campoDitado.style.display = 'none';
+                tecladoVirtual.style.display = 'none';
+                painelFabrica.style.display = 'flex';
+                iniciarFaseFabrica();
+                return;
+            }
+
+            blocoImagemPadrao.style.display = 'flex';
+            blocoPalavraPadrao.style.display = 'flex';
+            painelFabrica.style.display = 'none';
+
+            indicadorProgresso.innerText = `Palavra ${indiceFaseAtual + 1} de ${fases.length}`;
             palavraAlvo = fases[indiceFaseAtual].palavra;
             const imagemPath = fases[indiceFaseAtual].imagem;
 
@@ -1015,47 +1492,162 @@
             criarEspacos();
 
             if (modoAtual === 3) {
-                areaLetras.innerHTML = '';
-                areaLetras.style.display = 'flex';
                 campoDitado.style.display = 'block';
                 campoDitado.value = '';
                 tecladoVirtual.style.display = 'flex';
                 criarTecladoVirtual();
                 areaLetras.appendChild(tecladoVirtual);
-
-                setTimeout(() => {
-                    falarTexto(palavraAlvo);
-                }, 800);
+                setTimeout(() => falarTexto(palavraAlvo), 800);
             } else {
-                areaLetras.innerHTML = '';
-                areaLetras.style.display = 'flex';
                 campoDitado.style.display = 'none';
                 tecladoVirtual.style.display = 'none';
-                if (tecladoVirtual.parentElement === areaLetras) {
-                    document.body.appendChild(tecladoVirtual);
-                }
                 espalharLetras();
             }
 
-            if (!eDispositivoTouch) {
-                setTimeout(() => inputCapturaTeclado.focus(), 100);
+            if (!eDispositivoTouch) setTimeout(() => inputCapturaTeclado.focus(), 100);
+        }
+
+        // ===== MODO 4: FÁBRICA DE PALAVRAS =====
+        function iniciarFaseFabrica() {
+            const dados = fabricaFases[fabricaIndiceGeradora];
+            fabricaPalavrasEncontradas = [];
+            fabricaPalavraAtual = "";
+
+            document.getElementById('fabrica-num-geradora').innerText = fabricaIndiceGeradora + 1;
+            document.getElementById('fabrica-geradora-texto').innerText = dados.geradora;
+            document.getElementById('fabrica-input-display').innerHTML = '&nbsp;';
+            document.getElementById('fabrica-feedback').innerText = 'Clique nas letras acima para formar 5 palavras!';
+            indicadorProgresso.innerText = `Fábrica: ${fabricaTotalAcertos} de 130`;
+
+            renderizarEncontradasFabrica();
+            renderizarLetrasFabrica(dados.geradora);
+            falarTexto(dados.geradora);
+        }
+
+        function renderizarLetrasFabrica(geradora) {
+            areaLetras.innerHTML = '';
+            const letras = geradora.split('');
+            letras.forEach((letra, index) => {
+                const el = document.createElement('div');
+                el.innerText = letra;
+                el.classList.add('letra-solta');
+                el.style.setProperty('--rotacao', `${(Math.random() * 14) - 7}deg`);
+                el.style.animationDelay = `${index * 0.06}s`;
+                el.onclick = () => {
+                    fabricaPalavraAtual += letra;
+                    atualizarDisplayFabrica();
+                    tocarAudio('audio-acerto-estrelinhas');
+                    falarTexto(letra);
+                };
+                areaLetras.appendChild(el);
+            });
+        }
+
+        function atualizarDisplayFabrica() {
+            const disp = document.getElementById('fabrica-input-display');
+            disp.innerText = fabricaPalavraAtual || ' ';
+            if (!fabricaPalavraAtual) disp.innerHTML = '&nbsp;';
+        }
+
+        function limparPalavraFabrica() {
+            fabricaPalavraAtual = '';
+            atualizarDisplayFabrica();
+        }
+
+        function darDicaFabrica() {
+            const dados = fabricaFases[fabricaIndiceGeradora];
+            const faltam = dados.possiveis.filter(p => !fabricaPalavrasEncontradas.includes(normalizarTexto(p)));
+            if (faltam.length === 0) return;
+            const dica = faltam[Math.floor(Math.random() * faltam.length)];
+            document.getElementById('fabrica-feedback').innerText = `💡 Dica: tente formar uma palavra com ${dica.length} letras que começa com "${dica[0]}"!`;
+        }
+
+        function renderizarEncontradasFabrica() {
+            const container = document.getElementById('fabrica-encontradas');
+            container.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const span = document.createElement('span');
+                if (fabricaPalavrasEncontradas[i]) {
+                    span.className = 'chip-encontrada';
+                    span.innerText = `✅ ${fabricaPalavrasEncontradas[i]}`;
+                } else {
+                    span.className = 'chip-slot-vazio';
+                    span.innerText = `Palavra ${i + 1}`;
+                }
+                container.appendChild(span);
             }
         }
 
-        function criarEspacos() {
-            const tamanhoPalavra = palavraAlvo.length;
-            let classeTamanho = '';
+        function verificarPalavraFabrica() {
+            const tentativa = normalizarTexto(fabricaPalavraAtual);
+            const feedback = document.getElementById('fabrica-feedback');
 
-            if (tamanhoPalavra > 10) {
-                classeTamanho = 'espaco-muito-pequeno';
-            } else if (tamanhoPalavra > 7) {
-                classeTamanho = 'espaco-pequeno';
+            if (!tentativa || tentativa.length < 2) {
+                feedback.innerText = '⚠️ Forme uma palavra com pelo menos 2 letras!';
+                tocarAudio('audio-erro');
+                return;
             }
 
-            for (let i = 0; i < palavraAlvo.length; i++) {
+            if (fabricaPalavrasEncontradas.includes(tentativa)) {
+                feedback.innerText = `🔄 Você já encontrou "${tentativa}"! Tente outra.`;
+                tocarAudio('audio-erro');
+                fabricaPalavraAtual = '';
+                atualizarDisplayFabrica();
+                return;
+            }
+
+            const dados = fabricaFases[fabricaIndiceGeradora];
+            const listaNormalizada = dados.possiveis.map(p => normalizarTexto(p));
+
+            if (listaNormalizada.includes(tentativa)) {
+                fabricaPalavrasEncontradas.push(tentativa);
+                fabricaTotalAcertos++;
+                fabricaPalavraAtual = '';
+                atualizarDisplayFabrica();
+                renderizarEncontradasFabrica();
+                indicadorProgresso.innerText = `Fábrica: ${fabricaTotalAcertos} de 130`;
+
+                feedback.innerText = `🎉 Muito bem! Você formou "${tentativa}"!`;
+                tocarPalavraFormada();
+                falarTexto(tentativa);
+                criarEstrelasFlutuantes();
+
+                const novaFig = registrarAcertoParaAlbum();
+                if (novaFig) {
+                    setTimeout(() => mostrarModalNovaFigurinha(novaFig), 900);
+                }
+
+                if (fabricaPalavrasEncontradas.length >= 5) {
+                    if (fabricaIndiceGeradora >= fabricaFases.length - 1) {
+                        setTimeout(() => {
+                            tocarAudio('audio-palmas-alegria');
+                            telaFimJogo.classList.add('ativo');
+                            falarTexto("Parabéns! Você completou as 130 palavras da Fábrica!");
+                        }, novaFig ? 2500 : 1200);
+                    } else {
+                        feedback.innerText = '🌟 Incrível! 5 palavras prontas! Indo para a próxima palavra geradora...';
+                        setTimeout(() => {
+                            fabricaIndiceGeradora++;
+                            iniciarFaseFabrica();
+                        }, novaFig ? 2600 : 1800);
+                    }
+                }
+            } else {
+                feedback.innerText = `❌ "${tentativa}" não está na lista desta palavra. Tente outra!`;
+                tocarAudio('audio-erro');
+                fabricaPalavraAtual = '';
+                atualizarDisplayFabrica();
+            }
+        }
+
+        // ===== FUNÇÕES DOS MODOS 1, 2 e 3 =====
+        function criarEspacos() {
+            const tamanho = palavraAlvo.length;
+            const classe = tamanho > 10 ? 'espaco-muito-pequeno' : (tamanho > 7 ? 'espaco-pequeno' : '');
+            for (let i = 0; i < tamanho; i++) {
                 const espaco = document.createElement('div');
                 espaco.classList.add('espaco-letra');
-                if (classeTamanho) espaco.classList.add(classeTamanho);
+                if (classe) espaco.classList.add(classe);
                 espaco.id = `espaco-${i}`;
                 areaPalavra.appendChild(espaco);
             }
@@ -1063,51 +1655,32 @@
 
         function espalharLetras() {
             let letrasEmbaralhadas = palavraAlvo.split('');
-            const tamanhoPalavra = palavraAlvo.length;
-
-            if (tamanhoPalavra > 1) {
-                let embaralhadoStr = palavraAlvo;
+            const tamanho = palavraAlvo.length;
+            if (tamanho > 1) {
                 let tentativas = 0;
-                while (embaralhadoStr === palavraAlvo && tentativas < 20) {
+                while (letrasEmbaralhadas.join('') === palavraAlvo && tentativas < 20) {
                     letrasEmbaralhadas.sort(() => 0.5 - Math.random());
-                    embaralhadoStr = letrasEmbaralhadas.join('');
                     tentativas++;
                 }
             }
-
             tocarAudio('audio-entrada');
-
             letrasEmbaralhadas.forEach((letra, index) => {
-                const elLetra = document.createElement('div');
-                elLetra.innerText = letra;
-                elLetra.classList.add('letra-solta');
-                
-                // MARGENS REDUZIDAS PARA CABER NO ESPAÇO COMPACTO SUPERIOR
-                const anguloAleatorio = (Math.random() * 20) - 10;
-                const margemTop = Math.random() * 6;
-                const margemBottom = Math.random() * 6;
-                const margemLeft = Math.random() * 6;
-                const margemRight = Math.random() * 6;
-
-                elLetra.style.setProperty('--rotacao', `${anguloAleatorio}deg`);
-                elLetra.style.margin = `${margemTop}px ${margemRight}px ${margemBottom}px ${margemLeft}px`;
-                elLetra.style.animationDelay = `${index * 0.1}s`;
-
-                if (tamanhoPalavra > 10) {
-                    elLetra.classList.add('letra-muito-pequena');
-                } else if (tamanhoPalavra > 7) {
-                    elLetra.classList.add('letra-pequena');
-                }
-
-                elLetra.onclick = () => processarCliqueLetra(letra, elLetra);
-                areaLetras.appendChild(elLetra);
+                const el = document.createElement('div');
+                el.innerText = letra;
+                el.classList.add('letra-solta');
+                el.style.setProperty('--rotacao', `${(Math.random() * 20) - 10}deg`);
+                el.style.margin = `${Math.random() * 6}px`;
+                el.style.animationDelay = `${index * 0.1}s`;
+                if (tamanho > 10) el.classList.add('letra-muito-pequena');
+                else if (tamanho > 7) el.classList.add('letra-pequena');
+                el.onclick = () => processarCliqueLetra(letra, el);
+                areaLetras.appendChild(el);
             });
         }
 
         function criarTecladoVirtual() {
             tecladoVirtual.innerHTML = '';
             const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÇÁÉÍÓÚÂÊÔÃÕ';
-
             for (let letra of letras) {
                 const tecla = document.createElement('div');
                 tecla.classList.add('tecla-virtual');
@@ -1115,7 +1688,6 @@
                 tecla.onclick = () => processarTeclaDigitada(letra, tecla);
                 tecladoVirtual.appendChild(tecla);
             }
-
             const teclaApagar = document.createElement('div');
             teclaApagar.classList.add('tecla-virtual', 'tecla-especial');
             teclaApagar.innerText = '⌫ Apagar';
@@ -1123,113 +1695,86 @@
             tecladoVirtual.appendChild(teclaApagar);
         }
 
-        function processarTeclaDigitada(letra, eventoTecla) {
-            if (interagindo || palavraFinalizada) return;
-            if (teclasDigitadas.length >= palavraAlvo.length) return;
-
+        function processarTeclaDigitada(letra, elementoTecla) {
+            if (interagindo || palavraFinalizada || teclasDigitadas.length >= palavraAlvo.length) return;
             const letraEsperada = palavraAlvo[teclasDigitadas.length].normalize('NFC');
             const letraRecebida = letra.normalize('NFC');
-
             if (letraRecebida !== letraEsperada) {
                 tocarAudio('audio-erro');
                 campoDitado.style.borderColor = 'var(--vermelho-erro)';
-                setTimeout(() => {
-                    campoDitado.style.borderColor = 'var(--verde-esmeralda)';
-                }, 400);
+                setTimeout(() => campoDitado.style.borderColor = 'var(--verde-esmeralda)', 400);
                 return;
             }
-
             interagindo = true;
             teclasDigitadas += letraRecebida;
             campoDitado.value = teclasDigitadas;
-
-            if (eventoTecla) {
-                criarAnimacaoLetraDescendo(letraRecebida, eventoTecla);
-            }
-
+            if (elementoTecla) criarAnimacaoLetraDescendo(letraRecebida, elementoTecla);
             const espacoAlvo = document.getElementById(`espaco-${teclasDigitadas.length - 1}`);
             if (espacoAlvo) {
                 espacoAlvo.innerText = letraRecebida;
                 espacoAlvo.classList.add('espaco-preenchido');
             }
-
             tocarAudio('audio-acerto-estrelinhas');
             falarTexto(letraRecebida);
             criarEstrelasFlutuantes();
-
             setTimeout(() => {
                 interagindo = false;
-                if (teclasDigitadas.length === palavraAlvo.length) {
-                    finalizarPalavra();
-                }
+                if (teclasDigitadas.length === palavraAlvo.length) finalizarPalavra();
             }, 200);
         }
 
         function processarTeclaApagar() {
-            if (interagindo || palavraFinalizada) return;
-
-            if (modoAtual === 3) {
-                if (teclasDigitadas.length === 0) return;
-                const indexRemover = teclasDigitadas.length - 1;
-                teclasDigitadas = teclasDigitadas.slice(0, -1);
-                campoDitado.value = teclasDigitadas;
-
-                const espaco = document.getElementById(`espaco-${indexRemover}`);
-                if (espaco) {
-                    espaco.innerText = '';
-                    espaco.classList.remove('espaco-preenchido');
-                }
+            if (modoAtual === 4) {
+                fabricaPalavraAtual = fabricaPalavraAtual.slice(0, -1);
+                atualizarDisplayFabrica();
+                return;
+            }
+            if (interagindo || palavraFinalizada || modoAtual !== 3 || teclasDigitadas.length === 0) return;
+            const indexRemover = teclasDigitadas.length - 1;
+            teclasDigitadas = teclasDigitadas.slice(0, -1);
+            campoDitado.value = teclasDigitadas;
+            const espaco = document.getElementById(`espaco-${indexRemover}`);
+            if (espaco) {
+                espaco.innerText = '';
+                espaco.classList.remove('espaco-preenchido');
             }
         }
 
         function processarEntradaTecladoFisico(letra) {
+            if (modoAtual === 4) {
+                const l = normalizarTexto(letra);
+                if (l.length === 1 && l >= 'A' && l <= 'Z') {
+                    fabricaPalavraAtual += letra.toUpperCase();
+                    atualizarDisplayFabrica();
+                }
+                return;
+            }
             if (interagindo || palavraFinalizada) return;
-
             const letraRecebida = letra.normalize('NFC');
-
             if (modoAtual === 1 || modoAtual === 2) {
                 const indexEsperado = letrasFormadas.length;
                 if (indexEsperado >= palavraAlvo.length) return;
-
                 const letraEsperada = palavraAlvo[indexEsperado].normalize('NFC');
-
-                const elementosLetras = Array.from(document.querySelectorAll('.letra-solta'));
-                const elDisponivel = elementosLetras.find(el => 
-                    el.innerText.normalize('NFC') === letraRecebida && el.style.display !== 'none'
-                );
-
+                const elDisponivel = Array.from(document.querySelectorAll('.letra-solta'))
+                    .find(el => el.innerText.normalize('NFC') === letraRecebida && el.style.display !== 'none');
                 if (letraRecebida === letraEsperada && elDisponivel) {
                     processarCliqueLetra(letraRecebida, elDisponivel);
                 } else {
                     tocarAudio('audio-erro');
-                    if (elDisponivel) {
-                        elDisponivel.classList.add('tremendo');
-                        setTimeout(() => elDisponivel.classList.remove('tremendo'), 400);
-                    } else {
-                        areaPalavra.classList.add('tremendo');
-                        setTimeout(() => areaPalavra.classList.remove('tremendo'), 400);
-                    }
                 }
             } else if (modoAtual === 3) {
-                const campoRect = campoDitado.getBoundingClientRect();
-                const campoFake = { getBoundingClientRect: () => campoRect };
-                processarTeclaDigitada(letraRecebida, campoFake);
+                processarTeclaDigitada(letraRecebida, campoDitado);
             }
         }
 
-        function criarAnimacaoLetraDescendo(letra, elementoTecla) {
+        function criarAnimacaoLetraDescendo(letra, elTecla) {
             const el = document.createElement('div');
             el.classList.add('letra-descendo');
             el.innerText = letra;
-
-            const rect = elementoTecla.getBoundingClientRect();
-            const centroX = rect.left + rect.width / 2;
-            const topoY = rect.top;
-
-            el.style.left = centroX + 'px';
-            el.style.top = topoY + 'px';
+            const rect = elTecla.getBoundingClientRect();
+            el.style.left = (rect.left + rect.width / 2) + 'px';
+            el.style.top = rect.top + 'px';
             el.style.transform = 'translate(-50%, -100%)';
-
             document.body.appendChild(el);
             setTimeout(() => el.remove(), 1000);
         }
@@ -1248,130 +1793,64 @@
             }
         }
 
-        // ===== FUNÇÕES DOS EFEITOS MÁGICOS =====
         function ativarEfeitoMagico() {
             const espacos = document.querySelectorAll('.espaco-letra.espaco-preenchido');
-            
             espacos.forEach((espaco, index) => {
                 setTimeout(() => {
                     espaco.classList.add('magia-ativa');
                     criarParticulasMagicas(espaco);
-                    criarEstrelasExplosivas(espaco);
-                }, index * 200);
+                }, index * 180);
             });
-
-            setTimeout(() => {
-                espacos.forEach((espaco) => {
-                    espaco.classList.remove('magia-ativa');
-                    espaco.classList.add('estourando');
-                    
-                    setTimeout(() => {
-                        espaco.classList.remove('estourando');
-                        espaco.classList.add('brilhando');
-                    }, 600);
-                });
-            }, espacos.length * 200 + 500);
         }
 
         function criarParticulasMagicas(elemento) {
             const rect = elemento.getBoundingClientRect();
-            const cores = ['#FFD700', '#FF6B6B', '#4ECDC4', '#FFE66D', '#A8E6CF', '#FF8A5C', '#6C5CE7'];
-            
-            for (let i = 0; i < 12; i++) {
-                const particula = document.createElement('div');
-                particula.classList.add('particula-magica');
-                
-                const angulo = (Math.PI * 2 * i) / 12;
-                const distancia = 60 + Math.random() * 80;
-                const dx = Math.cos(angulo) * distancia;
-                const dy = Math.sin(angulo) * distancia;
-                
-                particula.style.setProperty('--dx', dx + 'px');
-                particula.style.setProperty('--dy', dy + 'px');
-                particula.style.left = (rect.left + rect.width/2) + 'px';
-                particula.style.top = (rect.top + rect.height/2) + 'px';
-                particula.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
-                particula.style.width = (8 + Math.random() * 10) + 'px';
-                particula.style.height = particula.style.width;
-                
-                document.body.appendChild(particula);
-                
-                setTimeout(() => particula.remove(), 1500);
-            }
-        }
-
-        function criarEstrelasExplosivas(elemento) {
-            const rect = elemento.getBoundingClientRect();
-            const emojis = ['⭐', '🌟', '✨', '💫', '🎆', '🌈'];
-            
-            for (let i = 0; i < 6; i++) {
-                const estrela = document.createElement('div');
-                estrela.classList.add('estrela-explosiva');
-                
-                const angulo = Math.random() * Math.PI * 2;
-                const distancia = 80 + Math.random() * 120;
-                const dx = Math.cos(angulo) * distancia;
-                const dy = Math.sin(angulo) * distancia - 30;
-                
-                estrela.style.setProperty('--dx', dx + 'px');
-                estrela.style.setProperty('--dy', dy + 'px');
-                estrela.style.left = (rect.left + rect.width/2) + 'px';
-                estrela.style.top = (rect.top + rect.height/2) + 'px';
-                estrela.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-                estrela.style.fontSize = (1.5 + Math.random() * 1.5) + 'rem';
-                
-                document.body.appendChild(estrela);
-                
-                setTimeout(() => estrela.remove(), 1200);
+            const cores = ['#FFD700', '#FF6B6B', '#4ECDC4', '#FFE66D', '#A8E6CF'];
+            for (let i = 0; i < 10; i++) {
+                const p = document.createElement('div');
+                p.classList.add('particula-magica');
+                const ang = (Math.PI * 2 * i) / 10;
+                const dist = 50 + Math.random() * 70;
+                p.style.setProperty('--dx', (Math.cos(ang) * dist) + 'px');
+                p.style.setProperty('--dy', (Math.sin(ang) * dist) + 'px');
+                p.style.left = (rect.left + rect.width / 2) + 'px';
+                p.style.top = (rect.top + rect.height / 2) + 'px';
+                p.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1400);
             }
         }
 
         function processarCliqueLetra(letra, elementoDOM) {
             if (interagindo) return;
-
             const letraEsperada = palavraAlvo[letrasFormadas.length].normalize('NFC');
             const letraRecebida = letra.normalize('NFC');
-
             if (letraRecebida !== letraEsperada) {
                 tocarAudio('audio-erro');
                 elementoDOM.classList.add('tremendo');
                 setTimeout(() => elementoDOM.classList.remove('tremendo'), 400);
                 return;
             }
-
             interagindo = true;
             falarTexto(letraRecebida);
-
-            const indexAtual = letrasFormadas.length;
-            const espacoAlvo = document.getElementById(`espaco-${indexAtual}`);
-
-            const rectLetra = elementoDOM.getBoundingClientRect();
-            const rectAlvo = espacoAlvo.getBoundingClientRect();
-
-            const deltaX = rectAlvo.left - rectLetra.left + (rectAlvo.width / 2) - (rectLetra.width / 2);
-            const deltaY = rectAlvo.top - rectLetra.top + (rectAlvo.height / 2) - (rectLetra.height / 2);
-
+            const espacoAlvo = document.getElementById(`espaco-${letrasFormadas.length}`);
+            const rL = elementoDOM.getBoundingClientRect();
+            const rA = espacoAlvo.getBoundingClientRect();
             elementoDOM.classList.add('movendo-para-caixa');
-            elementoDOM.style.transform = `translate(${deltaX}px, ${deltaY}px) rotate(0deg)`;
+            elementoDOM.style.transform = `translate(${rA.left - rL.left}px, ${rA.top - rL.top}px) rotate(0deg)`;
 
             setTimeout(() => {
                 elementoDOM.style.display = 'none';
                 espacoAlvo.innerText = letraRecebida;
                 espacoAlvo.classList.add('espaco-preenchido');
-
                 tocarAudio('audio-acerto-estrelinhas');
                 criarEstrelasFlutuantes();
-
                 letrasFormadas.push(letraRecebida);
                 interagindo = false;
-
-                if (letrasFormadas.length === palavraAlvo.length) {
-                    finalizarPalavra();
-                }
+                if (letrasFormadas.length === palavraAlvo.length) finalizarPalavra();
             }, 800);
         }
 
-        // ===== FUNÇÃO PRINCIPAL DE FINALIZAÇÃO =====
         function finalizarPalavra() {
             if (palavraFinalizada) return;
             palavraFinalizada = true;
@@ -1380,10 +1859,9 @@
 
             ativarEfeitoMagico();
             tocarPalavraFormada();
+            const novaFig = registrarAcertoParaAlbum();
 
-            setTimeout(() => {
-                falarTexto(palavraAlvo);
-            }, 1500);
+            setTimeout(() => falarTexto(palavraAlvo), 1400);
 
             if (modoAtual === 2 && !imagemRevelada) {
                 setTimeout(() => {
@@ -1391,59 +1869,57 @@
                     imagemDesafio.src = fases[indiceFaseAtual].imagem;
                     imagemDesafio.style.display = 'block';
                     imagemRevelada = true;
-                    tocarAudio('audio-acerto-estrelinhas');
-                    criarEstrelasFlutuantes();
-                }, 1500);
+                }, 1400);
             }
 
             if (indiceFaseAtual >= fases.length - 1) {
                 setTimeout(() => {
                     tocarAudio('audio-palmas-alegria');
                     telaFimJogo.classList.add('ativo');
-                    falarTexto("Parabéns! Você completou todas as palavras!");
-                }, 3000);
+                    if (novaFig) mostrarModalNovaFigurinha(novaFig);
+                }, 2800);
                 return;
             }
 
-            if (palavrasConcluidas % 10 === 0) {
+            if (novaFig) {
+                setTimeout(() => mostrarModalNovaFigurinha(novaFig), modoAtual === 2 ? 2600 : 1800);
+                setTimeout(() => avancarFase(), modoAtual === 2 ? 4200 : 3200);
+            } else if (palavrasConcluidas % 10 === 0) {
                 setTimeout(() => {
                     tocarAudio('audio-palmas-alegria');
                     telaFogos.classList.add('ativo');
-                }, modoAtual === 2 ? 3500 : 2000);
-
+                }, modoAtual === 2 ? 3200 : 2000);
                 setTimeout(() => {
                     telaFogos.classList.remove('ativo');
                     avancarFase();
-                }, modoAtual === 2 ? 7500 : 5500);
+                }, modoAtual === 2 ? 6800 : 5200);
             } else {
-                setTimeout(() => {
-                    avancarFase();
-                }, modoAtual === 2 ? 4500 : 3500);
+                setTimeout(() => avancarFase(), modoAtual === 2 ? 4000 : 3200);
             }
         }
 
         function avancarFase() {
-            indiceFaseAtual++;
-            if (indiceFaseAtual >= fases.length) {
-                indiceFaseAtual = 0;
-            }
+            indiceFaseAtual = (indiceFaseAtual + 1) % fases.length;
             iniciarFase();
         }
 
         function voltarFaseBotao() {
+            if (modoAtual === 4) {
+                fabricaIndiceGeradora = (fabricaIndiceGeradora - 1 + fabricaFases.length) % fabricaFases.length;
+                iniciarFaseFabrica();
+                return;
+            }
             if (interagindo) return;
-            if (indiceFaseAtual > 0) {
-                indiceFaseAtual--;
-            } else {
-                indiceFaseAtual = fases.length - 1;
-            }
-            if (palavrasConcluidas > 0 && palavrasConcluidas % 10 !== 0) {
-                palavrasConcluidas--;
-            }
+            indiceFaseAtual = (indiceFaseAtual - 1 + fases.length) % fases.length;
             iniciarFase();
         }
 
         function avancarFaseBotao() {
+            if (modoAtual === 4) {
+                fabricaIndiceGeradora = (fabricaIndiceGeradora + 1) % fabricaFases.length;
+                iniciarFaseFabrica();
+                return;
+            }
             if (interagindo) return;
             avancarFase();
         }
