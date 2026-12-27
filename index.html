@@ -699,6 +699,7 @@
             <button type="button" class="btn-nome secundario" onclick="fecharNome()">Voltar</button>
         </div>
     </div>
+    <input type="text" id="captura-teclado" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Digite pelo teclado" style="position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;user-select:text">
     <!-- MODAL NOVA FIGURINHA -->
     <div id="modal-nova-figurinha">
         <div class="nova-fig-titulo" id="nova-fig-titulo">🎉 NOVA FIGURINHA! 🎉</div>
@@ -1087,6 +1088,7 @@
         function iniciarFase() {
             rodada++;
             salvarPosicao(indiceFaseAtual);
+            if (matchMedia('(hover: hover) and (pointer: fine)').matches) captura.focus({ preventScroll: true });
             areaLetras.innerHTML = '';
             areaPalavra.innerHTML = '';
             areaPalavraDicas.innerHTML = '';
@@ -1196,7 +1198,7 @@
 
         function processarLetraDica(letra) {
             if (palavraFinalizada) return;
-            const norm = normalizarTexto(letra);
+            const norm = letra.normalize('NFC');
             // Próxima posição vazia
             let pos = -1;
             for (let i = 0; i < palavraAlvo.length; i++) {
@@ -1204,7 +1206,7 @@
             }
             if (pos === -1) return;
 
-            if (normalizarTexto(palavraAlvo[pos]) === norm) {
+            if (palavraAlvo[pos].normalize('NFC') === norm) {
                 letrasFormadas[pos] = palavraAlvo[pos];
                 tocarAudio('audio-acerto-estrelinhas');
                 falarTexto(norm);
@@ -1281,9 +1283,15 @@
             });
         }
 
+        function apagarLetra() {
+            teclasDigitadas = teclasDigitadas.slice(0, -1);
+            campoDitado.value = teclasDigitadas;
+            const esp = document.getElementById(`espaco-${teclasDigitadas.length}`);
+            if (esp) { esp.innerText = ''; esp.classList.remove('espaco-preenchido'); }
+        }
         function criarTecladoVirtual() {
             tecladoVirtual.innerHTML = '';
-            const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÇÁÉÍÓÚÂÊÔÃÕ';
+            const letras = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÇÁÉÍÓÚÂÊÔÃÕ-';
             for (const l of letras) {
                 const b = document.createElement('div');
                 b.className = 'tecla-virtual';
@@ -1294,12 +1302,7 @@
             const ap = document.createElement('div');
             ap.className = 'tecla-virtual tecla-especial';
             ap.innerText = '⌫ Apagar';
-            ap.onclick = () => {
-                teclasDigitadas = teclasDigitadas.slice(0, -1);
-                campoDitado.value = teclasDigitadas;
-                const esp = document.getElementById(`espaco-${teclasDigitadas.length}`);
-                if (esp) { esp.innerText = ''; esp.classList.remove('espaco-preenchido'); }
-            };
+            ap.onclick = apagarLetra;
             tecladoVirtual.appendChild(ap);
         }
 
@@ -1395,14 +1398,33 @@
         function avancarFaseBotao() { if (!interagindo) { indiceFaseAtual = (indiceFaseAtual + 1) % 130; iniciarFase(); } }
 
         document.getElementById('campo-nome').addEventListener('keydown', e => { if (e.key === 'Enter') confirmarNome(); });
-        document.addEventListener('keydown', (e) => {
-            if (telaJogo.style.display !== 'flex') return;
-            if (e.key === 'Backspace' && modoAtual === 4) { limparTentativaDica(); return; }
-            const k = e.key.toUpperCase();
-            if (k.length === 1 && /[A-ZÇÁÉÍÓÚÂÊÔÃÕ]/.test(k)) {
-                if (modoAtual === 4) processarLetraDica(k);
-                else if (modoAtual === 3) processarTeclaDigitada(k);
+        // TECLADO FÍSICO: o campo invisível deixa o sistema compor os acentos (´ + A = Á, ~ + A = Ã)
+        const captura = document.getElementById('captura-teclado');
+        const modalAberto = () => document.querySelector('#modal-album.ativo, #modal-nome.ativo, #modal-nova-figurinha.ativo, #tela-fim-jogo.ativo');
+        const jogando = () => telaJogo.style.display === 'flex' && !modalAberto();
+        function digitar(letra) {
+            if (!jogando() || palavraFinalizada) return;
+            if (modoAtual === 4) processarLetraDica(letra);
+            else if (modoAtual === 3) processarTeclaDigitada(letra);
+            else if (!interagindo) {
+                const soltas = [...areaLetras.querySelectorAll('.letra-solta')].filter(el => el.style.display !== 'none');
+                const el = soltas.find(el => el.textContent === letra);
+                el ? processarCliqueLetra(letra, el) : tocarAudio('audio-erro');
             }
+        }
+        function lerCaptura() {
+            const texto = captura.value.normalize('NFC').toUpperCase();
+            captura.value = '';
+            for (const c of texto) if (/[A-ZÇÁÀÉÍÓÚÂÊÔÃÕ-]/.test(c)) digitar(c);
+        }
+        captura.addEventListener('input', e => { if (!e.isComposing) lerCaptura(); });
+        captura.addEventListener('compositionend', lerCaptura);
+        document.addEventListener('keydown', (e) => {
+            if (!jogando() || e.ctrlKey || e.metaKey) return;
+            if (e.key === 'Backspace') {
+                if (modoAtual === 4) limparTentativaDica();
+                else if (modoAtual === 3 && !palavraFinalizada) apagarLetra();
+            } else if (e.key.length === 1 || e.key === 'Dead') captura.focus({ preventScroll: true });
         });
     </script>
 </body>
