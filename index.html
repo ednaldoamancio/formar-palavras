@@ -275,6 +275,12 @@
         }
 
         .letra-solta:hover { transform: scale(1.1) rotate(var(--rotacao, 0deg)); }
+        .letra-solta.destaque-dica {
+            background: linear-gradient(180deg, #FFF59D 0%, #FFD700 100%);
+            border-color: #FFF;
+            transform: scale(1.22) rotate(0deg);
+            box-shadow: 0 0 18px rgba(255, 215, 0, 0.95);
+        }
         .letra-solta.letra-pequena { font-size: 1.6rem; padding: 4px 8px; min-width: 32px; min-height: 40px; }
         .letra-solta.letra-muito-pequena { font-size: 1.15rem; padding: 3px 5px; min-width: 24px; min-height: 32px; }
         .movendo-para-caixa { transition: all 0.75s ease-in-out; z-index: 1000; }
@@ -352,7 +358,7 @@
         #container-imagem img { max-width: 98%; max-height: 98%; border-radius: 10px; object-fit: contain; }
         .imagem-oculta { font-size: 6rem; color: var(--vinho-morango); }
 
-        /* ===== MODO 4: CAÇA-PALAVRAS COM DICAS (7-9 ANOS) ===== */
+        /* ===== MODO 4: DETETIVE DE PALAVRAS (7-9 ANOS) ===== */
         #painel-desafio-dicas {
             display: none;
             flex-direction: column;
@@ -447,6 +453,7 @@
         .espaco-letra.espaco-pequeno { width: 31px; height: 42px; font-size: 1.3rem; }
         .espaco-letra.espaco-muito-pequeno { width: 25px; height: 35px; font-size: 1rem; }
         .espaco-preenchido { background-color: #FF4081; border: 2px solid #FFD700; }
+        .espaco-revelado-temp { background-color: #8E24AA; border: 2px solid #FFD700; }
 
         /* ===== EFEITOS MÁGICOS DO INDEX ANTIGO ===== */
         .espaco-letra.magia-ativa {
@@ -721,7 +728,7 @@
                 <div class="btn-modo" id="btn-modo4" onclick="iniciarModo(4)">
                     <span class="modo-emoji">🕵️</span>
                     <span class="modo-nome">Detetive de Palavras</span>
-                    <span class="modo-desc">Dicas estilo forca e vocabulário rico (7–9 anos).</span>
+                    <span class="modo-desc">130 palavras distintas, dicas e revisão (7–9 anos).</span>
                     <span class="modo-qtd">130 desafios</span>
                 </div>
             </div>
@@ -755,7 +762,7 @@
                 <input type="text" id="campo-ditado" placeholder="Digite a palavra..." maxlength="30" readonly inputmode="none" tabindex="-1">
             </div>
 
-            <!-- MODO 4: DETETIVE DE PALAVRAS (DICAS ESTILO FORCA) -->
+            <!-- MODO 4: DETETIVE DE PALAVRAS -->
             <div id="painel-desafio-dicas">
                 <div class="dica-box">
                     <div class="dica-meta">
@@ -862,7 +869,6 @@
             return { num, isWide, arquivo: isWide ? `figurinha_moranguinho_${num}_wide.png` : `figurinha_moranguinho_${num}.png` };
         });
 
-        // Um álbum por criança: { CHAVE: { nome, acertos, figurinhas } }
         const lerJSON = (chave, padrao) => { try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; } catch (e) { return padrao; } };
         const perfis = lerJSON('fp_perfis', {});
         let chaveJogador = null;
@@ -904,7 +910,6 @@
             if (!nome) { campo.focus(); return; }
             chaveJogador = normalizarTexto(nome);
             if (!Object.hasOwn(perfis, chaveJogador)) {
-                // O progresso salvo na versão antiga fica com o primeiro nome cadastrado
                 perfis[chaveJogador] = { nome, acertos: Number(lerJSON('fp_total_acertos', 0)), figurinhas: lerJSON('fp_figurinhas', []) };
                 gravarPerfis();
                 localStorage.removeItem('fp_total_acertos');
@@ -1094,40 +1099,141 @@
             { palavra: "LARANJEIRA", imagem: "laranjeira.png" }, { palavra: "ABÓBORA", imagem: "abobora.png" }
         ];
 
-        // ===== MODO 4: 130 DESAFIOS FORMATIVOS (7–9 ANOS, MONO/DI/TRI/POLISSÍLABAS) =====
-        const baseDesafios7a9 = [
+        // ===== MODO 4: 130 PALAVRAS DISTINTAS (7–9 ANOS) =====
+        const rawDesafios7a9 = [
             ["SOL", "MONOSSÍLABA", "ASTRONOMIA", "Estrela central do nosso sistema planetário."],
             ["MAR", "MONOSSÍLABA", "GEOGRAFIA", "Grande extensão de água salgada que banha os continentes."],
             ["PAZ", "MONOSSÍLABA", "CIDADANIA", "Estado de harmonia e convivência sem violência."],
             ["TREM", "MONOSSÍLABA", "TRANSPORTE", "Meio de transporte sobre trilhos."],
             ["LEI", "MONOSSÍLABA", "HISTÓRIA", "Regra criada para organizar a vida em sociedade."],
             ["RIO", "MONOSSÍLABA", "GEOGRAFIA", "Curso de água doce que corre em direção ao mar ou lago."],
+            ["LUZ", "MONOSSÍLABA", "CIÊNCIAS", "Forma de energia que permite enxergar as cores."],
+            ["SAL", "MONOSSÍLABA", "CULINÁRIA", "Tempero mineral extraído da água do mar."],
+            ["MEL", "MONOSSÍLABA", "NATUREZA", "Alimento doce produzido pelas abelhas."],
+            ["PÃO", "MONOSSÍLABA", "CULINÁRIA", "Alimento assado feito de farinha, água e fermento."],
+            ["CÉU", "MONOSSÍLABA", "ASTRONOMIA", "Espaço azul visto de dia e estrelado à noite."],
+            ["CHÁ", "MONOSSÍLABA", "CULINÁRIA", "Bebida feita com folhas ou ervas em água quente."],
+            ["SOM", "MONOSSÍLABA", "CIÊNCIAS", "Vibração que viaja pelo ar e chega aos ouvidos."],
+            ["AR", "MONOSSÍLABA", "CIÊNCIAS", "Mistura de gases que envolve a Terra."],
+            ["PÉ", "MONOSSÍLABA", "CORPO", "Parte inferior da perna usada para caminhar."],
+            ["MÃO", "MONOSSÍLABA", "CORPO", "Parte do corpo com cinco dedos usada para segurar."],
+            ["FLOR", "MONOSSÍLABA", "BOTÂNICA", "Estrutura colorida das plantas onde se formam frutos."],
+            ["NÓ", "MONOSSÍLABA", "COTIDIANO", "Laço apertado feito com corda ou linha."],
             ["MAPA", "DISSÍLABA", "GEOGRAFIA", "Representação reduzida de um território ou do mundo."],
             ["ÁGUA", "DISSÍLABA", "CIÊNCIAS", "Substância essencial para a vida na Terra."],
             ["MUSEU", "DISSÍLABA", "CULTURA", "Espaço que guarda obras de arte, ciências e história."],
             ["FÓSSIL", "DISSÍLABA", "CIÊNCIAS", "Resto ou marca de ser vivo preservado nas rochas."],
             ["POEMA", "DISSÍLABA", "LITERATURA", "Texto organizado em versos e, muitas vezes, rimas."],
             ["CLIMA", "DISSÍLABA", "GEOGRAFIA", "Comportamento do tempo atmosférico ao longo dos anos."],
+            ["VULCÃO", "DISSÍLABA", "GEOLOGIA", "Abertura na crosta terrestre por onde sai magma."],
+            ["ILHA", "DISSÍLABA", "GEOGRAFIA", "Porção de terra cercada de água por todos os lados."],
+            ["AUTOR", "DISSÍLABA", "LITERATURA", "Quem escreve um livro, conto ou peça teatral."],
+            ["ROCHA", "DISSÍLABA", "GEOLOGIA", "Material sólido formado por minerais na crosta terrestre."],
+            ["VENTO", "DISSÍLABA", "METEOROLOGIA", "Movimento natural do ar na atmosfera."],
+            ["SERRA", "DISSÍLABA", "GEOGRAFIA", "Conjunto de montanhas ou ferramenta de corte."],
+            ["VALE", "DISSÍLABA", "GEOGRAFIA", "Terreno baixo entre montanhas ou morros."],
+            ["LAGO", "DISSÍLABA", "GEOGRAFIA", "Grande porção de água doce cercada por terra."],
+            ["MATA", "DISSÍLABA", "ECOLOGIA", "Vegetação densa formada por árvores e arbustos."],
+            ["FAUNA", "DISSÍLABA", "BIOLOGIA", "Conjunto de animais de uma região ou época."],
+            ["FLORA", "DISSÍLABA", "BIOLOGIA", "Conjunto de plantas de um lugar ou bioma."],
+            ["SOLO", "DISSÍLABA", "AGRICULTURA", "Camada superficial da Terra onde crescem raízes."],
+            ["RAIZ", "DISSÍLABA", "BOTÂNICA", "Parte da planta que fixa e absorve água do solo."],
+            ["CAULE", "DISSÍLABA", "BOTÂNICA", "Estrutura que sustenta folhas, flores e frutos."],
+            ["FRUTO", "DISSÍLABA", "BOTÂNICA", "Parte da planta que guarda e protege as sementes."],
+            ["ÍMÃ", "DISSÍLABA", "FÍSICA", "Objeto que atrai ferro e outros metais."],
+            ["LENTE", "DISSÍLABA", "ÓPTICA", "Peça de vidro que desvia a luz em óculos ou câmeras."],
+            ["SONHO", "DISSÍLABA", "PSICOLOGIA", "Imagens e histórias criadas pela mente ao dormir."],
+            ["CONTO", "DISSÍLABA", "LITERATURA", "Narrativa curta de ficção com poucos personagens."],
+            ["MITO", "DISSÍLABA", "FOLCLORE", "Narrativa tradicional que explica origens ou mistérios."],
+            ["RITMO", "DISSÍLABA", "MÚSICA", "Organização dos sons e pausas no tempo."],
+            ["NOTAS", "DISSÍLABA", "MÚSICA", "Símbolos como dó, ré, mi usados para escrever música."],
+            ["CORO", "DISSÍLABA", "MÚSICA", "Grupo de pessoas que cantam juntas."],
+            ["TELHA", "DISSÍLABA", "ARQUITETURA", "Peça que cobre o telhado para proteger da chuva."],
+            ["TIJOLO", "TRISSÍLABA", "ARQUITETURA", "Bloco de barro cozido usado para erguer paredes."],
             ["PLANETA", "TRISSÍLABA", "ASTRONOMIA", "Corpo celeste que orbita uma estrela, como a Terra."],
             ["OCEANO", "TRISSÍLABA", "GEOGRAFIA", "Maior massa de água salgada do planeta."],
             ["HISTÓRIA", "TRISSÍLABA", "HUMANIDADES", "Estudo das ações humanas ao longo do tempo."],
             ["BÚSSOLA", "TRISSÍLABA", "ORIENTAÇÃO", "Instrumento antigo que aponta o norte magnético."],
             ["FLORESTA", "TRISSÍLABA", "ECOLOGIA", "Ecossistema rico em árvores e biodiversidade."],
             ["ARQUIVO", "TRISSÍLABA", "MEMÓRIA", "Conjunto organizado de documentos históricos."],
-            ["DEMOCRACIA", "POLISSÍLABA", "CIDADANIA", "Sistema em que o poder pertence ao povo."],
-            ["BIODIVERSIDADE", "POLISSÍLABA", "CIÊNCIAS", "Variedade de seres vivos em um ecossistema."],
             ["ECLIPSE", "TRISSÍLABA", "ASTRONOMIA", "Alinhamento de astros que encobre temporariamente a luz."],
             ["SÍLABA", "TRISSÍLABA", "PORTUGUÊS", "Som ou grupo de sons pronunciados de uma só vez."],
             ["FÁBULA", "TRISSÍLABA", "LITERATURA", "Narrativa curta com animais que deixa um ensinamento."],
-            ["VULCÃO", "DISSÍLABA", "GEOLOGIA", "Abertura na crosta terrestre por onde sai magma."],
-            ["ILHA", "DISSÍLABA", "GEOGRAFIA", "Porção de terra cercada de água por todos os lados."],
-            ["AUTOR", "DISSÍLABA", "LITERATURA", "Quem escreve um livro, conto ou peça teatral."]
+            ["COMETA", "TRISSÍLABA", "ASTRONOMIA", "Corpo de gelo e poeira que deixa cauda luminosa."],
+            ["GALÁXIA", "TRISSÍLABA", "ASTRONOMIA", "Grande sistema de bilhões de estrelas, poeira e gás."],
+            ["ÓRBITA", "TRISSÍLABA", "ASTRONOMIA", "Caminho curvo que um corpo faz ao redor de outro."],
+            ["ESTAÇÃO", "DISSÍLABA", "CLIMA", "Período do ano como primavera, verão, outono ou inverno."],
+            ["BACTÉRIA", "TRISSÍLABA", "CIÊNCIAS", "Microrganismo formado por uma única célula."],
+            ["CÉLULA", "TRISSÍLABA", "BIOLOGIA", "Menor unidade viva que forma os seres vivos."],
+            ["TECIDO", "TRISSÍLABA", "BIOLOGIA", "Conjunto de células semelhantes que exercem função."],
+            ["MÚSCULO", "TRISSÍLABA", "ANATOMIA", "Tecido que se contrai para produzir movimento."],
+            ["ESQUELETO", "POLISSÍLABA", "ANATOMIA", "Conjunto de ossos que sustenta o corpo."],
+            ["CÉREBRO", "TRISSÍLABA", "CIÊNCIAS", "Órgão central do sistema nervoso."],
+            ["PULMÃO", "DISSÍLABA", "ANATOMIA", "Órgão responsável pelas trocas gasosas na respiração."],
+            ["CORAÇÃO", "TRISSÍLABA", "ANATOMIA", "Órgão que bombeia sangue pelo corpo."],
+            ["SEMENTE", "TRISSÍLABA", "BOTÂNICA", "Estrutura que pode germinar e originar nova planta."],
+            ["PÓLEN", "DISSÍLABA", "BOTÂNICA", "Pó fino transportado por abelhas e vento nas flores."],
+            ["OXIGÊNIO", "POLISSÍLABA", "QUÍMICA", "Gás indispensável para a respiração da maioria dos seres."],
+            ["HIDROGÊNIO", "POLISSÍLABA", "QUÍMICA", "Elemento químico mais leve e abundante do universo."],
+            ["ÁTOMO", "TRISSÍLABA", "FÍSICA", "Menor partícula que mantém as propriedades de um elemento."],
+            ["MOLÉCULA", "POLISSÍLABA", "QUÍMICA", "Grupo de dois ou mais átomos ligados entre si."],
+            ["ENERGIA", "TRISSÍLABA", "FÍSICA", "Capacidade de realizar trabalho, gerar luz ou calor."],
+            ["GRAVIDADE", "POLISSÍLABA", "FÍSICA", "Força que atrai corpos em direção ao centro da Terra."],
+            ["ATRITO", "TRISSÍLABA", "FÍSICA", "Resistência ao movimento entre duas superfícies."],
+            ["PÊNDULO", "TRISSÍLABA", "FÍSICA", "Massa suspensa que oscila de um lado para outro."],
+            ["PRISMA", "DISSÍLABA", "ÓPTICA", "Bloco transparente que separa a luz branca em cores."],
+            ["ESPELHO", "TRISSÍLABA", "ÓPTICA", "Superfície polida que reflete imagens com nitidez."],
+            ["SOMBRA", "DISSÍLABA", "ÓPTICA", "Região escura formada quando um objeto bloqueia a luz."],
+            ["ECO", "MONOSSÍLABA", "ACÚSTICA", "Repetição do som refletido em uma superfície distante."],
+            ["FREQUÊNCIA", "TRISSÍLABA", "FÍSICA", "Número de oscilações ou ondas por segundo."],
+            ["ALTITUDE", "TRISSÍLABA", "GEOGRAFIA", "Distância vertical de um ponto em relação ao mar."],
+            ["LATITUDE", "TRISSÍLABA", "GEOGRAFIA", "Distância em graus ao norte ou ao sul do Equador."],
+            ["LONGITUDE", "TRISSÍLABA", "GEOGRAFIA", "Distância em graus a leste ou a oeste de Greenwich."],
+            ["MERIDIANO", "POLISSÍLABA", "GEOGRAFIA", "Linha imaginária que liga os polos terrestres."],
+            ["PARALELO", "POLISSÍLABA", "GEOGRAFIA", "Linha imaginária paralela à linha do Equador."],
+            ["CONTINENTE", "POLISSÍLABA", "GEOGRAFIA", "Grande extensão contínua de terra emersa."],
+            ["PENÍNSULA", "POLISSÍLABA", "GEOGRAFIA", "Terra cercada de água quase toda, ligada ao continente."],
+            ["ARQUIPÉLAGO", "POLISSÍLABA", "GEOGRAFIA", "Conjunto de ilhas próximas entre si."],
+            ["ESTUÁRIO", "POLISSÍLABA", "GEOGRAFIA", "Foz ampla de rio onde água doce encontra o mar."],
+            ["MANGUEZAL", "TRISSÍLABA", "ECOLOGIA", "Ecossistema costeiro de raízes aéreas e lama."],
+            ["SAVANA", "TRISSÍLABA", "ECOLOGIA", "Bioma com gramíneas e árvores espaçadas."],
+            ["TUNDRA", "DISSÍLABA", "ECOLOGIA", "Bioma frio de solo congelado próximo ao Ártico."],
+            ["DESERTO", "TRISSÍLABA", "GEOGRAFIA", "Região muito seca com pouca chuva e vegetação."],
+            ["MONUMENTO", "TRISSÍLABA", "PATRIMÔNIO", "Obra erguida para lembrar pessoa ou fato histórico."],
+            ["RUÍNA", "DISSÍLABA", "ARQUEOLOGIA", "Resto de construção antiga preservado pelo tempo."],
+            ["ESCAVAÇÃO", "POLISSÍLABA", "ARQUEOLOGIA", "Trabalho de retirar terra para achar vestígios antigos."],
+            ["CRÔNICA", "TRISSÍLABA", "LITERATURA", "Texto curto inspirado em fatos do dia a dia."],
+            ["ENSAIOS", "DISSÍLABA", "LITERATURA", "Textos que analisam ideias, ciência ou sociedade."],
+            ["METÁFORA", "POLISSÍLABA", "LITERATURA", "Figura de linguagem que compara sem usar 'como'."],
+            ["DIÁLOGO", "TRISSÍLABA", "TEATRO", "Conversa entre personagens em texto ou cena."],
+            ["CENÁRIO", "TRISSÍLABA", "TEATRO", "Conjunto de elementos que ambienta uma peça."],
+            ["FIGURINO", "TRISSÍLABA", "TEATRO", "Roupas usadas pelos atores para compor personagens."],
+            ["ORQUESTRA", "TRISSÍLABA", "MÚSICA", "Grande grupo de músicos com instrumentos variados."],
+            ["HARMONIA", "POLISSÍLABA", "MÚSICA", "Combinação agradável de sons ouvidos juntos."],
+            ["MELODIA", "POLISSÍLABA", "MÚSICA", "Sequência de notas que forma o tema de uma canção."],
+            ["FRAÇÃO", "DISSÍLABA", "MATEMÁTICA", "Representação de uma ou mais partes de um inteiro."],
+            ["DECIMAL", "TRISSÍLABA", "MATEMÁTICA", "Número escrito com vírgula na base dez."],
+            ["PERÍMETRO", "POLISSÍLABA", "MATEMÁTICA", "Soma dos lados ao redor de uma figura."],
+            ["ÁREA", "DISSÍLABA", "MATEMÁTICA", "Medida da superfície ocupada por uma figura."],
+            ["VOLUME", "TRISSÍLABA", "MATEMÁTICA", "Espaço tridimensional ocupado por um corpo."],
+            ["ÂNGULO", "TRISSÍLABA", "GEOMETRIA", "Abertura formada por duas semirretas de mesma origem."],
+            ["TRIÂNGULO", "TRISSÍLABA", "GEOMETRIA", "Polígono de três lados e três vértices."],
+            ["QUADRADO", "TRISSÍLABA", "GEOMETRIA", "Quadrilátero com quatro lados iguais e ângulos retos."],
+            ["CÍRCULO", "TRISSÍLABA", "GEOMETRIA", "Figura plana limitada por uma circunferência."],
+            ["SIMETRIA", "POLISSÍLABA", "GEOMETRIA", "Correspondência exata de forma em lados opostos."],
+            ["MÉDIA", "DISSÍLABA", "ESTATÍSTICA", "Valor obtido somando dados e dividindo pela quantidade."],
+            ["GRÁFICO", "TRISSÍLABA", "MATEMÁTICA", "Desenho que organiza informações numéricas."],
+            ["TABELA", "TRISSÍLABA", "MATEMÁTICA", "Quadro em linhas e colunas para comparar dados."],
+            ["DEMOCRACIA", "POLISSÍLABA", "CIDADANIA", "Sistema em que o poder pertence ao povo."],
+            ["BIODIVERSIDADE", "POLISSÍLABA", "CIÊNCIAS", "Variedade de seres vivos em um ecossistema."],
+            ["CONSTITUIÇÃO", "POLISSÍLABA", "CIDADANIA", "Lei fundamental que organiza um país e seus direitos."],
+            ["RESPEITO", "TRISSÍLABA", "CONVIVÊNCIA", "Atitude de considerar a dignidade do outro."],
+            ["EMPATIA", "POLISSÍLABA", "CONVIVÊNCIA", "Capacidade de compreender o sentimento de outra pessoa."],
+            ["SOLIDARIEDADE", "POLISSÍLABA", "CIDADANIA", "Apoio mútuo e cooperação entre pessoas."],
+            ["SUSTENTABILIDADE", "POLISSÍLABA", "ECOLOGIA", "Uso dos recursos hoje sem comprometer o futuro."]
         ];
 
-        const desafios7a9 = Array.from({ length: 130 }, (_, i) => {
-            const item = baseDesafios7a9[i % baseDesafios7a9.length];
-            return { palavra: item[0], silaba: item[1], tema: item[2], dica: item[3] };
-        });
+        const desafios7a9 = rawDesafios7a9.map(([palavra, silaba, tema, dica]) => ({ palavra, silaba, tema, dica }));
 
         // ===== ESTADO DO JOGO =====
         let modoAtual = 1;
@@ -1140,7 +1246,15 @@
         let teclasDigitadas = "";
         let imagemRevelada = false;
         let musicaIniciada = false;
+
+        // Estado específico do Modo 4
         let letrasReveladasDica = [];
+        let errosNaPalavra = 0;
+        let usouAjudaNaPalavra = false;
+        let revelacaoEmAndamento = false;
+        let filaRevisaoDicas = [];
+        let desafioAtualDica = null;
+        let emModoRevisaoDicas = false;
 
         const telaMenu = document.getElementById('tela-menu');
         const telaJogo = document.getElementById('tela-jogo');
@@ -1189,14 +1303,12 @@
             else { audioFundo.pause(); btn.innerText = '🔇'; }
         }
 
-        // guarda, por criança e por atividade, a posição onde parou
         let rodada = 0;
         function salvarPosicao(indice) {
             if (!chaveJogador) return;
             (perfis[chaveJogador].fases ??= {})[modoAtual] = indice;
             gravarPerfis();
         }
-        // ignora avanços agendados se a criança já saiu ou mudou de palavra
         function depois(acao, ms) {
             const minha = rodada;
             setTimeout(() => { if (minha === rodada) acao(); }, ms);
@@ -1205,7 +1317,10 @@
             if (!chaveJogador) { pedirNome(() => iniciarModo(modo)); return; }
             modoAtual = modo;
             indiceFaseAtual = perfis[chaveJogador]?.fases?.[modo] ?? 0;
+            if (indiceFaseAtual >= 130) indiceFaseAtual = 0;
             palavrasConcluidas = 0;
+            filaRevisaoDicas = [];
+            emModoRevisaoDicas = false;
             telaMenu.style.display = 'none';
             telaJogo.style.display = 'flex';
             if (!musicaIniciada) { audioFundo.play().then(() => musicaIniciada = true).catch(() => {}); }
@@ -1225,18 +1340,22 @@
             document.getElementById('tela-fim-jogo').classList.remove('ativo');
             indiceFaseAtual = 0;
             palavrasConcluidas = 0;
+            filaRevisaoDicas = [];
+            emModoRevisaoDicas = false;
             iniciarFase();
         }
 
         function iniciarFase() {
             rodada++;
-            salvarPosicao(indiceFaseAtual);
             if (matchMedia('(hover: hover) and (pointer: fine)').matches) captura.focus({ preventScroll: true });
             areaLetras.innerHTML = '';
             areaPalavra.innerHTML = '';
             areaPalavraDicas.innerHTML = '';
             letrasFormadas = [];
             letrasReveladasDica = [];
+            errosNaPalavra = 0;
+            usouAjudaNaPalavra = false;
+            revelacaoEmAndamento = false;
             teclasDigitadas = '';
             interagindo = false;
             palavraFinalizada = false;
@@ -1255,6 +1374,7 @@
                 return;
             }
 
+            salvarPosicao(indiceFaseAtual);
             painelDesafioDicas.style.display = 'none';
             blocoImagemPadrao.style.display = 'flex';
             blocoPalavraPadrao.style.display = 'flex';
@@ -1290,16 +1410,29 @@
 
         // ===== MODO 4: DETETIVE DE PALAVRAS =====
         function iniciarDesafioDicas() {
-            const desafio = desafios7a9[indiceFaseAtual];
-            palavraAlvo = desafio.palavra;
-            indicadorProgresso.innerText = `Desafio ${indiceFaseAtual + 1} de 130`;
-            document.getElementById('badge-classificacao').innerText = desafio.silaba;
-            document.getElementById('badge-tema').innerText = desafio.tema;
-            document.getElementById('texto-dica').innerText = desafio.dica;
-            document.getElementById('feedback-dica').innerText = 'Monte a palavra com base na dica!';
+            if (indiceFaseAtual < desafios7a9.length) {
+                emModoRevisaoDicas = false;
+                desafioAtualDica = desafios7a9[indiceFaseAtual];
+                salvarPosicao(indiceFaseAtual);
+                indicadorProgresso.innerText = `Desafio ${indiceFaseAtual + 1} de 130`;
+            } else if (filaRevisaoDicas.length > 0) {
+                emModoRevisaoDicas = true;
+                desafioAtualDica = filaRevisaoDicas.shift();
+                indicadorProgresso.innerText = `Revisão (${filaRevisaoDicas.length + 1} restante${filaRevisaoDicas.length === 0 ? '' : 's'})`;
+            } else {
+                concluirModoAtual();
+                return;
+            }
+
+            palavraAlvo = desafioAtualDica.palavra;
+            document.getElementById('badge-classificacao').innerText = desafioAtualDica.silaba;
+            document.getElementById('badge-tema').innerText = desafioAtualDica.tema;
+            document.getElementById('texto-dica').innerText = desafioAtualDica.dica;
+            document.getElementById('feedback-dica').innerText = emModoRevisaoDicas
+                ? 'Revisão: agora monte sem ajuda e com menos de 3 erros para valer figurinha!'
+                : 'Monte a palavra com base na dica! (3+ erros ou ajuda não contam na hora)';
 
             letrasReveladasDica = Array(palavraAlvo.length).fill(false);
-            letrasReveladasDica[0] = true;
             renderizarSlotsDicas();
 
             const alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -1311,6 +1444,7 @@
             pool.forEach((letra, idx) => {
                 const el = document.createElement('div');
                 el.className = 'letra-solta';
+                el.dataset.letra = normalizarTexto(letra);
                 el.innerText = letra;
                 el.style.setProperty('--rotacao', `${(Math.random() * 14) - 7}deg`);
                 el.style.animationDelay = `${idx * 0.05}s`;
@@ -1319,14 +1453,14 @@
             });
         }
 
-        function renderizarSlotsDicas() {
+        function renderizarSlotsDicas(palavraTemporaria = null) {
             areaPalavraDicas.innerHTML = '';
             for (let i = 0; i < palavraAlvo.length; i++) {
                 const slot = document.createElement('div');
                 slot.className = 'espaco-letra';
-                if (letrasReveladasDica[i]) {
-                    slot.innerText = palavraAlvo[i];
-                    slot.classList.add('espaco-preenchido');
+                if (palavraTemporaria) {
+                    slot.innerText = palavraTemporaria[i] || '';
+                    slot.classList.add('espaco-revelado-temp');
                 } else if (letrasFormadas[i]) {
                     slot.innerText = letrasFormadas[i];
                     slot.classList.add('espaco-preenchido');
@@ -1337,59 +1471,79 @@
             }
         }
 
-        function processarLetraDica(letra) {
-            if (palavraFinalizada) return;
-            const norm = letra.normalize('NFC');
-            let pos = -1;
+        function proximoIndiceVazioDica() {
             for (let i = 0; i < palavraAlvo.length; i++) {
-                if (!letrasReveladasDica[i] && !letrasFormadas[i]) { pos = i; break; }
+                if (!letrasFormadas[i]) return i;
             }
+            return -1;
+        }
+
+        function processarLetraDica(letra) {
+            if (palavraFinalizada || revelacaoEmAndamento) return;
+            const pos = proximoIndiceVazioDica();
             if (pos === -1) return;
 
-            if (palavraAlvo[pos].normalize('NFC') === norm) {
+            const esperado = normalizarTexto(palavraAlvo[pos]);
+            const recebido = normalizarTexto(letra);
+
+            if (esperado === recebido) {
                 letrasFormadas[pos] = palavraAlvo[pos];
                 tocarAudio('audio-acerto-estrelinhas');
-                falarTexto(norm);
+                falarTexto(palavraAlvo[pos]);
                 renderizarSlotsDicas();
                 verificarConclusaoDica();
             } else {
+                errosNaPalavra++;
                 tocarAudio('audio-erro');
-                document.getElementById('feedback-dica').innerText = `Quase! A letra "${norm}" não encaixa aqui. Tente outra!`;
+                if (errosNaPalavra >= 3) {
+                    document.getElementById('feedback-dica').innerText = `3+ erros: esta palavra não contará para figurinha e voltará depois.`;
+                } else {
+                    document.getElementById('feedback-dica').innerText = `Quase! A letra "${letra}" não encaixa aqui. (Erros: ${errosNaPalavra}/3)`;
+                }
             }
         }
 
         function pedirLetraDica() {
-            if (palavraFinalizada) return;
-            const idx = letrasReveladasDica.findIndex((rev, i) => !rev && !letrasFormadas[i]);
-            if (idx !== -1) {
-                letrasReveladasDica[idx] = true;
-                tocarAudio('audio-acerto-estrelinhas');
-                renderizarSlotsDicas();
-                verificarConclusaoDica();
+            if (palavraFinalizada || revelacaoEmAndamento) return;
+            const pos = proximoIndiceVazioDica();
+            if (pos === -1) return;
+
+            usouAjudaNaPalavra = true;
+            const letraAlvo = normalizarTexto(palavraAlvo[pos]);
+            const alvoEl = [...areaLetras.querySelectorAll('.letra-solta')].find(el => el.dataset.letra === letraAlvo);
+            if (alvoEl) {
+                alvoEl.classList.add('destaque-dica');
+                setTimeout(() => alvoEl.classList.remove('destaque-dica'), 1300);
             }
+            document.getElementById('feedback-dica').innerText = `Dica mostrada e ocultada! Agora digite a ${pos + 1}ª letra. (Não conta para figurinha)`;
         }
 
         function limparTentativaDica() {
-            if (palavraFinalizada) return;
+            if (palavraFinalizada || revelacaoEmAndamento) return;
             letrasFormadas = [];
             renderizarSlotsDicas();
         }
 
         function revelarPalavraDica() {
-            if (palavraFinalizada) return;
-            for (let i = 0; i < palavraAlvo.length; i++) letrasReveladasDica[i] = true;
-            renderizarSlotsDicas();
+            if (palavraFinalizada || revelacaoEmAndamento) return;
+            usouAjudaNaPalavra = true;
+            revelacaoEmAndamento = true;
+            letrasFormadas = [];
+            renderizarSlotsDicas(palavraAlvo);
             falarTexto(palavraAlvo);
-            document.getElementById('feedback-dica').innerText = `Palavra revelada: ${palavraAlvo}. Avançando...`;
-            palavraFinalizada = true;
-            salvarPosicao((indiceFaseAtual + 1) % 130);
-            depois(() => { indiceFaseAtual = (indiceFaseAtual + 1) % 130; iniciarFase(); }, 2200);
+            document.getElementById('feedback-dica').innerText = 'Palavra revelada! Ela vai sumir para você escrever... (Não conta para figurinha)';
+
+            const rodadaAtual = rodada;
+            setTimeout(() => {
+                if (rodada !== rodadaAtual || palavraFinalizada) return;
+                revelacaoEmAndamento = false;
+                renderizarSlotsDicas();
+                document.getElementById('feedback-dica').innerText = 'Agora é com você! Monte a palavra do começo.';
+            }, 2600);
         }
 
         function verificarConclusaoDica() {
-            for (let i = 0; i < palavraAlvo.length; i++) {
-                if (!letrasReveladasDica[i] && !letrasFormadas[i]) return;
-            }
+            if (proximoIndiceVazioDica() !== -1) return;
             finalizarPalavra();
         }
 
@@ -1496,10 +1650,8 @@
             }
         }
 
-        // ===== FUNÇÕES DOS EFEITOS MÁGICOS DO INDEX ANTIGO =====
         function ativarEfeitoMagico() {
             const espacos = document.querySelectorAll('.espaco-letra.espaco-preenchido');
-            
             espacos.forEach((espaco, index) => {
                 setTimeout(() => {
                     espaco.classList.add('magia-ativa');
@@ -1507,12 +1659,10 @@
                     criarEstrelasExplosivas(espaco);
                 }, index * 200);
             });
-
             setTimeout(() => {
                 espacos.forEach((espaco) => {
                     espaco.classList.remove('magia-ativa');
                     espaco.classList.add('estourando');
-                    
                     setTimeout(() => {
                         espaco.classList.remove('estourando');
                         espaco.classList.add('brilhando');
@@ -1524,26 +1674,19 @@
         function criarParticulasMagicas(elemento) {
             const rect = elemento.getBoundingClientRect();
             const cores = ['#FFD700', '#FF6B6B', '#4ECDC4', '#FFE66D', '#A8E6CF', '#FF8A5C', '#6C5CE7'];
-            
             for (let i = 0; i < 12; i++) {
                 const particula = document.createElement('div');
                 particula.classList.add('particula-magica');
-                
                 const angulo = (Math.PI * 2 * i) / 12;
                 const distancia = 60 + Math.random() * 80;
-                const dx = Math.cos(angulo) * distancia;
-                const dy = Math.sin(angulo) * distancia;
-                
-                particula.style.setProperty('--dx', dx + 'px');
-                particula.style.setProperty('--dy', dy + 'px');
+                particula.style.setProperty('--dx', (Math.cos(angulo) * distancia) + 'px');
+                particula.style.setProperty('--dy', (Math.sin(angulo) * distancia) + 'px');
                 particula.style.left = (rect.left + rect.width/2) + 'px';
                 particula.style.top = (rect.top + rect.height/2) + 'px';
                 particula.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
                 particula.style.width = (8 + Math.random() * 10) + 'px';
                 particula.style.height = particula.style.width;
-                
                 document.body.appendChild(particula);
-                
                 setTimeout(() => particula.remove(), 1500);
             }
         }
@@ -1551,41 +1694,59 @@
         function criarEstrelasExplosivas(elemento) {
             const rect = elemento.getBoundingClientRect();
             const emojis = ['⭐', '🌟', '✨', '💫', '🎆', '🌈'];
-            
             for (let i = 0; i < 6; i++) {
                 const estrela = document.createElement('div');
                 estrela.classList.add('estrela-explosiva');
-                
                 const angulo = Math.random() * Math.PI * 2;
                 const distancia = 80 + Math.random() * 120;
-                const dx = Math.cos(angulo) * distancia;
-                const dy = Math.sin(angulo) * distancia - 30;
-                
-                estrela.style.setProperty('--dx', dx + 'px');
-                estrela.style.setProperty('--dy', dy + 'px');
+                estrela.style.setProperty('--dx', (Math.cos(angulo) * distancia) + 'px');
+                estrela.style.setProperty('--dy', (Math.sin(angulo) * distancia - 30) + 'px');
                 estrela.style.left = (rect.left + rect.width/2) + 'px';
                 estrela.style.top = (rect.top + rect.height/2) + 'px';
                 estrela.innerText = emojis[Math.floor(Math.random() * emojis.length)];
                 estrela.style.fontSize = (1.5 + Math.random() * 1.5) + 'rem';
-                
                 document.body.appendChild(estrela);
-                
                 setTimeout(() => estrela.remove(), 1200);
             }
+        }
+
+        function concluirModoAtual() {
+            depois(() => {
+                tocarAudio('audio-palmas-alegria');
+                document.getElementById('tela-fim-jogo').classList.add('ativo');
+            }, 900);
         }
 
         function finalizarPalavra() {
             if (palavraFinalizada) return;
             palavraFinalizada = true;
             interagindo = true;
-            palavrasConcluidas++;
-            salvarPosicao((indiceFaseAtual + 1) % 130);
-            ativarEfeitoMagico();
-            criarEstrelasFlutuantes();
-            tocarPalavraFormada();
-            const novaFig = registrarAcertoParaAlbum();
 
-            depois(() => falarTexto(palavraAlvo), 900);
+            const elegivelParaFigurinha = modoAtual !== 4 || (!usouAjudaNaPalavra && errosNaPalavra < 3);
+
+            if (modoAtual === 4 && !elegivelParaFigurinha && desafioAtualDica) {
+                filaRevisaoDicas.push(desafioAtualDica);
+                document.getElementById('feedback-dica').innerText = 'Sem ponto para figurinha nesta rodada — esta palavra voltará depois!';
+            }
+
+            let novaFig = null;
+            if (elegivelParaFigurinha) {
+                palavrasConcluidas++;
+                novaFig = registrarAcertoParaAlbum();
+                ativarEfeitoMagico();
+                criarEstrelasFlutuantes();
+                tocarPalavraFormada();
+            } else {
+                tocarAudio('audio-erro');
+            }
+
+            if (modoAtual !== 4) {
+                salvarPosicao((indiceFaseAtual + 1) % 130);
+            } else if (!emModoRevisaoDicas) {
+                salvarPosicao(indiceFaseAtual + 1);
+            }
+
+            depois(() => falarTexto(palavraAlvo), 700);
             if (modoAtual === 2 && !imagemRevelada) {
                 imagemOculta.style.display = 'none';
                 imagemDesafio.src = fases[indiceFaseAtual].imagem;
@@ -1593,7 +1754,10 @@
                 imagemRevelada = true;
             }
 
-            if (indiceFaseAtual >= 129) {
+            const acabouPrincipal = indiceFaseAtual >= 129;
+            const temRevisaoPendente = modoAtual === 4 && filaRevisaoDicas.length > 0;
+
+            if (acabouPrincipal && !temRevisaoPendente) {
                 depois(() => {
                     tocarAudio('audio-palmas-alegria');
                     document.getElementById('tela-fim-jogo').classList.add('ativo');
@@ -1604,30 +1768,48 @@
 
             if (novaFig) {
                 depois(() => mostrarModalNovaFigurinha(novaFig), 1700);
-                depois(() => { indiceFaseAtual++; iniciarFase(); }, 3400);
-            } else if (palavrasConcluidas % 10 === 0) {
+                depois(() => {
+                    if (!emModoRevisaoDicas) indiceFaseAtual++;
+                    iniciarFase();
+                }, 3400);
+            } else if (elegivelParaFigurinha && palavrasConcluidas % 10 === 0) {
                 depois(() => { tocarAudio('audio-palmas-alegria'); document.getElementById('tela-fogos').classList.add('ativo'); }, 1800);
-                depois(() => { document.getElementById('tela-fogos').classList.remove('ativo'); indiceFaseAtual++; iniciarFase(); }, 4600);
+                depois(() => {
+                    document.getElementById('tela-fogos').classList.remove('ativo');
+                    if (!emModoRevisaoDicas) indiceFaseAtual++;
+                    iniciarFase();
+                }, 4600);
             } else {
-                depois(() => { indiceFaseAtual++; iniciarFase(); }, 2800);
+                depois(() => {
+                    if (!emModoRevisaoDicas) indiceFaseAtual++;
+                    iniciarFase();
+                }, elegivelParaFigurinha ? 2400 : 1800);
             }
         }
 
-        function voltarFaseBotao() { if (!interagindo) { indiceFaseAtual = (indiceFaseAtual - 1 + 130) % 130; iniciarFase(); } }
-        function avancarFaseBotao() { if (!interagindo) { indiceFaseAtual = (indiceFaseAtual + 1) % 130; iniciarFase(); } }
+        function voltarFaseBotao() {
+            if (interagindo || revelacaoEmAndamento) return;
+            emModoRevisaoDicas = false;
+            indiceFaseAtual = (indiceFaseAtual - 1 + 130) % 130;
+            iniciarFase();
+        }
+        function avancarFaseBotao() {
+            if (interagindo || revelacaoEmAndamento) return;
+            if (!emModoRevisaoDicas) indiceFaseAtual = (indiceFaseAtual + 1) % 130;
+            iniciarFase();
+        }
 
         document.getElementById('campo-nome').addEventListener('keydown', e => { if (e.key === 'Enter') confirmarNome(); });
-        // TECLADO FÍSICO: o campo invisível deixa o sistema compor os acentos (´ + A = Á, ~ + A = Ã)
         const captura = document.getElementById('captura-teclado');
         const modalAberto = () => document.querySelector('#modal-album.ativo, #modal-nome.ativo, #modal-nova-figurinha.ativo, #tela-fim-jogo.ativo');
         const jogando = () => telaJogo.style.display === 'flex' && !modalAberto();
         function digitar(letra) {
-            if (!jogando() || palavraFinalizada) return;
+            if (!jogando() || palavraFinalizada || revelacaoEmAndamento) return;
             if (modoAtual === 4) processarLetraDica(letra);
             else if (modoAtual === 3) processarTeclaDigitada(letra);
             else if (!interagindo) {
                 const soltas = [...areaLetras.querySelectorAll('.letra-solta')].filter(el => el.style.display !== 'none');
-                const el = soltas.find(el => el.textContent === letra);
+                const el = soltas.find(el => normalizarTexto(el.textContent) === normalizarTexto(letra));
                 el ? processarCliqueLetra(letra, el) : tocarAudio('audio-erro');
             }
         }
