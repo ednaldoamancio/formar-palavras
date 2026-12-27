@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FORMANDO PALAVRAS - Coleção Moranguinho</title>
+    <title>Álbum de Figurinhas da Moranguinho</title>
     <style>
         :root {
             --fundo-pagina: #FFEBF2;
@@ -537,15 +537,18 @@
         .btn-fechar-album { background: #FFF; color: #C2185B; border: none; border-radius: 8px; padding: 6px 14px; font-weight: bold; }
         .album-body { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
         .album-capa-img { max-width: 100%; max-height: 62vh; border-radius: 14px; border: 5px solid #FFD700; }
-        .album-pagina-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; width: 100%; max-width: 780px; }
-        .figurinha-slot { background: #FFE4EC; border: 3px dashed #F48FB1; border-radius: 14px; min-height: 195px; padding: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
-        .figurinha-slot.wide-slot { grid-column: span 2; min-height: 170px; border-color: #FFC107; background: #FFF8E1; }
-        .figurinha-slot.desbloqueada { border-style: solid; border-color: #FF4081; background: #FFF; }
-        .figurinha-slot.desbloqueada.especial-dourada { border: 4px solid #FFD700; background: linear-gradient(135deg, #FFFDF0, #FFE082, #FFF3C4); box-shadow: 0 8px 20px rgba(255, 193, 7, 0.55); }
-        .figurinha-slot img { max-width: 100%; max-height: 210px; border-radius: 8px; object-fit: contain; }
-        .selo-especial { position: absolute; top: 8px; right: 8px; background: #FFD700; color: #5A162B; font-size: 0.72rem; font-weight: 900; padding: 3px 8px; border-radius: 10px; }
-        .numero-figurinha { font-size: 0.85rem; font-weight: 800; color: #C2185B; margin-top: 6px; }
-        .cadeado-fig { font-size: 2.4rem; opacity: 0.45; }
+        .album-folha { position: relative; flex-shrink: 0; width: min(100%, calc((92vh - 170px) * 0.75)); min-width: 270px; aspect-ratio: 3 / 4; border-radius: 6px; box-shadow: 0 4px 14px rgba(90, 22, 43, 0.3), inset 14px 0 18px -14px rgba(90, 22, 43, 0.45);
+            background: repeating-linear-gradient(45deg, transparent 0 14px, rgba(255, 255, 255, 0.85) 14px 18px), repeating-linear-gradient(-45deg, transparent 0 14px, rgba(255, 255, 255, 0.85) 14px 18px), #F4B8C8; }
+        .figurinha-slot { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(var(--giro)); background: rgba(255, 240, 245, 0.92); border: 2px dashed #D81B60; border-radius: 4px; }
+        .figurinha-slot.colada { background: none; border: none; }
+        .figurinha-slot.colada img { min-height: 0; max-width: 100%; max-height: 100%; border: 5px solid #FFFDF8; box-shadow: 2px 3px 7px rgba(90, 22, 43, 0.4); }
+        .figurinha-slot.dourada { border: 4px dashed #E6A800; background: #FFF8E1; }
+        .figurinha-slot.dourada.colada { border: 0; background: none; }
+        .figurinha-slot.dourada.colada img { border: 6px solid #FFD700; outline: 2px solid #B8860B; animation: brilho-ouro 1.8s ease-in-out infinite alternate; }
+        @keyframes brilho-ouro { from { box-shadow: 0 0 6px #FFD700; } to { box-shadow: 0 0 22px 8px #FFC107; } }
+        .selo-especial { position: absolute; top: -12px; right: -4px; z-index: 2; background: #FFD700; color: #5A162B; font-size: 0.72rem; font-weight: 900; padding: 3px 8px; border-radius: 10px; }
+        .numero-figurinha { font-size: 0.85rem; font-weight: 800; color: #C2185B; }
+        .cadeado-fig { font-size: 2rem; opacity: 0.45; }
         .album-footer { background: #FCE4EC; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; }
         .btn-nav-album { background: #C2185B; color: #FFF; border: none; border-radius: 10px; padding: 8px 18px; font-weight: bold; }
         .btn-nav-album:disabled { opacity: 0.4; }
@@ -557,6 +560,19 @@
 
         .estrela-flutuante { position: absolute; font-size: 1.5rem; animation: flutuar 1.8s ease-out forwards; pointer-events: none; z-index: 2000; }
         @keyframes flutuar { 0% { opacity: 1; transform: translateY(0) scale(0.6); } 100% { opacity: 0; transform: translateY(-140px) scale(1.3); } }
+            #capa-menu { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; margin-bottom: 18px; font: 900 1.2rem 'Segoe UI', sans-serif; color: var(--titulo-morango); }
+        #capa-menu img { width: min(70vw, 300px); max-height: 46vh; object-fit: contain; border-radius: 12px; transform: rotate(-3deg); filter: drop-shadow(0 8px 14px rgba(90, 22, 43, 0.35)); transition: transform 0.2s; }
+        #capa-menu:hover img { transform: rotate(0) scale(1.04); }
+        #jogador-atual { display: none; margin-bottom: 18px; font-weight: 900; color: var(--vinho-morango); }
+        #jogador-atual button, #nomes-salvos button { border: 2px solid var(--borda-card); background: #FFF; color: var(--vinho-morango); border-radius: 10px; padding: 6px 12px; font-weight: bold; }
+        #modal-nome { display: none; position: fixed; inset: 0; z-index: 20000; background: rgba(90, 22, 43, 0.75); align-items: center; justify-content: center; padding: 16px; }
+        #modal-nome.ativo { display: flex; }
+        .caixa-nome { background: #FFF5F8; border: 6px solid var(--borda-card); border-radius: 22px; padding: 20px; width: min(100%, 380px); max-height: 94vh; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+        .titulo-nome { font-size: 1.4rem; font-weight: 900; color: var(--titulo-morango); }
+        #campo-nome { font-size: 1.4rem; text-align: center; padding: 10px; border: 3px solid var(--morango-vivo); border-radius: 12px; user-select: text; }
+        #nomes-salvos { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .btn-nome { background: var(--titulo-morango); color: #FFF; border: 0; border-radius: 12px; padding: 12px; font-size: 1.1rem; font-weight: 900; }
+        .btn-nome.secundario { background: #FCE4EC; color: var(--vinho-morango); font-size: 0.95rem; padding: 8px; }
     </style>
 </head>
 <body>
@@ -569,9 +585,13 @@
                 <button id="btn-tela-cheia-menu" onclick="toggleFullscreen()">⛶ Tela Cheia</button>
             </div>
 
-            <div class="titulo-menu">🍓 FORMANDO PALAVRAS 🍓</div>
-            <div class="subtitulo-menu">Coleção Moranguinho • A cada 10 acertos, uma figurinha nova no álbum!</div>
-
+            <div class="titulo-menu">🍓 Complete o Álbum de Figurinhas da Moranguinho 🍓</div>
+            <div class="subtitulo-menu">Forme palavras: a cada 10 acertos, você ganha uma figurinha!</div>
+            <button type="button" id="capa-menu" onclick="entrarNoAlbum()">
+                <img src="album_moranguinho_capa.png" alt="Capa do álbum da Moranguinho">
+                <span>👆 Toque no seu álbum</span>
+            </button>
+            <div id="jogador-atual"><span id="nome-atual"></span> <button type="button" onclick="pedirNome()">🔄 Trocar de criança</button></div>
             <div class="modos-grid">
                 <div class="btn-modo" id="btn-modo1" onclick="iniciarModo(1)">
                     <span class="modo-emoji">🎨</span>
@@ -658,6 +678,15 @@
         <div id="teclado-virtual"></div>
     </div>
 
+    <div id="modal-nome">
+        <div class="caixa-nome">
+            <div class="titulo-nome">🍓 Qual é o seu nome?</div>
+            <input type="text" id="campo-nome" maxlength="20" autocomplete="off">
+            <div id="nomes-salvos"></div>
+            <button type="button" class="btn-nome" onclick="confirmarNome()">Abrir meu álbum</button>
+            <button type="button" class="btn-nome secundario" onclick="fecharNome()">Voltar</button>
+        </div>
+    </div>
     <!-- MODAL NOVA FIGURINHA -->
     <div id="modal-nova-figurinha">
         <div class="nova-fig-titulo" id="nova-fig-titulo">🎉 NOVA FIGURINHA! 🎉</div>
@@ -672,7 +701,7 @@
     <div id="modal-album">
         <div class="album-container">
             <div class="album-header">
-                <span>🍓 Álbum da Moranguinho (<span id="album-qtd-header">0</span>/52)</span>
+                <span>🍓 <span id="album-dono">Álbum da Moranguinho</span> (<span id="album-qtd-header">0</span>/52)</span>
                 <button class="btn-fechar-album" onclick="fecharAlbum()">✖ Fechar</button>
             </div>
             <div class="album-body" id="album-body"></div>
@@ -723,16 +752,63 @@
             return { num, isWide, arquivo: isWide ? `figurinha_moranguinho_${num}_wide.png` : `figurinha_moranguinho_${num}.png` };
         });
 
-        let totalAcertosGlobal = parseInt(localStorage.getItem('fp_total_acertos') || '0', 10);
-        let figurinhasDesbloqueadas = JSON.parse(localStorage.getItem('fp_figurinhas') || '[]');
+        // Um álbum por criança: { CHAVE: { nome, acertos, figurinhas } }
+        const lerJSON = (chave, padrao) => { try { return JSON.parse(localStorage.getItem(chave)) ?? padrao; } catch (e) { return padrao; } };
+        const perfis = lerJSON('fp_perfis', {});
+        let chaveJogador = null;
+        let acaoAposNome = null;
+        let totalAcertosGlobal = 0;
+        let figurinhasDesbloqueadas = [];
         let paginaAlbumAtual = 0;
-
+        function gravarPerfis() { try { localStorage.setItem('fp_perfis', JSON.stringify(perfis)); } catch (e) {} }
         function salvarProgressoAlbum() {
-            localStorage.setItem('fp_total_acertos', String(totalAcertosGlobal));
-            localStorage.setItem('fp_figurinhas', JSON.stringify(figurinhasDesbloqueadas));
+            if (chaveJogador) {
+                Object.assign(perfis[chaveJogador], { acertos: totalAcertosGlobal, figurinhas: figurinhasDesbloqueadas });
+                gravarPerfis();
+            }
             atualizarContadoresAlbum();
         }
-
+        function entrarNoAlbum() {
+            const abrir = () => { paginaAlbumAtual = 1; abrirAlbum(); };
+            chaveJogador ? abrir() : pedirNome(abrir);
+        }
+        function pedirNome(depois) {
+            acaoAposNome = typeof depois === 'function' ? depois : null;
+            const campo = document.getElementById('campo-nome');
+            campo.value = '';
+            document.getElementById('nomes-salvos').replaceChildren(...Object.values(perfis).map(p => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.textContent = `👧 ${p.nome}`;
+                b.onclick = () => { campo.value = p.nome; confirmarNome(); };
+                return b;
+            }));
+            document.getElementById('modal-nome').classList.add('ativo');
+            campo.focus();
+        }
+        function fecharNome() { document.getElementById('modal-nome').classList.remove('ativo'); }
+        function confirmarNome() {
+            const campo = document.getElementById('campo-nome');
+            const nome = campo.value.trim().replace(/\s+/g, ' ');
+            if (!nome) { campo.focus(); return; }
+            chaveJogador = normalizarTexto(nome);
+            if (!Object.hasOwn(perfis, chaveJogador)) {
+                // O progresso salvo na versão antiga fica com o primeiro nome cadastrado
+                perfis[chaveJogador] = { nome, acertos: Number(lerJSON('fp_total_acertos', 0)), figurinhas: lerJSON('fp_figurinhas', []) };
+                gravarPerfis();
+                localStorage.removeItem('fp_total_acertos');
+                localStorage.removeItem('fp_figurinhas');
+            }
+            const p = perfis[chaveJogador];
+            totalAcertosGlobal = p.acertos;
+            figurinhasDesbloqueadas = p.figurinhas;
+            document.getElementById('album-dono').textContent = `Álbum de ${p.nome}`;
+            document.getElementById('nome-atual').textContent = `Álbum de ${p.nome}`;
+            document.getElementById('jogador-atual').style.display = 'block';
+            atualizarContadoresAlbum();
+            fecharNome();
+            if (acaoAposNome) acaoAposNome();
+        }
         function atualizarContadoresAlbum() {
             const qtd = figurinhasDesbloqueadas.length;
             document.getElementById('cont-fig-menu').innerText = qtd;
@@ -782,20 +858,28 @@
             }
             indicador.innerText = `Página ${paginaAlbumAtual} de 13`;
             const fatia = figurinhasCatalogo.slice((paginaAlbumAtual - 1) * 4, paginaAlbumAtual * 4);
-            const grid = document.createElement('div');
-            grid.className = 'album-pagina-grid';
-
+            const pagina = document.createElement('div');
+            pagina.className = 'album-folha';
+            // posições: [esquerda %, topo %, largura %, altura %, inclinação]
+            const temWide = fatia.some(f => f.isWide);
+            const modelos = temWide
+                ? [[3, 8, 30, 36, -6], [35, 4, 30, 36, 3], [67, 10, 30, 36, -3]]
+                : [[7, 5, 38, 41, -5], [55, 9, 38, 41, 4], [10, 53, 38, 41, 3], [53, 55, 38, 41, -6]];
+            let n = 0;
             fatia.forEach(fig => {
                 const desb = figurinhasDesbloqueadas.includes(fig.num);
+                let [x, y, w, h, giro] = fig.isWide ? [8, 52, 84, 40, -2] : modelos[n++];
+                if (paginaAlbumAtual % 2 === 0) { x = 100 - x - w; giro = -giro; }
                 const slot = document.createElement('div');
-                slot.className = 'figurinha-slot' + (fig.isWide ? ' wide-slot' : '') + (desb ? ' desbloqueada' : '') + (desb && fig.isWide ? ' especial-dourada' : '');
-                slot.innerHTML = desb
-                    ? `${fig.isWide ? '<div class="selo-especial">⭐ DOURADA</div>' : ''}<img src="${fig.arquivo}" alt="Figurinha ${fig.num}"><div class="numero-figurinha">#${fig.num}</div>`
-                    : `<div class="cadeado-fig">🔒</div><div class="numero-figurinha">#${fig.num}</div>`;
-                grid.appendChild(slot);
+                slot.className = 'figurinha-slot' + (fig.isWide ? ' dourada' : '') + (desb ? ' colada' : '');
+                slot.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%;--giro:${giro}deg`;
+                slot.innerHTML = (fig.isWide ? '<div class="selo-especial">⭐ DOURADA</div>' : '') + (desb
+                    ? `<img src="${fig.arquivo}" alt="Figurinha ${fig.num}">`
+                    : `<div class="cadeado-fig">🔒</div><div class="numero-figurinha">#${fig.num}</div>`);
+                pagina.appendChild(slot);
             });
             body.innerHTML = '';
-            body.appendChild(grid);
+            body.appendChild(pagina);
         }
 
         // ===== MODOS 1, 2 e 3 (130 PALAVRAS) =====
@@ -931,6 +1015,7 @@
         }
 
         function iniciarModo(modo) {
+            if (!chaveJogador) { pedirNome(() => iniciarModo(modo)); return; }
             modoAtual = modo;
             indiceFaseAtual = 0;
             palavrasConcluidas = 0;
@@ -1261,6 +1346,7 @@
         function voltarFaseBotao() { if (!interagindo) { indiceFaseAtual = (indiceFaseAtual - 1 + 130) % 130; iniciarFase(); } }
         function avancarFaseBotao() { if (!interagindo) { indiceFaseAtual = (indiceFaseAtual + 1) % 130; iniciarFase(); } }
 
+        document.getElementById('campo-nome').addEventListener('keydown', e => { if (e.key === 'Enter') confirmarNome(); });
         document.addEventListener('keydown', (e) => {
             if (telaJogo.style.display !== 'flex') return;
             if (e.key === 'Backspace' && modoAtual === 4) { limparTentativaDica(); return; }
