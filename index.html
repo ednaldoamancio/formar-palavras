@@ -573,6 +573,17 @@
         #nomes-salvos { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
         .btn-nome { background: var(--titulo-morango); color: #FFF; border: 0; border-radius: 12px; padding: 12px; font-size: 1.1rem; font-weight: 900; }
         .btn-nome.secundario { background: #FCE4EC; color: var(--vinho-morango); font-size: 0.95rem; padding: 8px; }
+        #area-impressao { display: none; }
+        @media print {
+            @page { size: A4 portrait; margin: 10mm; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            body { display: block; height: auto; width: auto; overflow: visible; background: #FFF; }
+            body > * { display: none !important; }
+            body > #area-impressao { display: flex !important; flex-direction: column; align-items: center; }
+            #area-impressao h2 { margin: 0 0 6mm; color: #C2185B; }
+            #area-impressao .album-folha { width: 180mm; height: 240mm; break-inside: avoid; }
+            #area-impressao .figurinha-slot.dourada img { animation: none; box-shadow: 0 0 10px #FFC107; }
+        }
     </style>
 </head>
 <body>
@@ -708,6 +719,7 @@
             <div class="album-footer">
                 <button class="btn-nav-album" id="btn-album-ant" onclick="mudarPaginaAlbum(-1)">◀ Anterior</button>
                 <span id="album-indicador-pagina" style="font-weight:bold; color:#880E4F;">Capa</span>
+                <button class="btn-nav-album" id="btn-imprimir" onclick="imprimirPagina()">🖨️ Imprimir / PDF</button>
                 <button class="btn-nav-album" id="btn-album-prox" onclick="mudarPaginaAlbum(1)">Próxima ▶</button>
             </div>
         </div>
@@ -843,6 +855,19 @@
         function fecharModalNovaFigurinha() { document.getElementById('modal-nova-figurinha').classList.remove('ativo'); }
         function abrirAlbum() { document.getElementById('modal-album').classList.add('ativo'); renderizarPaginaAlbum(); }
         function fecharAlbum() { document.getElementById('modal-album').classList.remove('ativo'); }
+        function imprimirPagina() {
+            const folha = document.querySelector('#album-body .album-folha');
+            if (!folha) return;
+            const area = document.createElement('div');
+            area.id = 'area-impressao';
+            const titulo = document.createElement('h2');
+            titulo.textContent = `${document.getElementById('album-dono').textContent} - Página ${paginaAlbumAtual}`;
+            area.append(titulo, folha.cloneNode(true));
+            document.getElementById('area-impressao')?.remove();
+            document.body.appendChild(area);
+            window.print();
+        }
+        window.addEventListener('afterprint', () => document.getElementById('area-impressao')?.remove());
         function mudarPaginaAlbum(d) { paginaAlbumAtual = Math.max(0, Math.min(13, paginaAlbumAtual + d)); renderizarPaginaAlbum(); }
 
         function renderizarPaginaAlbum() {
@@ -851,6 +876,11 @@
             document.getElementById('btn-album-ant').disabled = paginaAlbumAtual === 0;
             document.getElementById('btn-album-prox').disabled = paginaAlbumAtual === 13;
 
+            const daPagina = figurinhasCatalogo.slice((paginaAlbumAtual - 1) * 4, paginaAlbumAtual * 4);
+            const completa = paginaAlbumAtual > 0 && daPagina.every(f => figurinhasDesbloqueadas.includes(f.num));
+            const imprimir = document.getElementById('btn-imprimir');
+            imprimir.disabled = !completa;
+            imprimir.title = completa ? 'Imprimir esta página' : 'Complete as 4 figurinhas para imprimir';
             if (paginaAlbumAtual === 0) {
                 indicador.innerText = 'Capa';
                 body.innerHTML = `<img class="album-capa-img" src="${CAPA_ALBUM}" alt="Capa do Álbum da Moranguinho">`;
@@ -1014,10 +1044,22 @@
             else { audioFundo.pause(); btn.innerText = '🔇'; }
         }
 
+        // guarda, por criança e por atividade, a posição onde parou
+        let rodada = 0;
+        function salvarPosicao(indice) {
+            if (!chaveJogador) return;
+            (perfis[chaveJogador].fases ??= {})[modoAtual] = indice;
+            gravarPerfis();
+        }
+        // ignora avanços agendados se a criança já saiu ou mudou de palavra
+        function depois(acao, ms) {
+            const minha = rodada;
+            setTimeout(() => { if (minha === rodada) acao(); }, ms);
+        }
         function iniciarModo(modo) {
             if (!chaveJogador) { pedirNome(() => iniciarModo(modo)); return; }
             modoAtual = modo;
-            indiceFaseAtual = 0;
+            indiceFaseAtual = perfis[chaveJogador]?.fases?.[modo] ?? 0;
             palavrasConcluidas = 0;
             telaMenu.style.display = 'none';
             telaJogo.style.display = 'flex';
@@ -1026,6 +1068,7 @@
         }
 
         function voltarAoMenu() {
+            rodada++;
             telaJogo.style.display = 'none';
             telaMenu.style.display = 'flex';
             document.getElementById('tela-fim-jogo').classList.remove('ativo');
@@ -1041,6 +1084,8 @@
         }
 
         function iniciarFase() {
+            rodada++;
+            salvarPosicao(indiceFaseAtual);
             areaLetras.innerHTML = '';
             areaPalavra.innerHTML = '';
             areaPalavraDicas.innerHTML = '';
@@ -1194,7 +1239,8 @@
             falarTexto(palavraAlvo);
             document.getElementById('feedback-dica').innerText = `Palavra revelada: ${palavraAlvo}. Avançando...`;
             palavraFinalizada = true;
-            setTimeout(() => { indiceFaseAtual = (indiceFaseAtual + 1) % 130; iniciarFase(); }, 2200);
+            salvarPosicao((indiceFaseAtual + 1) % 130);
+            depois(() => { indiceFaseAtual = (indiceFaseAtual + 1) % 130; iniciarFase(); }, 2200);
         }
 
         function verificarConclusaoDica() {
@@ -1311,11 +1357,12 @@
             palavraFinalizada = true;
             interagindo = true;
             palavrasConcluidas++;
+            salvarPosicao((indiceFaseAtual + 1) % 130);
             criarEstrelasFlutuantes();
             tocarPalavraFormada();
             const novaFig = registrarAcertoParaAlbum();
 
-            setTimeout(() => falarTexto(palavraAlvo), 900);
+            depois(() => falarTexto(palavraAlvo), 900);
             if (modoAtual === 2 && !imagemRevelada) {
                 imagemOculta.style.display = 'none';
                 imagemDesafio.src = fases[indiceFaseAtual].imagem;
@@ -1324,7 +1371,7 @@
             }
 
             if (indiceFaseAtual >= 129) {
-                setTimeout(() => {
+                depois(() => {
                     tocarAudio('audio-palmas-alegria');
                     document.getElementById('tela-fim-jogo').classList.add('ativo');
                     if (novaFig) mostrarModalNovaFigurinha(novaFig);
@@ -1333,13 +1380,13 @@
             }
 
             if (novaFig) {
-                setTimeout(() => mostrarModalNovaFigurinha(novaFig), 1700);
-                setTimeout(() => { indiceFaseAtual++; iniciarFase(); }, 3400);
+                depois(() => mostrarModalNovaFigurinha(novaFig), 1700);
+                depois(() => { indiceFaseAtual++; iniciarFase(); }, 3400);
             } else if (palavrasConcluidas % 10 === 0) {
-                setTimeout(() => { tocarAudio('audio-palmas-alegria'); document.getElementById('tela-fogos').classList.add('ativo'); }, 1800);
-                setTimeout(() => { document.getElementById('tela-fogos').classList.remove('ativo'); indiceFaseAtual++; iniciarFase(); }, 4600);
+                depois(() => { tocarAudio('audio-palmas-alegria'); document.getElementById('tela-fogos').classList.add('ativo'); }, 1800);
+                depois(() => { document.getElementById('tela-fogos').classList.remove('ativo'); indiceFaseAtual++; iniciarFase(); }, 4600);
             } else {
-                setTimeout(() => { indiceFaseAtual++; iniciarFase(); }, 2800);
+                depois(() => { indiceFaseAtual++; iniciarFase(); }, 2800);
             }
         }
 
