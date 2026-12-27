@@ -582,6 +582,7 @@
             body > #area-impressao { display: flex !important; flex-direction: column; align-items: center; }
             #area-impressao h2 { margin: 0 0 6mm; color: #C2185B; }
             #area-impressao .album-folha { width: 180mm; height: 240mm; break-inside: avoid; }
+            #area-impressao .album-capa-img { width: 180mm; max-height: 250mm; object-fit: contain; break-inside: avoid; }
             #area-impressao .figurinha-slot.dourada img { animation: none; box-shadow: 0 0 10px #FFC107; }
         }
     </style>
@@ -856,12 +857,12 @@
         function abrirAlbum() { document.getElementById('modal-album').classList.add('ativo'); renderizarPaginaAlbum(); }
         function fecharAlbum() { document.getElementById('modal-album').classList.remove('ativo'); }
         function imprimirPagina() {
-            const folha = document.querySelector('#album-body .album-folha');
+            const folha = document.querySelector('#album-body .album-folha, #album-body .album-capa-img');
             if (!folha) return;
             const area = document.createElement('div');
             area.id = 'area-impressao';
             const titulo = document.createElement('h2');
-            titulo.textContent = `${document.getElementById('album-dono').textContent} - Página ${paginaAlbumAtual}`;
+            titulo.textContent = `${document.getElementById('album-dono').textContent}${paginaAlbumAtual ? ` - Página ${paginaAlbumAtual}` : ' - Capa'}`;
             area.append(titulo, folha.cloneNode(true));
             document.getElementById('area-impressao')?.remove();
             document.body.appendChild(area);
@@ -877,10 +878,10 @@
             document.getElementById('btn-album-prox').disabled = paginaAlbumAtual === 13;
 
             const daPagina = figurinhasCatalogo.slice((paginaAlbumAtual - 1) * 4, paginaAlbumAtual * 4);
-            const completa = paginaAlbumAtual > 0 && daPagina.every(f => figurinhasDesbloqueadas.includes(f.num));
+            const completa = paginaAlbumAtual === 0 || daPagina.every(f => figurinhasDesbloqueadas.includes(f.num));
             const imprimir = document.getElementById('btn-imprimir');
             imprimir.disabled = !completa;
-            imprimir.title = completa ? 'Imprimir esta página' : 'Complete as 4 figurinhas para imprimir';
+            imprimir.title = completa ? (paginaAlbumAtual ? 'Imprimir esta página' : 'Imprimir a capa') : 'Complete as 4 figurinhas para imprimir';
             if (paginaAlbumAtual === 0) {
                 indicador.innerText = 'Capa';
                 body.innerHTML = `<img class="album-capa-img" src="${CAPA_ALBUM}" alt="Capa do Álbum da Moranguinho">`;
