@@ -811,6 +811,24 @@
             border: 1px solid rgba(0, 229, 255, 0.5);
         }
 
+
+        /* PAGINA-MODELO DO ARACNIDEO RUBRO (gerada por codigo, sem imagem nova) */
+        .album-folha.folha-aranha { container-type: inline-size; }
+        .bg-modelo-aranha { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: brightness(0.32) saturate(1.15); }
+        .veu-modelo-aranha { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(7,14,26,0.55), rgba(7,14,26,0.25) 40%, rgba(7,14,26,0.72)); }
+        .cabecalho-modelo-aranha { position: absolute; top: 1.6%; left: 4%; right: 4%; z-index: 2; text-align: center; }
+        .cabecalho-modelo-aranha .marca { font-size: 7.2cqw; font-weight: 900; font-style: italic; letter-spacing: 0.5px; color: #FFF; text-shadow: 0 2px 0 #B71C1C, 0 0 14px rgba(0,229,255,0.55); line-height: 1; }
+        .cabecalho-modelo-aranha .marca span { color: #FF1744; }
+        .cabecalho-modelo-aranha .episodio { display: inline-block; margin-top: 1.2cqw; padding: 0.8cqw 4cqw; font-size: 4.4cqw; font-weight: 900; font-style: italic; color: #E0F7FA; background: rgba(11,25,44,0.82); border: 2px solid #00E5FF; clip-path: polygon(4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%, 0 50%); }
+        .legenda-modelo-aranha { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFEB3B; color: #111; border: 2px solid #C62828; font-size: 3.15cqw; font-weight: 800; font-style: italic; line-height: 1.12; padding: 0.6cqw 1.6cqw; clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%); }
+        .rodape-modelo-aranha { position: absolute; bottom: 1.4%; left: 0; right: 0; z-index: 2; text-align: center; }
+        .rodape-modelo-aranha span { display: inline-block; padding: 0.7cqw 5cqw; font-size: 3.6cqw; font-weight: 900; font-style: italic; color: #E0F7FA; background: rgba(11,25,44,0.85); border: 2px solid #00E5FF; clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%); }
+        .slot-modelo-aranha { border: 3px solid #00E5FF !important; background: rgba(207,216,220,0.94) !important; }
+        .slot-modelo-aranha .num-vazio { font-size: 11cqw; font-weight: 900; font-style: italic; color: #37474F; line-height: 1; }
+        .slot-modelo-aranha.em-breve { background: rgba(11,25,44,0.78) !important; border-style: dashed !important; }
+        .slot-modelo-aranha.em-breve .num-vazio { color: rgba(224,247,250,0.85); }
+        .slot-modelo-aranha .selo-em-breve { margin-top: 1cqw; font-size: 3.4cqw; font-weight: 900; letter-spacing: 1px; color: #00E5FF; }
+
         .selo-especial { position: absolute; top: -12px; right: -4px; z-index: 2; background: #FFD700; color: #5A162B; font-size: 0.72rem; font-weight: 900; padding: 3px 8px; border-radius: 10px; }
         .numero-figurinha { font-size: 0.85rem; font-weight: 800; color: #C2185B; }
         .cadeado-fig { font-size: 2rem; opacity: 0.45; }
@@ -1054,6 +1072,46 @@
         const TOTAL_FIGURINHAS = 104;
         const WIDELIST_MORANGUINHO = [7, 14, 21, 28, 35, 41, 47, 52, 59, 66, 73, 80, 87, 94, 100, 104];
 
+
+        // ===== ARACNIDEO RUBRO: PUBLICACAO POR ATOS =====
+        // Aumente estes dois numeros conforme as figurinhas forem produzidas.
+        // Figurinha ainda nao publicada aparece como "EM BREVE" (sem imagem quebrada)
+        // e, se a crianca ja a tiver conquistado, ela surge no album ao ser publicada.
+        const FIGURINHAS_PUBLICADAS_ARANHA = 4;
+
+        // Titulo, legendas e regra ortografica sugerida de cada pagina.
+        // As paginas 02 a 26 sao desenhadas por codigo (modelo unico), sem precisar
+        // gerar uma imagem de fundo para cada uma. A pagina 01 mantem a arte original.
+        const PAGINAS_ARANHA = [
+            { titulo: 'A Cidade Sem Palavras', regraSugerida: 'Letras e sons', legendas: ['As letras somem de uma placa.', 'Lia tenta ler. Não consegue.', 'Do alto, o Aracnídeo vê o apagão se espalhar.', 'Vértice: “De agora em diante, eu penso por vocês.”'] },
+            { titulo: 'O Primeiro Sinal', regraSugerida: 'Sílabas: quantas tem a palavra?', legendas: ['Na escola, as palavras somem do quadro.', 'Um aluno esquece o próprio nome.', 'A professora percebe: algo está errado.', 'Lia guarda uma página em branco.'] },
+            { titulo: 'O Mestre das Mentes', regraSugerida: 'Palavras monossílabas', legendas: ['Uma voz surge em todas as telas.', 'Vértice promete: “Eu penso por vocês.”', 'A cidade escuta, calada.', 'O Aracnídeo sente o perigo.'] },
+            { titulo: 'O Chamado do Herói', regraSugerida: 'Palavras dissílabas', legendas: ['Sinais estranhos cruzam Nova Aurora.', 'O herói segue o rastro do apagão.', 'Uma antena pulsa no alto da torre.', 'A transmissão tem um dono: Vértice.'] },
+            { titulo: 'A Biblioteca Proibida', regraSugerida: 'Trissílabas e polissílabas', legendas: ['Portas antigas guardam um segredo.', 'Livros contam de uma máquina proibida.', 'O herói encontra o primeiro mapa.', 'Alguém observa da sombra.'] },
+            { titulo: 'A Última Professora', regraSugerida: 'M antes de P e B', legendas: ['Numa escola vazia, uma luz acende.', 'A professora reúne os corajosos.', '“Ninguém aprende sozinho”, ela diz.', 'Nasce a Resistência do Conhecimento.'] },
+            { titulo: 'O Código das Palavras', regraSugerida: 'N antes das outras consoantes', legendas: ['Lia abre um livro muito antigo.', 'Letras escondidas formam um código.', 'Cada palavra certa acende uma luz.', 'O código aponta para a torre.'] },
+            { titulo: 'A Armadilha Mental', regraSugerida: 'S ou SS?', legendas: ['Vértice chama o herói pelo nome.', 'Vozes falsas tentam confundi-lo.', 'O Aracnídeo lembra quem ele é.', 'A armadilha se quebra.'] },
+            { titulo: 'O Poder das Perguntas', regraSugerida: 'O uso do Ç', legendas: ['“Por quê?” pergunta uma criança.', 'A pergunta enfraquece o controle.', 'Outras vozes começam a perguntar.', 'Vértice perde o primeiro sinal.'] },
+            { titulo: 'A Cidade Dividida', regraSugerida: 'S com som de Z', legendas: ['Metade da cidade desperta.', 'A outra metade segue ordens.', 'Amigos se olham sem se reconhecer.', 'A resistência ganha as ruas.'] },
+            { titulo: 'O Exército Sem Voz', regraSugerida: 'O uso do Z', legendas: ['Milhares marcham em silêncio.', 'Olhos vazios, passos iguais.', 'O herói procura não machucar ninguém.', 'Lia chama os nomes um a um.'] },
+            { titulo: 'O Laboratório Secreto', regraSugerida: 'R ou RR?', legendas: ['Sob a cidade, máquinas trabalham.', 'Dispositivos de controle em série.', 'O herói desliga a primeira linha.', 'Um alarme acorda o laboratório.'] },
+            { titulo: 'A Chave do Conhecimento', regraSugerida: 'G ou J?', legendas: ['Lia estuda o coração da máquina.', 'Ela entende palavras, não perguntas.', 'Uma frase nova pode travá-la.', 'A chave é pensar por si.'] },
+            { titulo: 'A Batalha das Mentes', regraSugerida: 'X ou CH?', legendas: ['Herói e Vértice frente a frente.', 'Teias contra ondas mentais.', 'A cidade prende a respiração.', 'Vértice sorri: era uma armadilha.'] },
+            { titulo: 'A Queda do Herói', regraSugerida: 'H no início da palavra', legendas: ['O sinal derruba o Aracnídeo.', 'Correntes de luz prendem o herói.', 'Nova Aurora fica sem defensor.', 'Lia promete: “Vamos libertá-lo.”'] },
+            { titulo: 'A Força da Educação', regraSugerida: 'LH e NH', legendas: ['Estudantes traçam um plano.', 'Cada um sabe uma parte do caminho.', 'Livros viram escudos e chaves.', 'A missão de resgate começa.'] },
+            { titulo: 'O Despertar de Nova Aurora', regraSugerida: 'QU e GU', legendas: ['Rodas de leitura nas praças.', 'Quem lembra, ensina quem esqueceu.', 'Placas voltam a ter letras.', 'A esperança se espalha.'] },
+            { titulo: 'O Último Confronto?', regraSugerida: 'Acentos: agudo e circunflexo', legendas: ['Na torre central, o duelo recomeça.', 'A primeira máquina cai.', 'Mas um segundo sinal desperta.', 'Vértice guardava outro plano.'] },
+            { titulo: 'A Vitória Interrompida', regraSugerida: 'O til e os sons nasais', legendas: ['A comemoração dura pouco.', 'O céu de Nova Aurora escurece.', 'A segunda máquina entra no ar.', 'O silêncio volta mais forte.'] },
+            { titulo: 'O Silêncio Absoluto', regraSugerida: 'Maiúsculas nos nomes próprios', legendas: ['Nenhuma palavra faz sentido.', 'Livros viram páginas vazias.', 'Só quem pergunta resiste.', 'Lia segura o código da liberdade.'] },
+            { titulo: 'A Cidade Adormecida', regraSugerida: 'Sinais de pontuação', legendas: ['Nova Aurora dorme acordada.', 'O herói procura um ponto fraco.', 'Um transmissor falha por instantes.', 'É a brecha que eles esperavam.'] },
+            { titulo: 'A Biblioteca da Esperança', regraSugerida: 'O plural das palavras', legendas: ['Os registros do professor Atlas.', 'Um desenho revela o segredo.', 'A segunda máquina teme a leitura.', 'Lia encontra a página final.'] },
+            { titulo: 'O Código da Liberdade', regraSugerida: 'Diminutivo e aumentativo', legendas: ['Estudantes decifram a sequência.', 'Cada palavra abre uma porta.', 'O sistema de Vértice treme.', 'A resistência entra na torre.'] },
+            { titulo: 'A Invasão da Torre', regraSugerida: 'Prefixos que mudam o sentido', legendas: ['O Aracnídeo sobe pela fachada.', 'A resistência desliga transmissores.', 'Alarmes gritam em toda a torre.', 'Vértice espera no último andar.'] },
+            { titulo: 'O Poder de Pensar', regraSugerida: 'Sufixos que mudam o sentido', legendas: ['A batalha decisiva começa.', 'A cidade inteira faz perguntas.', 'O controle de Vértice se desfaz.', 'Nova Aurora pensa por si.'] },
+            { titulo: 'Guardiões do Conhecimento', regraSugerida: 'Revisão: palavras difíceis', legendas: ['Escolas e bibliotecas reabrem.', 'Crianças leem nas praças.', 'O herói celebra com os estudantes.', 'O conhecimento nos torna livres.'] },
+        ];
+        const figurinhaAranhaPublicada = num => num <= FIGURINHAS_PUBLICADAS_ARANHA;
+
         const ALBUNS = {
             moranguinho: {
                 id: 'moranguinho',
@@ -1222,10 +1280,11 @@
             const card = document.getElementById('nova-fig-card');
             const img = document.getElementById('nova-fig-img');
             img.dataset.fallbackTentado = '';
-            img.src = fig.arquivo;
+            const emBreve = albumAtivoId === 'aranha' && !figurinhaAranhaPublicada(fig.num);
+            img.src = emBreve ? ALBUNS.aranha.capa : fig.arquivo;
             card.classList.toggle('especial-wide', fig.isWide);
             document.getElementById('nova-fig-titulo').innerText = fig.isWide ? '✨ FIGURINHA ESPECIAL DOURADA! ✨' : '🎉 NOVA FIGURINHA! 🎉';
-            document.getElementById('nova-fig-info').innerText = `${ALBUNS[albumAtivoId].nome} — Figurinha #${pad2(fig.num)}${fig.isWide ? ' (Dourada em Relevo)' : ''}`;
+            document.getElementById('nova-fig-info').innerText = `${ALBUNS[albumAtivoId].nome} — Figurinha #${pad2(fig.num)}${fig.isWide ? ' (Dourada em Relevo)' : ''}${emBreve ? ' — em breve no álbum!' : ''}`;
             modal.classList.add('ativo');
             tocarAudio('audio-palmas-alegria');
         }
@@ -1268,40 +1327,75 @@
             const fatia = album.catalogo.slice((numPagina - 1) * 4, numPagina * 4);
             const pagina = document.createElement('div');
 
-            // Layout específico do Aracnídeo Rubro (alinhado com aranha_pg_01.png)
+            // Layout específico do Aracnídeo Rubro
             if (albumAtivoId === 'aranha') {
                 pagina.className = 'album-folha folha-aranha';
-                const bg = document.createElement('img');
-                bg.className = 'bg-pagina-aranha';
-                bg.src = `aranha_pg_${pad2(numPagina)}.png`;
-                bg.onerror = () => tentarOutraExtensao(bg);
-                bg.alt = `Página ${numPagina} do Aracnídeo Rubro`;
-                pagina.appendChild(bg);
-
-                // Coordenadas exatas dos 4 quadrados (01, 02, 03, 04) em aranha_pg_01.png
+                const dadosPagina = PAGINAS_ARANHA[numPagina - 1];
                 const posicoesAranha = [
-                    { left: 6.1,  top: 16.9, width: 42.1, height: 30.2 }, // 01
-                    { left: 52.0, top: 16.9, width: 42.1, height: 30.2 }, // 02
-                    { left: 6.1,  top: 53.7, width: 42.1, height: 30.2 }, // 03
-                    { left: 52.0, top: 53.7, width: 42.1, height: 30.2 }  // 04
+                    { left: 6.1,  top: 16.9, width: 42.1, height: 30.2 },
+                    { left: 52.0, top: 16.9, width: 42.1, height: 30.2 },
+                    { left: 6.1,  top: 53.7, width: 42.1, height: 30.2 },
+                    { left: 52.0, top: 53.7, width: 42.1, height: 30.2 }
                 ];
+
+                if (numPagina === 1) {
+                    // Página 01: arte original (aranha_pg_01.png), com título e legendas na imagem
+                    const bg = document.createElement('img');
+                    bg.className = 'bg-pagina-aranha';
+                    bg.src = 'aranha_pg_01.png';
+                    bg.onerror = () => tentarOutraExtensao(bg);
+                    bg.alt = 'Página 1 do Aracnídeo Rubro';
+                    pagina.appendChild(bg);
+                } else {
+                    // Páginas 02 a 26: modelo único desenhado por código sobre a capa escurecida.
+                    // Título, legendas e numeração vêm de PAGINAS_ARANHA (texto editável).
+                    const bg = document.createElement('img');
+                    bg.className = 'bg-modelo-aranha';
+                    bg.src = ALBUNS.aranha.capa;
+                    bg.onerror = () => tentarOutraExtensao(bg);
+                    bg.alt = '';
+                    const veu = document.createElement('div');
+                    veu.className = 'veu-modelo-aranha';
+                    const cab = document.createElement('div');
+                    cab.className = 'cabecalho-modelo-aranha';
+                    cab.innerHTML = `<div class="marca">ARACNÍDEO <span>RUBRO</span></div><div class="episodio">${dadosPagina.titulo.toUpperCase()}</div>`;
+                    const rod = document.createElement('div');
+                    rod.className = 'rodape-modelo-aranha';
+                    rod.innerHTML = `<span>PÁGINA ${pad2(numPagina)}</span>`;
+                    pagina.append(bg, veu, cab, rod);
+                }
 
                 fatia.forEach((fig, idx) => {
                     const desb = dados.figurinhas.includes(fig.num);
+                    const publicada = figurinhaAranhaPublicada(fig.num);
                     const pos = posicoesAranha[idx];
                     const slot = document.createElement('div');
-                    slot.className = 'figurinha-slot slot-aranha' + (desb ? ' colada' : '');
+                    slot.className = 'figurinha-slot slot-aranha' + (numPagina > 1 ? ' slot-modelo-aranha' : '') + (!publicada ? ' em-breve' : '') + (desb && publicada ? ' colada' : '');
                     slot.style.cssText = `left:${pos.left}%;top:${pos.top}%;width:${pos.width}%;height:${pos.height}%;`;
-                    if (desb) {
+                    if (desb && publicada) {
                         const imgFig = document.createElement('img');
+                        imgFig.loading = 'lazy';
+                        imgFig.decoding = 'async';
                         imgFig.src = fig.arquivo;
                         imgFig.onerror = () => tentarOutraExtensao(imgFig);
                         imgFig.alt = `Figurinha ${pad2(fig.num)}`;
                         slot.appendChild(imgFig);
+                    } else if (!publicada) {
+                        slot.innerHTML = `<div class="num-vazio">${pad2(fig.num)}</div><div class="selo-em-breve">EM BREVE</div>`;
+                    } else if (numPagina > 1) {
+                        slot.innerHTML = `<div class="num-vazio">${pad2(fig.num)}</div>`;
                     } else {
                         slot.innerHTML = `<div class="cadeado-aranha">🔒 #${pad2(fig.num)}</div>`;
                     }
                     pagina.appendChild(slot);
+
+                    if (numPagina > 1) {
+                        const leg = document.createElement('div');
+                        leg.className = 'legenda-modelo-aranha';
+                        leg.style.cssText = `left:${pos.left}%;top:${pos.top + pos.height + 0.7}%;width:${pos.width}%;height:5.4%;`;
+                        leg.textContent = dadosPagina.legendas[idx];
+                        pagina.appendChild(leg);
+                    }
                 });
                 return pagina;
             }
@@ -1354,10 +1448,11 @@
             document.getElementById('btn-album-prox').disabled = numPagina === TOTAL_PAGINAS;
             const daPagina = album.catalogo.slice((numPagina - 1) * 4, numPagina * 4);
             const completa = numPagina === 0 || daPagina.every(f => dados.figurinhas.includes(f.num));
+            const paginaEmBreve = albumAtivoId === 'aranha' && numPagina > 0 && daPagina.some(f => !figurinhaAranhaPublicada(f.num));
             const imprimir = document.getElementById('btn-imprimir');
-            imprimir.disabled = !completa;
-            imprimir.title = completa ? (numPagina ? 'Imprimir esta página' : 'Imprimir a capa') : 'Complete as 4 figurinhas para imprimir';
-            indicador.innerText = numPagina === 0 ? 'Capa' : `Página ${numPagina} de ${TOTAL_PAGINAS}`;
+            imprimir.disabled = !completa || paginaEmBreve;
+            imprimir.title = paginaEmBreve ? 'Esta página ainda está em produção' : (completa ? (numPagina ? 'Imprimir esta página' : 'Imprimir a capa') : 'Complete as 4 figurinhas para imprimir');
+            indicador.innerText = numPagina === 0 ? 'Capa' : `Página ${numPagina} de ${TOTAL_PAGINAS}${paginaEmBreve ? ' — em breve' : ''}`;
         }
 
         function mudarPaginaAlbum(d) {
