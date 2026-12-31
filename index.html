@@ -823,6 +823,8 @@
         .legenda-modelo-aranha { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFEB3B; color: #111; border: 2px solid #C62828; font-size: 3.15cqw; font-weight: 800; font-style: italic; line-height: 1.12; padding: 0.6cqw 1.6cqw; clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%); }
         .rodape-modelo-aranha { position: absolute; bottom: 1.4%; left: 0; right: 0; z-index: 2; text-align: center; }
         .rodape-modelo-aranha span { display: inline-block; padding: 0.7cqw 5cqw; font-size: 3.6cqw; font-weight: 900; font-style: italic; color: #E0F7FA; background: rgba(11,25,44,0.85); border: 2px solid #00E5FF; clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%); }
+        .cabecalho-modelo-aranha .missao { display: inline-block; margin-top: 0.9cqw; padding: 0.55cqw 3.4cqw; font-size: 3.5cqw; font-weight: 900; color: #10243E; background: #FFD700; border: 2px solid #FFF3C4; border-radius: 999px; }
+        .missao-pagina1-aranha { position: absolute; left: 50%; transform: translateX(-50%); top: 91%; z-index: 3; white-space: nowrap; padding: 0.55cqw 3.4cqw; font-size: 3.5cqw; font-weight: 900; color: #10243E; background: #FFD700; border: 2px solid #FFF3C4; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,0.45); }
         .slot-modelo-aranha { border: 3px solid #00E5FF !important; background: rgba(207,216,220,0.94) !important; }
         .slot-modelo-aranha .num-vazio { font-size: 11cqw; font-weight: 900; font-style: italic; color: #37474F; line-height: 1; }
         .slot-modelo-aranha.em-breve { background: rgba(11,25,44,0.78) !important; border-style: dashed !important; }
@@ -951,6 +953,7 @@
             </div>
 
             <div class="painel-linha-palavra" id="bloco-palavra-padrao">
+                <span class="badge-dica" id="badge-classificacao-padrao">MONOSSÍLABA</span>
                 <div id="area-palavra"></div>
                 <input type="text" id="campo-ditado" placeholder="Digite a palavra..." maxlength="30" readonly inputmode="none" tabindex="-1">
             </div>
@@ -1345,7 +1348,10 @@
                     bg.src = 'aranha_pg_01.png';
                     bg.onerror = () => tentarOutraExtensao(bg);
                     bg.alt = 'Página 1 do Aracnídeo Rubro';
-                    pagina.appendChild(bg);
+                    const missao1 = document.createElement('div');
+                    missao1.className = 'missao-pagina1-aranha';
+                    missao1.textContent = `🎯 Missão: ${dadosPagina.regraSugerida}`;
+                    pagina.append(bg, missao1);
                 } else {
                     // Páginas 02 a 26: modelo único desenhado por código sobre a capa escurecida.
                     // Título, legendas e numeração vêm de PAGINAS_ARANHA (texto editável).
@@ -1358,7 +1364,7 @@
                     veu.className = 'veu-modelo-aranha';
                     const cab = document.createElement('div');
                     cab.className = 'cabecalho-modelo-aranha';
-                    cab.innerHTML = `<div class="marca">ARACNÍDEO <span>RUBRO</span></div><div class="episodio">${dadosPagina.titulo.toUpperCase()}</div>`;
+                    cab.innerHTML = `<div class="marca">ARACNÍDEO <span>RUBRO</span></div><div class="episodio">${dadosPagina.titulo.toUpperCase()}</div><br><div class="missao">🎯 Missão: ${dadosPagina.regraSugerida}</div>`;
                     const rod = document.createElement('div');
                     rod.className = 'rodape-modelo-aranha';
                     rod.innerHTML = `<span>PÁGINA ${pad2(numPagina)}</span>`;
@@ -1503,40 +1509,49 @@
 
         // ===== MODOS 1, 2 e 3 (130 PALAVRAS) =====
         const fases = [
-            { palavra: "PÁ", imagem: "pa.png" }, { palavra: "PÉ", imagem: "pe.png" }, { palavra: "PÓ", imagem: "po.png" }, { palavra: "DÓ", imagem: "do.png" },
-            { palavra: "CÁ", imagem: "ca.png" }, { palavra: "FÉ", imagem: "fe.png" }, { palavra: "LÁ", imagem: "la.png" }, { palavra: "MIM", imagem: "mim.png" },
-            { palavra: "BEM", imagem: "bem.png" }, { palavra: "GIZ", imagem: "giz.png" }, { palavra: "LUZ", imagem: "luz.png" }, { palavra: "FLOR", imagem: "flor.png" },
-            { palavra: "TREM", imagem: "trem.png" }, { palavra: "BOI", imagem: "boi.png" }, { palavra: "CADEADO", imagem: "cadeado.png" }, { palavra: "CHÁ", imagem: "cha.png" },
-            { palavra: "PÃO", imagem: "pao.png" }, { palavra: "CÃO", imagem: "cao.png" }, { palavra: "EU", imagem: "eu.png" }, { palavra: "MEL", imagem: "mel.png" },
-            { palavra: "BEBÊ", imagem: "bebe.png" }, { palavra: "BOCA", imagem: "boca.png" }, { palavra: "BOLA", imagem: "bola.png" }, { palavra: "DADO", imagem: "dado.png" },
-            { palavra: "DEDO", imagem: "dedo.png" }, { palavra: "DICA", imagem: "dica.png" }, { palavra: "CAMA", imagem: "cama.png" }, { palavra: "CABO", imagem: "cabo.png" },
-            { palavra: "BODE", imagem: "bode.png" }, { palavra: "CAPA", imagem: "capa.png" }, { palavra: "FACA", imagem: "faca.png" }, { palavra: "FOGO", imagem: "fogo.png" },
-            { palavra: "GATO", imagem: "gato.png" }, { palavra: "GOMA", imagem: "goma.png" }, { palavra: "GALO", imagem: "galo.png" }, { palavra: "FOCA", imagem: "foca.png" },
-            { palavra: "FIGA", imagem: "figa.png" }, { palavra: "BIFE", imagem: "bife.png" }, { palavra: "FUGA", imagem: "fuga.png" }, { palavra: "GOLA", imagem: "gola.png" },
-            { palavra: "MALA", imagem: "mala.png" }, { palavra: "LONA", imagem: "lona.png" }, { palavra: "MESA", imagem: "mesa.png" }, { palavra: "JACA", imagem: "jaca.png" },
-            { palavra: "MINA", imagem: "mina.png" }, { palavra: "LAMA", imagem: "lama.png" }, { palavra: "NABO", imagem: "nabo.png" }, { palavra: "TOURO", imagem: "touro.png" },
-            { palavra: "HINO", imagem: "hino.png" }, { palavra: "CHAVE", imagem: "chave.png" }, { palavra: "CHUVA", imagem: "chuva.png" }, { palavra: "QUEIJO", imagem: "queijo.png" },
-            { palavra: "BANHO", imagem: "banho.png" }, { palavra: "FILHO", imagem: "filho.png" }, { palavra: "COCO", imagem: "coco.png" }, { palavra: "CUCO", imagem: "cuco.png" },
-            { palavra: "BABÁ", imagem: "baba.png" }, { palavra: "BULE", imagem: "bule.png" }, { palavra: "BOIA", imagem: "boia.png" }, { palavra: "COPO", imagem: "copo.png" },
-            { palavra: "CADEIRA", imagem: "cadeira.png" }, { palavra: "BALEIA", imagem: "baleia.png" }, { palavra: "ROBÔ", imagem: "robo.png" }, { palavra: "RATO", imagem: "rato.png" },
-            { palavra: "PRATO", imagem: "prato.png" }, { palavra: "PENTE", imagem: "pente.png" }, { palavra: "CAMPO", imagem: "campo.png" }, { palavra: "BAMBU", imagem: "bambu.png" },
-            { palavra: "SUCO", imagem: "suco.png" }, { palavra: "MAÇÃ", imagem: "maca.png" }, { palavra: "BANANA", imagem: "banana.png" }, { palavra: "BONECA", imagem: "boneca.png" },
-            { palavra: "TOMATE", imagem: "tomate.png" }, { palavra: "PANELA", imagem: "panela.png" }, { palavra: "TAPETE", imagem: "tapete.png" }, { palavra: "GALINHA", imagem: "galinha.png" },
-            { palavra: "MENINO", imagem: "menino.png" }, { palavra: "JANELA", imagem: "janela.png" }, { palavra: "CANETA", imagem: "caneta.png" }, { palavra: "GAVETA", imagem: "gaveta.png" },
-            { palavra: "CHAPÉU", imagem: "chapeu.png" }, { palavra: "CHUVEIRO", imagem: "chuveiro.png" }, { palavra: "COELHO", imagem: "coelho.png" }, { palavra: "MACACO", imagem: "macaco.png" },
-            { palavra: "XÍCARA", imagem: "xicara.png" }, { palavra: "ENXADA", imagem: "enxada.png" }, { palavra: "MOCHILA", imagem: "mochila.png" }, { palavra: "FARINHA", imagem: "farinha.png" },
-            { palavra: "TESOURA", imagem: "tesoura.png" }, { palavra: "CACHORRO", imagem: "cachorro.png" }, { palavra: "CHINELO", imagem: "chinelo.png" }, { palavra: "CAMINHO", imagem: "caminho.png" },
-            { palavra: "BARULHO", imagem: "barulho.png" }, { palavra: "ESPELHO", imagem: "espelho.png" }, { palavra: "FOGUETE", imagem: "foguete.png" }, { palavra: "CEREJA", imagem: "cereja.png" },
-            { palavra: "PALHAÇO", imagem: "palhaco.png" }, { palavra: "ESCADA", imagem: "escada.png" }, { palavra: "ESCOLA", imagem: "escola.png" }, { palavra: "ESCOVA", imagem: "escova.png" },
-            { palavra: "ABACATE", imagem: "abacate.png" }, { palavra: "BORBOLETA", imagem: "borboleta.png" }, { palavra: "BIBLIOTECA", imagem: "biblioteca.png" }, { palavra: "BICICLETA", imagem: "bicicleta.png" },
-            { palavra: "GELADEIRA", imagem: "geladeira.png" }, { palavra: "MATEMÁTICA", imagem: "matematica.png" }, { palavra: "FOTOGRAFIA", imagem: "fotografia.png" }, { palavra: "DELICADO", imagem: "delicado.png" },
-            { palavra: "ESCULTURA", imagem: "escultura.png" }, { palavra: "AMIZADE", imagem: "amizade.png" }, { palavra: "CHOCOLATE", imagem: "chocolate.png" }, { palavra: "CACHOEIRA", imagem: "cachoeira.png" },
-            { palavra: "BRINQUEDO", imagem: "brinquedo.png" }, { palavra: "BORRACHUDO", imagem: "borrachudo.png" }, { palavra: "CHURRASQUEIRA", imagem: "churrasqueira.png" }, { palavra: "FORMIGUEIRO", imagem: "formigueiro.png" },
-            { palavra: "MARACUJÁ", imagem: "maracuja.png" }, { palavra: "ENXURRADA", imagem: "enxurrada.png" }, { palavra: "PASSAGEIRO", imagem: "passageiro.png" }, { palavra: "ABACAXI", imagem: "abacaxi.png" },
-            { palavra: "TELEVISÃO", imagem: "televisao.png" }, { palavra: "TRAVESSEIRO", imagem: "travesseiro.png" }, { palavra: "GUARDA-CHUVA", imagem: "guardachuva.png" }, { palavra: "LIQUIDIFICADOR", imagem: "liquidificador.png" },
-            { palavra: "APONTADOR", imagem: "apontador.png" }, { palavra: "CAMALEÃO", imagem: "camaleao.png" }, { palavra: "PAPAGAIO", imagem: "papagaio.png" }, { palavra: "CROCODILO", imagem: "crocodilo.png" },
-            { palavra: "LARANJEIRA", imagem: "laranjeira.png" }, { palavra: "ABÓBORA", imagem: "abobora.png" }
+            { palavra: "PÁ", imagem: "pa.png", silabas: "MONOSSÍLABA" }, { palavra: "PÉ", imagem: "pe.png", silabas: "MONOSSÍLABA" }, { palavra: "PÓ", imagem: "po.png", silabas: "MONOSSÍLABA" }, { palavra: "DÓ", imagem: "do.png", silabas: "MONOSSÍLABA" },
+            { palavra: "CÁ", imagem: "ca.png", silabas: "MONOSSÍLABA" }, { palavra: "FÉ", imagem: "fe.png", silabas: "MONOSSÍLABA" }, { palavra: "LÁ", imagem: "la.png", silabas: "MONOSSÍLABA" }, { palavra: "MIM", imagem: "mim.png", silabas: "MONOSSÍLABA" },
+            { palavra: "BEM", imagem: "bem.png", silabas: "MONOSSÍLABA" }, { palavra: "GIZ", imagem: "giz.png", silabas: "MONOSSÍLABA" }, { palavra: "LUZ", imagem: "luz.png", silabas: "MONOSSÍLABA" }, { palavra: "FLOR", imagem: "flor.png", silabas: "MONOSSÍLABA" },
+            { palavra: "TREM", imagem: "trem.png", silabas: "MONOSSÍLABA" }, { palavra: "BOI", imagem: "boi.png", silabas: "MONOSSÍLABA" }, { palavra: "CHÁ", imagem: "cha.png", silabas: "MONOSSÍLABA" }, { palavra: "BEBÊ", imagem: "bebe.png", silabas: "DISSÍLABA" },
+            { palavra: "BOCA", imagem: "boca.png", silabas: "DISSÍLABA" }, { palavra: "BOLA", imagem: "bola.png", silabas: "DISSÍLABA" }, { palavra: "DADO", imagem: "dado.png", silabas: "DISSÍLABA" }, { palavra: "DEDO", imagem: "dedo.png", silabas: "DISSÍLABA" },
+            { palavra: "DICA", imagem: "dica.png", silabas: "DISSÍLABA" }, { palavra: "CAMA", imagem: "cama.png", silabas: "DISSÍLABA" }, { palavra: "CABO", imagem: "cabo.png", silabas: "DISSÍLABA" }, { palavra: "BODE", imagem: "bode.png", silabas: "DISSÍLABA" },
+            { palavra: "CAPA", imagem: "capa.png", silabas: "DISSÍLABA" }, { palavra: "PÃO", imagem: "pao.png", silabas: "MONOSSÍLABA" }, { palavra: "FACA", imagem: "faca.png", silabas: "DISSÍLABA" }, { palavra: "FOGO", imagem: "fogo.png", silabas: "DISSÍLABA" },
+            { palavra: "GATO", imagem: "gato.png", silabas: "DISSÍLABA" }, { palavra: "GOMA", imagem: "goma.png", silabas: "DISSÍLABA" }, { palavra: "GALO", imagem: "galo.png", silabas: "DISSÍLABA" }, { palavra: "FOCA", imagem: "foca.png", silabas: "DISSÍLABA" },
+            { palavra: "FIGA", imagem: "figa.png", silabas: "DISSÍLABA" }, { palavra: "BIFE", imagem: "bife.png", silabas: "DISSÍLABA" }, { palavra: "FUGA", imagem: "fuga.png", silabas: "DISSÍLABA" }, { palavra: "GOLA", imagem: "gola.png", silabas: "DISSÍLABA" },
+            { palavra: "CÃO", imagem: "cao.png", silabas: "MONOSSÍLABA" }, { palavra: "MALA", imagem: "mala.png", silabas: "DISSÍLABA" }, { palavra: "LONA", imagem: "lona.png", silabas: "DISSÍLABA" }, { palavra: "MESA", imagem: "mesa.png", silabas: "DISSÍLABA" },
+            { palavra: "JACA", imagem: "jaca.png", silabas: "DISSÍLABA" }, { palavra: "MINA", imagem: "mina.png", silabas: "DISSÍLABA" }, { palavra: "LAMA", imagem: "lama.png", silabas: "DISSÍLABA" }, { palavra: "NABO", imagem: "nabo.png", silabas: "DISSÍLABA" },
+            { palavra: "TOURO", imagem: "touro.png", silabas: "DISSÍLABA" }, { palavra: "HINO", imagem: "hino.png", silabas: "DISSÍLABA" }, { palavra: "CHAVE", imagem: "chave.png", silabas: "DISSÍLABA" }, { palavra: "EU", imagem: "eu.png", silabas: "MONOSSÍLABA" },
+            { palavra: "CHUVA", imagem: "chuva.png", silabas: "DISSÍLABA" }, { palavra: "QUEIJO", imagem: "queijo.png", silabas: "DISSÍLABA" }, { palavra: "BANHO", imagem: "banho.png", silabas: "DISSÍLABA" }, { palavra: "FILHO", imagem: "filho.png", silabas: "DISSÍLABA" },
+            { palavra: "COCO", imagem: "coco.png", silabas: "DISSÍLABA" }, { palavra: "CUCO", imagem: "cuco.png", silabas: "DISSÍLABA" }, { palavra: "BABÁ", imagem: "baba.png", silabas: "DISSÍLABA" }, { palavra: "BULE", imagem: "bule.png", silabas: "DISSÍLABA" },
+            { palavra: "BOIA", imagem: "boia.png", silabas: "DISSÍLABA" }, { palavra: "COPO", imagem: "copo.png", silabas: "DISSÍLABA" }, { palavra: "MEL", imagem: "mel.png", silabas: "MONOSSÍLABA" }, { palavra: "ROBÔ", imagem: "robo.png", silabas: "DISSÍLABA" },
+            { palavra: "RATO", imagem: "rato.png", silabas: "DISSÍLABA" }, { palavra: "PRATO", imagem: "prato.png", silabas: "DISSÍLABA" }, { palavra: "CADEIRA", imagem: "cadeira.png", silabas: "TRISSÍLABA" }, { palavra: "BALEIA", imagem: "baleia.png", silabas: "TRISSÍLABA" },
+            { palavra: "BANANA", imagem: "banana.png", silabas: "TRISSÍLABA" }, { palavra: "BONECA", imagem: "boneca.png", silabas: "TRISSÍLABA" }, { palavra: "TOMATE", imagem: "tomate.png", silabas: "TRISSÍLABA" }, { palavra: "PENTE", imagem: "pente.png", silabas: "DISSÍLABA" },
+            { palavra: "PANELA", imagem: "panela.png", silabas: "TRISSÍLABA" }, { palavra: "TAPETE", imagem: "tapete.png", silabas: "TRISSÍLABA" }, { palavra: "GALINHA", imagem: "galinha.png", silabas: "TRISSÍLABA" }, { palavra: "MENINO", imagem: "menino.png", silabas: "TRISSÍLABA" },
+            { palavra: "JANELA", imagem: "janela.png", silabas: "TRISSÍLABA" }, { palavra: "CAMPO", imagem: "campo.png", silabas: "DISSÍLABA" }, { palavra: "CANETA", imagem: "caneta.png", silabas: "TRISSÍLABA" }, { palavra: "GAVETA", imagem: "gaveta.png", silabas: "TRISSÍLABA" },
+            { palavra: "CHUVEIRO", imagem: "chuveiro.png", silabas: "TRISSÍLABA" }, { palavra: "COELHO", imagem: "coelho.png", silabas: "TRISSÍLABA" }, { palavra: "MACACO", imagem: "macaco.png", silabas: "TRISSÍLABA" }, { palavra: "BAMBU", imagem: "bambu.png", silabas: "DISSÍLABA" },
+            { palavra: "XÍCARA", imagem: "xicara.png", silabas: "TRISSÍLABA" }, { palavra: "ENXADA", imagem: "enxada.png", silabas: "TRISSÍLABA" }, { palavra: "MOCHILA", imagem: "mochila.png", silabas: "TRISSÍLABA" }, { palavra: "FARINHA", imagem: "farinha.png", silabas: "TRISSÍLABA" },
+            { palavra: "TESOURA", imagem: "tesoura.png", silabas: "TRISSÍLABA" }, { palavra: "SUCO", imagem: "suco.png", silabas: "DISSÍLABA" }, { palavra: "CACHORRO", imagem: "cachorro.png", silabas: "TRISSÍLABA" }, { palavra: "CHINELO", imagem: "chinelo.png", silabas: "TRISSÍLABA" },
+            { palavra: "CAMINHO", imagem: "caminho.png", silabas: "TRISSÍLABA" }, { palavra: "BARULHO", imagem: "barulho.png", silabas: "TRISSÍLABA" }, { palavra: "ESPELHO", imagem: "espelho.png", silabas: "TRISSÍLABA" }, { palavra: "MAÇÃ", imagem: "maca.png", silabas: "DISSÍLABA" },
+            { palavra: "FOGUETE", imagem: "foguete.png", silabas: "TRISSÍLABA" }, { palavra: "CEREJA", imagem: "cereja.png", silabas: "TRISSÍLABA" }, { palavra: "CHAPÉU", imagem: "chapeu.png", silabas: "DISSÍLABA" }, { palavra: "CADEADO", imagem: "cadeado.png", silabas: "POLISSÍLABA" },
+            { palavra: "ABACATE", imagem: "abacate.png", silabas: "POLISSÍLABA" }, { palavra: "BORBOLETA", imagem: "borboleta.png", silabas: "POLISSÍLABA" }, { palavra: "BIBLIOTECA", imagem: "biblioteca.png", silabas: "POLISSÍLABA" }, { palavra: "BICICLETA", imagem: "bicicleta.png", silabas: "POLISSÍLABA" },
+            { palavra: "PALHAÇO", imagem: "palhaco.png", silabas: "TRISSÍLABA" }, { palavra: "GELADEIRA", imagem: "geladeira.png", silabas: "POLISSÍLABA" }, { palavra: "MATEMÁTICA", imagem: "matematica.png", silabas: "POLISSÍLABA" }, { palavra: "FOTOGRAFIA", imagem: "fotografia.png", silabas: "POLISSÍLABA" },
+            { palavra: "DELICADO", imagem: "delicado.png", silabas: "POLISSÍLABA" }, { palavra: "ESCULTURA", imagem: "escultura.png", silabas: "POLISSÍLABA" }, { palavra: "ESCADA", imagem: "escada.png", silabas: "TRISSÍLABA" }, { palavra: "AMIZADE", imagem: "amizade.png", silabas: "POLISSÍLABA" },
+            { palavra: "CHOCOLATE", imagem: "chocolate.png", silabas: "POLISSÍLABA" }, { palavra: "CACHOEIRA", imagem: "cachoeira.png", silabas: "POLISSÍLABA" }, { palavra: "BORRACHUDO", imagem: "borrachudo.png", silabas: "POLISSÍLABA" }, { palavra: "CHURRASQUEIRA", imagem: "churrasqueira.png", silabas: "POLISSÍLABA" },
+            { palavra: "ESCOLA", imagem: "escola.png", silabas: "TRISSÍLABA" }, { palavra: "FORMIGUEIRO", imagem: "formigueiro.png", silabas: "POLISSÍLABA" }, { palavra: "MARACUJÁ", imagem: "maracuja.png", silabas: "POLISSÍLABA" }, { palavra: "ENXURRADA", imagem: "enxurrada.png", silabas: "POLISSÍLABA" },
+            { palavra: "PASSAGEIRO", imagem: "passageiro.png", silabas: "POLISSÍLABA" }, { palavra: "ABACAXI", imagem: "abacaxi.png", silabas: "POLISSÍLABA" }, { palavra: "ESCOVA", imagem: "escova.png", silabas: "TRISSÍLABA" }, { palavra: "TELEVISÃO", imagem: "televisao.png", silabas: "POLISSÍLABA" },
+            { palavra: "TRAVESSEIRO", imagem: "travesseiro.png", silabas: "POLISSÍLABA" }, { palavra: "GUARDA-CHUVA", imagem: "guardachuva.png", silabas: "POLISSÍLABA" }, { palavra: "LIQUIDIFICADOR", imagem: "liquidificador.png", silabas: "POLISSÍLABA" }, { palavra: "APONTADOR", imagem: "apontador.png", silabas: "POLISSÍLABA" },
+            { palavra: "BRINQUEDO", imagem: "brinquedo.png", silabas: "TRISSÍLABA" }, { palavra: "CAMALEÃO", imagem: "camaleao.png", silabas: "POLISSÍLABA" }, { palavra: "PAPAGAIO", imagem: "papagaio.png", silabas: "POLISSÍLABA" }, { palavra: "CROCODILO", imagem: "crocodilo.png", silabas: "POLISSÍLABA" },
+            { palavra: "LARANJEIRA", imagem: "laranjeira.png", silabas: "POLISSÍLABA" }, { palavra: "ABÓBORA", imagem: "abobora.png", silabas: "POLISSÍLABA" }
         ];
+
+        // A classificação silábica vai gravada em cada palavra (campo silabas),
+        // conferida sílaba por sílaba. A ordem das fases é uma progressão mesclada:
+        // monossílabas -> dissílabas -> trissílabas -> polissílabas, com palavras
+        // de revisão da faixa anterior espalhadas em cada faixa nova.
+        function classificarFase(indice) {
+            return fases[indice].silabas;
+        }
+        const SILABAS_POR_CLASSIFICACAO = { 'MONOSSÍLABA': '1 sílaba', 'DISSÍLABA': '2 sílabas', 'TRISSÍLABA': '3 sílabas', 'POLISSÍLABA': '4 ou mais sílabas' };
 
         // ===== MODO 4: 130 PALAVRAS DISTINTAS (7–9 ANOS) =====
         const rawDesafios7a9 = [
@@ -1545,7 +1560,7 @@
             ["PAZ", "MONOSSÍLABA", "CIDADANIA", "Estado de harmonia e convivência sem violência."],
             ["TREM", "MONOSSÍLABA", "TRANSPORTE", "Meio de transporte sobre trilhos."],
             ["LEI", "MONOSSÍLABA", "HISTÓRIA", "Regra criada para organizar a vida em sociedade."],
-            ["RIO", "MONOSSÍLABA", "GEOGRAFIA", "Curso de água doce que corre em direção ao mar ou lago."],
+            ["RIO", "DISSÍLABA", "GEOGRAFIA", "Curso de água doce que corre em direção ao mar ou lago."],
             ["LUZ", "MONOSSÍLABA", "CIÊNCIAS", "Forma de energia que permite enxergar as cores."],
             ["SAL", "MONOSSÍLABA", "CULINÁRIA", "Tempero mineral extraído da água do mar."],
             ["MEL", "MONOSSÍLABA", "NATUREZA", "Alimento doce produzido pelas abelhas."],
@@ -1562,7 +1577,7 @@
             ["ÁGUA", "DISSÍLABA", "CIÊNCIAS", "Substância essencial para a vida na Terra."],
             ["MUSEU", "DISSÍLABA", "CULTURA", "Espaço que guarda obras de arte, ciências e história."],
             ["FÓSSIL", "DISSÍLABA", "CIÊNCIAS", "Resto ou marca de ser vivo preservado nas rochas."],
-            ["POEMA", "DISSÍLABA", "LITERATURA", "Texto organizado em versos e, muitas vezes, rimas."],
+            ["POEMA", "TRISSÍLABA", "LITERATURA", "Texto organizado em versos e, muitas vezes, rimas."],
             ["CLIMA", "DISSÍLABA", "GEOGRAFIA", "Comportamento do tempo atmosférico ao longo dos anos."],
             ["VULCÃO", "DISSÍLABA", "GEOLOGIA", "Abertura na crosta terrestre por onde sai magma."],
             ["ILHA", "DISSÍLABA", "GEOGRAFIA", "Porção de terra cercada de água por todos os lados."],
@@ -1590,7 +1605,7 @@
             ["TELHA", "DISSÍLABA", "ARQUITETURA", "Peça que cobre o telhado para proteger da chuva."],
             ["TIJOLO", "TRISSÍLABA", "ARQUITETURA", "Bloco de barro cozido usado para erguer paredes."],
             ["PLANETA", "TRISSÍLABA", "ASTRONOMIA", "Corpo celeste que orbita uma estrela, como a Terra."],
-            ["OCEANO", "TRISSÍLABA", "GEOGRAFIA", "Maior massa de água salgada do planeta."],
+            ["OCEANO", "POLISSÍLABA", "GEOGRAFIA", "Maior massa de água salgada do planeta."],
             ["HISTÓRIA", "TRISSÍLABA", "HUMANIDADES", "Estudo das ações humanas ao longo do tempo."],
             ["BÚSSOLA", "TRISSÍLABA", "ORIENTAÇÃO", "Instrumento antigo que aponta o norte magnético."],
             ["FLORESTA", "TRISSÍLABA", "ECOLOGIA", "Ecossistema rico em árvores e biodiversidade."],
@@ -1601,7 +1616,7 @@
             ["COMETA", "TRISSÍLABA", "ASTRONOMIA", "Corpo de gelo e poeira que deixa cauda luminosa."],
             ["GALÁXIA", "TRISSÍLABA", "ASTRONOMIA", "Grande sistema de bilhões de estrelas, poeira e gás."],
             ["ÓRBITA", "TRISSÍLABA", "ASTRONOMIA", "Caminho curvo que um corpo faz ao redor de outro."],
-            ["ESTAÇÃO", "DISSÍLABA", "CLIMA", "Período do ano como primavera, verão, outono ou inverno."],
+            ["ESTAÇÃO", "TRISSÍLABA", "CLIMA", "Período do ano como primavera, verão, outono ou inverno."],
             ["BACTÉRIA", "TRISSÍLABA", "CIÊNCIAS", "Microrganismo formado por uma única célula."],
             ["CÉLULA", "TRISSÍLABA", "BIOLOGIA", "Menor unidade viva que forma os seres vivos."],
             ["TECIDO", "TRISSÍLABA", "BIOLOGIA", "Conjunto de células semelhantes que exercem função."],
@@ -1616,18 +1631,18 @@
             ["HIDROGÊNIO", "POLISSÍLABA", "QUÍMICA", "Elemento químico mais leve e abundante do universo."],
             ["ÁTOMO", "TRISSÍLABA", "FÍSICA", "Menor partícula que mantém as propriedades de um elemento."],
             ["MOLÉCULA", "POLISSÍLABA", "QUÍMICA", "Grupo de dois ou mais átomos ligados entre si."],
-            ["ENERGIA", "TRISSÍLABA", "FÍSICA", "Capacidade de realizar trabalho, gerar luz ou calor."],
+            ["ENERGIA", "POLISSÍLABA", "FÍSICA", "Capacidade de realizar trabalho, gerar luz ou calor."],
             ["GRAVIDADE", "POLISSÍLABA", "FÍSICA", "Força que atrai corpos em direção ao centro da Terra."],
             ["ATRITO", "TRISSÍLABA", "FÍSICA", "Resistência ao movimento entre duas superfícies."],
             ["PÊNDULO", "TRISSÍLABA", "FÍSICA", "Massa suspensa que oscila de um lado para outro."],
             ["PRISMA", "DISSÍLABA", "ÓPTICA", "Bloco transparente que separa a luz branca em cores."],
             ["ESPELHO", "TRISSÍLABA", "ÓPTICA", "Superfície polida que reflete imagens com nitidez."],
             ["SOMBRA", "DISSÍLABA", "ÓPTICA", "Região escura formada quando um objeto bloqueia a luz."],
-            ["ECO", "MONOSSÍLABA", "ACÚSTICA", "Repetição do som refletido em uma superfície distante."],
+            ["ECO", "DISSÍLABA", "ACÚSTICA", "Repetição do som refletido em uma superfície distante."],
             ["FREQUÊNCIA", "TRISSÍLABA", "FÍSICA", "Número de oscilações ou ondas por segundo."],
-            ["ALTITUDE", "TRISSÍLABA", "GEOGRAFIA", "Distância vertical de um ponto em relação ao mar."],
-            ["LATITUDE", "TRISSÍLABA", "GEOGRAFIA", "Distância em graus ao norte ou ao sul do Equador."],
-            ["LONGITUDE", "TRISSÍLABA", "GEOGRAFIA", "Distância em graus a leste ou a oeste de Greenwich."],
+            ["ALTITUDE", "POLISSÍLABA", "GEOGRAFIA", "Distância vertical de um ponto em relação ao mar."],
+            ["LATITUDE", "POLISSÍLABA", "GEOGRAFIA", "Distância em graus ao norte ou ao sul do Equador."],
+            ["LONGITUDE", "POLISSÍLABA", "GEOGRAFIA", "Distância em graus a leste ou a oeste de Greenwich."],
             ["MERIDIANO", "POLISSÍLABA", "GEOGRAFIA", "Linha imaginária que liga os polos terrestres."],
             ["PARALELO", "POLISSÍLABA", "GEOGRAFIA", "Linha imaginária paralela à linha do Equador."],
             ["CONTINENTE", "POLISSÍLABA", "GEOGRAFIA", "Grande extensão contínua de terra emersa."],
@@ -1638,13 +1653,13 @@
             ["SAVANA", "TRISSÍLABA", "ECOLOGIA", "Bioma com gramíneas e árvores espaçadas."],
             ["TUNDRA", "DISSÍLABA", "ECOLOGIA", "Bioma frio de solo congelado próximo ao Ártico."],
             ["DESERTO", "TRISSÍLABA", "GEOGRAFIA", "Região muito seca com pouca chuva e vegetação."],
-            ["MONUMENTO", "TRISSÍLABA", "PATRIMÔNIO", "Obra erguida para lembrar pessoa ou fato histórico."],
-            ["RUÍNA", "DISSÍLABA", "ARQUEOLOGIA", "Resto de construção antiga preservado pelo tempo."],
+            ["MONUMENTO", "POLISSÍLABA", "PATRIMÔNIO", "Obra erguida para lembrar pessoa ou fato histórico."],
+            ["RUÍNA", "TRISSÍLABA", "ARQUEOLOGIA", "Resto de construção antiga preservado pelo tempo."],
             ["ESCAVAÇÃO", "POLISSÍLABA", "ARQUEOLOGIA", "Trabalho de retirar terra para achar vestígios antigos."],
             ["CRÔNICA", "TRISSÍLABA", "LITERATURA", "Texto curto inspirado em fatos do dia a dia."],
-            ["ENSAIOS", "DISSÍLABA", "LITERATURA", "Textos que analisam ideias, ciência ou sociedade."],
+            ["ENSAIOS", "TRISSÍLABA", "LITERATURA", "Textos que analisam ideias, ciência ou sociedade."],
             ["METÁFORA", "POLISSÍLABA", "LITERATURA", "Figura de linguagem que compara sem usar 'como'."],
-            ["DIÁLOGO", "TRISSÍLABA", "TEATRO", "Conversa entre personagens em texto ou cena."],
+            ["DIÁLOGO", "POLISSÍLABA", "TEATRO", "Conversa entre personagens em texto ou cena."],
             ["CENÁRIO", "TRISSÍLABA", "TEATRO", "Conjunto de elementos que ambienta uma peça."],
             ["FIGURINO", "TRISSÍLABA", "TEATRO", "Roupas usadas pelos atores para compor personagens."],
             ["ORQUESTRA", "TRISSÍLABA", "MÚSICA", "Grande grupo de músicos com instrumentos variados."],
@@ -1653,14 +1668,14 @@
             ["FRAÇÃO", "DISSÍLABA", "MATEMÁTICA", "Representação de uma ou mais partes de um inteiro."],
             ["DECIMAL", "TRISSÍLABA", "MATEMÁTICA", "Número escrito com vírgula na base dez."],
             ["PERÍMETRO", "POLISSÍLABA", "MATEMÁTICA", "Soma dos lados ao redor de uma figura."],
-            ["ÁREA", "DISSÍLABA", "MATEMÁTICA", "Medida da superfície ocupada por uma figura."],
+            ["ÁREA", "TRISSÍLABA", "MATEMÁTICA", "Medida da superfície ocupada por uma figura."],
             ["VOLUME", "TRISSÍLABA", "MATEMÁTICA", "Espaço tridimensional ocupado por um corpo."],
             ["ÂNGULO", "TRISSÍLABA", "GEOMETRIA", "Abertura formada por duas semirretas de mesma origem."],
-            ["TRIÂNGULO", "TRISSÍLABA", "GEOMETRIA", "Polígono de três lados e três vértices."],
+            ["TRIÂNGULO", "POLISSÍLABA", "GEOMETRIA", "Polígono de três lados e três vértices."],
             ["QUADRADO", "TRISSÍLABA", "GEOMETRIA", "Quadrilátero com quatro lados iguais e ângulos retos."],
             ["CÍRCULO", "TRISSÍLABA", "GEOMETRIA", "Figura plana limitada por uma circunferência."],
             ["SIMETRIA", "POLISSÍLABA", "GEOMETRIA", "Correspondência exata de forma em lados opostos."],
-            ["MÉDIA", "DISSÍLABA", "ESTATÍSTICA", "Valor obtido somando dados e dividindo pela quantidade."],
+            ["MÉDIA", "TRISSÍLABA", "ESTATÍSTICA", "Valor obtido somando dados e dividindo pela quantidade."],
             ["GRÁFICO", "TRISSÍLABA", "MATEMÁTICA", "Desenho que organiza informações numéricas."],
             ["TABELA", "TRISSÍLABA", "MATEMÁTICA", "Quadro em linhas e colunas para comparar dados."],
             ["DEMOCRACIA", "POLISSÍLABA", "CIDADANIA", "Sistema em que o poder pertence ao povo."],
@@ -1822,6 +1837,8 @@
 
             const fase = fases[indiceFaseAtual];
             palavraAlvo = fase.palavra;
+            const classificacao = classificarFase(indiceFaseAtual);
+            document.getElementById('badge-classificacao-padrao').innerText = `${classificacao} • ${SILABAS_POR_CLASSIFICACAO[classificacao]}`;
             indicadorProgresso.innerText = `${ALBUNS[albumAtivoId].emoji} Palavra ${indiceFaseAtual + 1} de 130`;
 
             if (modoAtual === 2) {
@@ -1868,7 +1885,7 @@
             }
 
             palavraAlvo = desafioAtualDica.palavra;
-            document.getElementById('badge-classificacao').innerText = desafioAtualDica.silaba;
+            document.getElementById('badge-classificacao').innerText = `${desafioAtualDica.silaba} • ${SILABAS_POR_CLASSIFICACAO[desafioAtualDica.silaba]}`;
             document.getElementById('badge-tema').innerText = desafioAtualDica.tema;
             document.getElementById('texto-dica').innerText = desafioAtualDica.dica;
             document.getElementById('feedback-dica').innerText = emModoRevisaoDicas
