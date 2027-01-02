@@ -814,8 +814,8 @@
 
         /* PAGINA-MODELO DO ARACNIDEO RUBRO (gerada por codigo, sem imagem nova) */
         .album-folha.folha-aranha { container-type: inline-size; }
-        .bg-modelo-aranha { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: brightness(0.32) saturate(1.15); }
-        .veu-modelo-aranha { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(7,14,26,0.55), rgba(7,14,26,0.25) 40%, rgba(7,14,26,0.72)); }
+        .bg-modelo-aranha { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: brightness(0.58) saturate(1.1); }
+        .veu-modelo-aranha { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(7,14,26,0.72), rgba(7,14,26,0.12) 22%, rgba(7,14,26,0.12) 82%, rgba(7,14,26,0.68)); }
         .cabecalho-modelo-aranha { position: absolute; top: 1.6%; left: 4%; right: 4%; z-index: 2; text-align: center; }
         .cabecalho-modelo-aranha .marca { font-size: 7.2cqw; font-weight: 900; font-style: italic; letter-spacing: 0.5px; color: #FFF; text-shadow: 0 2px 0 #B71C1C, 0 0 14px rgba(0,229,255,0.55); line-height: 1; }
         .cabecalho-modelo-aranha .marca span { color: #FF1744; }
@@ -823,8 +823,7 @@
         .legenda-modelo-aranha { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFEB3B; color: #111; border: 2px solid #C62828; font-size: 3.15cqw; font-weight: 800; font-style: italic; line-height: 1.12; padding: 0.6cqw 1.6cqw; clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%); }
         .rodape-modelo-aranha { position: absolute; bottom: 1.4%; left: 0; right: 0; z-index: 2; text-align: center; }
         .rodape-modelo-aranha span { display: inline-block; padding: 0.7cqw 5cqw; font-size: 3.6cqw; font-weight: 900; font-style: italic; color: #E0F7FA; background: rgba(11,25,44,0.85); border: 2px solid #00E5FF; clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%); }
-        .cabecalho-modelo-aranha .missao { display: inline-block; margin-top: 0.9cqw; padding: 0.55cqw 3.4cqw; font-size: 3.5cqw; font-weight: 900; color: #10243E; background: #FFD700; border: 2px solid #FFF3C4; border-radius: 999px; }
-        .missao-pagina1-aranha { position: absolute; left: 50%; transform: translateX(-50%); top: 91%; z-index: 3; white-space: nowrap; padding: 0.55cqw 3.4cqw; font-size: 3.5cqw; font-weight: 900; color: #10243E; background: #FFD700; border: 2px solid #FFF3C4; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,0.45); }
+        .badge-missao { background: #10243E; color: #FFD700; border: 2px solid #FFD700; }
         .slot-modelo-aranha { border: 3px solid #00E5FF !important; background: rgba(207,216,220,0.94) !important; }
         .slot-modelo-aranha .num-vazio { font-size: 11cqw; font-weight: 900; font-style: italic; color: #37474F; line-height: 1; }
         .slot-modelo-aranha.em-breve { background: rgba(11,25,44,0.78) !important; border-style: dashed !important; }
@@ -953,7 +952,10 @@
             </div>
 
             <div class="painel-linha-palavra" id="bloco-palavra-padrao">
-                <span class="badge-dica" id="badge-classificacao-padrao">MONOSSÍLABA</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+                    <span class="badge-dica" id="badge-classificacao-padrao">MONOSSÍLABA</span>
+                    <span class="badge-dica badge-missao" id="badge-missao-padrao">🎯 Missão: Letras e sons</span>
+                </div>
                 <div id="area-palavra"></div>
                 <input type="text" id="campo-ditado" placeholder="Digite a palavra..." maxlength="30" readonly inputmode="none" tabindex="-1">
             </div>
@@ -964,6 +966,7 @@
                     <div class="dica-meta">
                         <span class="badge-dica" id="badge-classificacao">TRISSÍLABA</span>
                         <span class="badge-dica" id="badge-tema">CIÊNCIAS</span>
+                        <span class="badge-dica badge-missao" id="badge-missao-dica">🎯 Missão: Letras e sons</span>
                     </div>
                     <div class="dica-texto" id="texto-dica">Carregando dica...</div>
                 </div>
@@ -1114,6 +1117,17 @@
             { titulo: 'Guardiões do Conhecimento', regraSugerida: 'Revisão: palavras difíceis', legendas: ['Escolas e bibliotecas reabrem.', 'Crianças leem nas praças.', 'O herói celebra com os estudantes.', 'O conhecimento nos torna livres.'] },
         ];
         const figurinhaAranhaPublicada = num => num <= FIGURINHAS_PUBLICADAS_ARANHA;
+
+        // A regra de escrita (missao) nao aparece no album; aparece nos exercicios,
+        // seguindo a pagina atual do Aracnideo Rubro: 1 pagina a cada 20 acertos.
+        function atualizarBadgeMissao(idBadge) {
+            const el = document.getElementById(idBadge);
+            if (!el) return;
+            if (albumAtivoId !== 'aranha') { el.style.display = 'none'; return; }
+            const pagina = Math.min(TOTAL_PAGINAS - 1, Math.floor(obterDadosAlbum().acertos / 20));
+            el.style.display = '';
+            el.innerText = `🎯 Missão: ${PAGINAS_ARANHA[pagina].regraSugerida}`;
+        }
 
         const ALBUNS = {
             moranguinho: {
@@ -1348,23 +1362,22 @@
                     bg.src = 'aranha_pg_01.png';
                     bg.onerror = () => tentarOutraExtensao(bg);
                     bg.alt = 'Página 1 do Aracnídeo Rubro';
-                    const missao1 = document.createElement('div');
-                    missao1.className = 'missao-pagina1-aranha';
-                    missao1.textContent = `🎯 Missão: ${dadosPagina.regraSugerida}`;
-                    pagina.append(bg, missao1);
+                    pagina.appendChild(bg);
                 } else {
-                    // Páginas 02 a 26: modelo único desenhado por código sobre a capa escurecida.
+                    // Páginas 02 a 26: modelo único desenhado por código sobre a arte
+                    // da página 01 (aranha_pg_01.png) como fundo, até cada página ter
+                    // fundo próprio. Os espaços e legendas cobrem os da arte original.
                     // Título, legendas e numeração vêm de PAGINAS_ARANHA (texto editável).
                     const bg = document.createElement('img');
                     bg.className = 'bg-modelo-aranha';
-                    bg.src = ALBUNS.aranha.capa;
+                    bg.src = 'aranha_pg_01.png';
                     bg.onerror = () => tentarOutraExtensao(bg);
                     bg.alt = '';
                     const veu = document.createElement('div');
                     veu.className = 'veu-modelo-aranha';
                     const cab = document.createElement('div');
                     cab.className = 'cabecalho-modelo-aranha';
-                    cab.innerHTML = `<div class="marca">ARACNÍDEO <span>RUBRO</span></div><div class="episodio">${dadosPagina.titulo.toUpperCase()}</div><br><div class="missao">🎯 Missão: ${dadosPagina.regraSugerida}</div>`;
+                    cab.innerHTML = `<div class="marca">ARACNÍDEO <span>RUBRO</span></div><br><div class="episodio">${dadosPagina.titulo.toUpperCase()}</div>`;
                     const rod = document.createElement('div');
                     rod.className = 'rodape-modelo-aranha';
                     rod.innerHTML = `<span>PÁGINA ${pad2(numPagina)}</span>`;
@@ -1839,6 +1852,7 @@
             palavraAlvo = fase.palavra;
             const classificacao = classificarFase(indiceFaseAtual);
             document.getElementById('badge-classificacao-padrao').innerText = `${classificacao} • ${SILABAS_POR_CLASSIFICACAO[classificacao]}`;
+            atualizarBadgeMissao('badge-missao-padrao');
             indicadorProgresso.innerText = `${ALBUNS[albumAtivoId].emoji} Palavra ${indiceFaseAtual + 1} de 130`;
 
             if (modoAtual === 2) {
@@ -1887,6 +1901,7 @@
             palavraAlvo = desafioAtualDica.palavra;
             document.getElementById('badge-classificacao').innerText = `${desafioAtualDica.silaba} • ${SILABAS_POR_CLASSIFICACAO[desafioAtualDica.silaba]}`;
             document.getElementById('badge-tema').innerText = desafioAtualDica.tema;
+            atualizarBadgeMissao('badge-missao-dica');
             document.getElementById('texto-dica').innerText = desafioAtualDica.dica;
             document.getElementById('feedback-dica').innerText = emModoRevisaoDicas
                 ? 'Revisão: agora monte sem ajuda e com menos de 3 erros para valer figurinha!'
