@@ -816,7 +816,7 @@
         .album-folha.folha-aranha { container-type: inline-size; }
         .bg-modelo-aranha { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; filter: brightness(0.58) saturate(1.1); }
         .veu-modelo-aranha { position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(7,14,26,0.72), rgba(7,14,26,0.12) 22%, rgba(7,14,26,0.12) 82%, rgba(7,14,26,0.68)); }
-        .cabecalho-modelo-aranha { position: absolute; top: 1.6%; left: 4%; right: 4%; z-index: 2; text-align: center; }
+        .cabecalho-modelo-aranha { position: absolute; top: 10.7%; left: 4%; right: 4%; z-index: 2; text-align: center; }
         .cabecalho-modelo-aranha .marca { font-size: 7.2cqw; font-weight: 900; font-style: italic; letter-spacing: 0.5px; color: #FFF; text-shadow: 0 2px 0 #B71C1C, 0 0 14px rgba(0,229,255,0.55); line-height: 1; }
         .cabecalho-modelo-aranha .marca span { color: #FF1744; }
         .cabecalho-modelo-aranha .episodio { display: inline-block; margin-top: 1.2cqw; padding: 0.8cqw 4cqw; font-size: 4.4cqw; font-weight: 900; font-style: italic; color: #E0F7FA; background: rgba(11,25,44,0.82); border: 2px solid #00E5FF; clip-path: polygon(4% 0, 96% 0, 100% 50%, 96% 100%, 4% 100%, 0 50%); }
@@ -1364,20 +1364,20 @@
                     bg.alt = 'Página 1 do Aracnídeo Rubro';
                     pagina.appendChild(bg);
                 } else {
-                    // Páginas 02 a 26: modelo único desenhado por código sobre a arte
-                    // da página 01 (aranha_pg_01.png) como fundo, até cada página ter
-                    // fundo próprio. Os espaços e legendas cobrem os da arte original.
+                    // Páginas 02 a 26: modelo único desenhado por código sobre a
+                    // moldura limpa da página 01 (aranha_fundo_pagina.png: sem
+                    // legendas nem numeração), até cada página ter fundo próprio.
                     // Título, legendas e numeração vêm de PAGINAS_ARANHA (texto editável).
                     const bg = document.createElement('img');
                     bg.className = 'bg-modelo-aranha';
-                    bg.src = 'aranha_pg_01.png';
+                    bg.src = 'aranha_fundo_pagina.png';
                     bg.onerror = () => tentarOutraExtensao(bg);
                     bg.alt = '';
                     const veu = document.createElement('div');
                     veu.className = 'veu-modelo-aranha';
                     const cab = document.createElement('div');
                     cab.className = 'cabecalho-modelo-aranha';
-                    cab.innerHTML = `<div class="marca">ARACNÍDEO <span>RUBRO</span></div><br><div class="episodio">${dadosPagina.titulo.toUpperCase()}</div>`;
+                    cab.innerHTML = `<div class="episodio">${dadosPagina.titulo.toUpperCase()}</div>`;
                     const rod = document.createElement('div');
                     rod.className = 'rodape-modelo-aranha';
                     rod.innerHTML = `<span>PÁGINA ${pad2(numPagina)}</span>`;
